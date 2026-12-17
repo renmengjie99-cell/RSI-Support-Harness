@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "adapter": "locust_http_load",
+    "tool": "locust 2.48.0",
+    "host": "http://127.0.0.1",
+    "users": 20,
+    "spawn_rate": 20,
+    "duration": "20s",
+    "endpoint": "POST /chat",
+    "generated_at": "2026-12-15T12:59:07+00:00",
+    "notes": [
+      "Each task uses a fresh customer/session id to avoid cache hits.",
+      "offline_demo uses CS_WEB_DEMO=1 (DemoLLM, no external API).",
+      "real_llm uses CS_WEB_DEMO=0 and deepseek-chat via local FastAPI service.",
+      "Real-LLM total cost was not aggregated by server; rough estimate ~$0.09 for 216 requests based on one sampled response ($0.000413/request)."
+    ]
+  },
+  "offline_demo": {
+    "requests": 393,
+    "failures": 0,
+    "requests_per_s": 20.54,
+    "median_ms": 5.0,
+    "p95_ms": 92.0,
+    "p99_ms": 99.0,
+    "max_ms": 130.0,
+    "average_ms": 10.2
+  },
+  "real_llm": {
+    "requests": 216,
+    "failures": 0,
+    "requests_per_s": 11.22,
+    "median_ms": 790.0,
+    "p95_ms": 1300.0,
+    "p99_ms": 1400.0,
+    "max_ms": 1600.0,
+    "average_ms": 826.79
+  },
+  "artifacts": {
+    "demo_csv_prefix": "locust_demo",
+    "real_csv_prefix": "locust_real",
+    "server_logs": [
+      "locust_demo_server.log",
+      "locust_real_server.log"
+    ]
+  }
+}

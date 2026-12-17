@@ -1,0 +1,43 @@
+{
+  "total": 200,
+  "success_reward_1": 173,
+  "success_rate": 0.865,
+  "error_count": 0,
+  "db_match_count": 176,
+  "all_actions_matched_count": 99,
+  "nl_assertion_tasks": 84,
+  "nl_assertions_all_met_count": 80,
+  "by_split": {
+    "rsi-synthetic": {
+      "total": 128,
+      "success": 112,
+      "reward_mean": 0.875
+    },
+    "rsi-train": {
+      "total": 72,
+      "success": 61,
+      "reward_mean": 0.8472
+    }
+  },
+  "route_usage": {},
+  "usage": {
+    "tasks_with_usage": 200,
+    "prompt_tokens_total_all": 9634074,
+    "completion_tokens_total_all": 256049,
+    "prompt_tokens_total_agent": 8741891,
+    "completion_tokens_total_agent": 212863,
+    "prompt_tokens_total_user": 892183,
+    "completion_tokens_total_user": 43186,
+    "cost_total_all": 0.0,
+    "cost_total_agent": 0.0,
+    "cost_total_user": 0.0,
+    "avg_prompt_tokens_per_task_all": 48170.4,
+    "avg_completion_tokens_per_task_all": 1280.2,
+    "avg_cost_per_task_all": 0.0,
+    "avg_prompt_tokens_per_task_agent": 43709.5,
+    "avg_cost_per_task_agent": 0.0,
+    "cost_per_success_all": 0.0,
+    "prompt_tokens_per_success_all": 55688.3
+  },
+  "wall_seconds": 352.8
+}

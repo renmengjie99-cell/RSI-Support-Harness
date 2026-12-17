@@ -1,0 +1,83 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "illegal_transitions": 0,
+  "results": [
+    {
+      "name": "happy path reaches done",
+      "passed": true,
+      "detail": "done"
+    },
+    {
+      "name": "happy path history has 4 events",
+      "passed": true,
+      "detail": "{'state': 'done', 'history': [{'event': 'start_turn', 'from': 'idle', 'to': 'thinking', 'ts': 1796982114.707088}, {'event': 'tool_start', 'from': 'thinking', 'to': 'tool_running', 'ts': 1796982114.707088}, {'event': 'tool_done', 'from': 'tool_running', 'to': 'thinking', 'ts': 1796982114.707088}, {'event': 'finish', 'from': 'thinking', 'to': 'done', 'ts': 1796982114.707088}]}"
+    },
+    {
+      "name": "confirmation path reaches handoff",
+      "passed": true,
+      "detail": "handoff"
+    },
+    {
+      "name": "cancel reaches done",
+      "passed": true,
+      "detail": "done"
+    },
+    {
+      "name": "expire reaches handoff",
+      "passed": true,
+      "detail": "handoff"
+    },
+    {
+      "name": "illegal transition rejected: start_turn from awaiting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "illegal transition rejected: confirm from thinking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "illegal transition rejected: finish from awaiting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "illegal transition rejected: tool_done from thinking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all illegal transitions rejected",
+      "passed": true,
+      "detail": "4/4"
+    },
+    {
+      "name": "service pending enters awaiting_confirmation",
+      "passed": true,
+      "detail": "awaiting_confirmation"
+    },
+    {
+      "name": "pending meta exposes fsm",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "service confirm reaches handoff",
+      "passed": true,
+      "detail": "handoff"
+    },
+    {
+      "name": "service confirm has handoff",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "normal turn reaches done",
+      "passed": true,
+      "detail": "done"
+    }
+  ]
+}

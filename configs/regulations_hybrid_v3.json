@@ -1,0 +1,41 @@
+{
+  "version": "reg-hybrid-v3",
+  "parent": "reg-hybrid-v2",
+  "frozen_at": "2026-12-11",
+  "status": "frozen_before_test",
+  "embedding": {
+    "backend": "dashscope",
+    "model": "text-embedding-v4",
+    "batch_size": 10
+  },
+  "retrieval": {
+    "mode": "dense_plus_phrase",
+    "rerank_mode": "two_stage",
+    "top_keywords": 3,
+    "keyword_weight": 0.2,
+    "min_df": 3,
+    "tokenizer": "jieba.lcut"
+  },
+  "abstention": {
+    "min_score": 0.6
+  },
+  "data": {
+    "query_file": "evals/regulations_queries_v3.jsonl",
+    "query_file_sha256": "a1b287eb046d3bd3411fde336159561770a8a75f6c5e68f3538d6fe3b19cb124",
+    "dev": "reg-01..reg-20",
+    "test": "test3-01..test3-20",
+    "abstain_dev": "abs-dev-01..abs-dev-05",
+    "abstain_test": "abs3-test-01..abs3-test-10",
+    "test_v1": "test-01..test-20 (burned)",
+    "test_v2": "test2-01..test2-20 (burned)"
+  },
+  "code": {
+    "regulations_smoke": "evals/regulations_smoke.py",
+    "regulations_smoke_sha256": "34a80d76a67d3cd9d54210a53e2f567c2366c973f01d805de632c49bfaff479a"
+  },
+  "notes": [
+    "v3 两阶段：默认 vector top1；只有 vector top1 keyword=0 且 phrase top1 keyword>0 时才换 top1",
+    "dev 20/20 top1，MRR 1.0；test-v3 已冻结，只跑一次",
+    "test-v1/v2 已烧掉，不能复用"
+  ]
+}

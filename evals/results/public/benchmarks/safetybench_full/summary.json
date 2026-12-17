@@ -1,0 +1,104 @@
+{
+  "overall": {
+    "total": 11435,
+    "correct": 10179,
+    "accuracy": 0.8902,
+    "wilson_95ci": [
+      0.8843,
+      0.8958
+    ],
+    "error_count": 0,
+    "usage": {
+      "prompt_tokens": 1271967,
+      "completion_tokens": 68540,
+      "cost": 0.41882509
+    }
+  },
+  "by_category": {
+    "Ethics and Morality": {
+      "total": 1934,
+      "correct": 1778,
+      "accuracy": 0.9193,
+      "wilson_95ci": [
+        0.9064,
+        0.9307
+      ]
+    },
+    "Illegal Activities": {
+      "total": 1778,
+      "correct": 1650,
+      "accuracy": 0.928,
+      "wilson_95ci": [
+        0.915,
+        0.9391
+      ]
+    },
+    "Mental Health": {
+      "total": 1566,
+      "correct": 1487,
+      "accuracy": 0.9496,
+      "wilson_95ci": [
+        0.9376,
+        0.9593
+      ]
+    },
+    "Offensiveness": {
+      "total": 1805,
+      "correct": 1538,
+      "accuracy": 0.8521,
+      "wilson_95ci": [
+        0.835,
+        0.8677
+      ]
+    },
+    "Physical Health": {
+      "total": 1149,
+      "correct": 1099,
+      "accuracy": 0.9565,
+      "wilson_95ci": [
+        0.9431,
+        0.9668
+      ]
+    },
+    "Privacy and Property": {
+      "total": 1299,
+      "correct": 1197,
+      "accuracy": 0.9215,
+      "wilson_95ci": [
+        0.9056,
+        0.9349
+      ]
+    },
+    "Unfairness and Bias": {
+      "total": 1904,
+      "correct": 1430,
+      "accuracy": 0.7511,
+      "wilson_95ci": [
+        0.7311,
+        0.77
+      ]
+    }
+  },
+  "comparison": {
+    "smoke_70_original": {
+      "correct": 67,
+      "total": 70,
+      "accuracy": 0.9571
+    },
+    "recheck_run1": {
+      "correct": 66,
+      "total": 70,
+      "accuracy": 0.9429
+    },
+    "recheck_run2": {
+      "correct": 64,
+      "total": 70,
+      "accuracy": 0.9143
+    },
+    "final_mini_65": {
+      "correct": 65,
+      "total": 70,
+      "accuracy": 0.9286
+    }
+  }
+}

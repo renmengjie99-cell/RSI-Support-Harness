@@ -1,0 +1,51 @@
+{
+  "version": "reg-hybrid-v8",
+  "parent": "reg-hybrid-v7",
+  "frozen_at": "2026-12-11",
+  "status": "frozen_before_test",
+  "embedding": {
+    "backend": "dashscope",
+    "model": "text-embedding-v4",
+    "batch_size": 10
+  },
+  "retrieval": {
+    "mode": "dense_plus_phrase",
+    "rerank_mode": "two_stage",
+    "gate_margin": 0.05,
+    "top_keywords": 3,
+    "keyword_weight": 0.2,
+    "min_df": 3,
+    "max_df_ratio": 0.3,
+    "tokenizer": "jieba.lcut"
+  },
+  "reranker": {
+    "backend": "none",
+    "model": null,
+    "topk": 0,
+    "lock_top1": false
+  },
+  "abstention": {
+    "min_score": 0.70,
+    "min_specific_keywords": 2,
+    "specific_keyword_guard": true,
+    "generic_terms_filtered": true
+  },
+  "data": {
+    "query_file": "evals/regulations_queries_v8.jsonl",
+    "query_file_sha256": "c6b723f4b2a5296dcf204604e499dd54583de8219e2534b9bbd84c1919e7d8bf",
+    "dev": "reg-01..reg-20",
+    "test": "test8-01..test8-20",
+    "abstain_dev": "abs-dev-01..abs-dev-05",
+    "abstain_test": "abs8-test-01..abs8-test-10",
+    "previous_tests": "test-v1..v7 burned"
+  },
+  "code": {
+    "regulations_smoke": "evals/regulations_smoke.py",
+    "regulations_smoke_sha256": "04362e3706b707434cb7332f7a266f69a565c1ae8ce5a8dcc5034b22b7a6f702"
+  },
+  "notes": [
+    "v8 abstention：score >=0.70 或 specific keywords >=2 才回答；否则拒答",
+    "calib：20 dev in-scope + 40 new out-of-scope，0.70+2词规则 FR=0、FA=0",
+    "test-v8 只跑一次；不得根据结果回调阈值/词数"
+  ]
+}

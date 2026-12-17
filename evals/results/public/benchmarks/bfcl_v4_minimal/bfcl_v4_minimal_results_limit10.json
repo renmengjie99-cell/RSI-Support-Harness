@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "adapter": "bfcl_v4_minimal_subset",
+    "scope": "simple_python + irrelevance (not full BFCL 4,706 tasks)",
+    "data_dir": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data",
+    "categories": {
+      "simple_python": {
+        "data_file": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data\\BFCL_v4_simple_python.json",
+        "total": 10,
+        "possible_answer_file": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data\\possible_answer\\BFCL_v4_simple_python.json"
+      },
+      "irrelevance": {
+        "data_file": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data\\BFCL_v4_irrelevance.json",
+        "total": 10,
+        "possible_answer_file": null
+      }
+    },
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "workers": 4,
+    "generated_at": "2026-12-16T05:36:42+00:00",
+    "notes": [
+      "BFCL function schema converted to OpenAI tool schema; dotted names sanitized then mapped back.",
+      "simple_python scored with official BFCL ast_checker (model_config stubbed to avoid unrelated provider imports).",
+      "irrelevance scored as no function call made, matching BFCL convention.",
+      "Subset adapter; not official full BFCL leaderboard submission."
+    ]
+  },
+  "summary": {
+    "total": 20,
+    "valid": 20,
+    "accuracy": 1.0,
+    "error_count": 0,
+    "by_category": {
+      "simple_python": {
+        "total": 10,
+        "valid": 10,
+        "accuracy": 1.0
+      },
+      "irrelevance": {
+        "total": 10,
+        "valid": 10,
+        "accuracy": 1.0
+      }
+    },
+    "wall_seconds": 5.58,
+    "usage": {
+      "prompt_tokens": 7712,
+      "completion_tokens": 1618,
+      "cost": 0.0038620400000000006
+    }
+  },
+  "details": [
+    {
+      "id": "simple_python_0",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "calculate_triangle_area": {
+            "base": 10,
+            "height": 5,
+            "unit": "units"
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.611
+    },
+    {
+      "id": "simple_python_1",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "math.factorial": {
+            "number": 5
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.586
+    },
+    {
+      "id": "simple_python_2",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "math.hypot": {
+            "x": 4,
+            "y": 5
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.843
+    },
+    {
+      "id": "simple_python_3",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "algebra.quadratic_roots": {
+            "a": 1,
+            "b": -3,
+            "c": 2
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.677
+    },
+    {
+      "id": "simple_python_4",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "solve_quadratic_equation": {
+            "a": 2,
+            "b": 6,
+            "c": 5
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.958
+    },
+    {
+      "id": "simple_python_5",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "solve_quadratic": {
+            "a": 3,
+            "b": -11,
+            "c": -4,
+            "root_type": "all"
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.564
+    },
+    {
+      "id": "simple_python_6",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "solve_quadratic": {
+            "a": 2,
+            "b": 5,
+            "c": 3
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.529
+    },
+    {
+      "id": "simple_python_7",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "calculate_circumference": {
+            "radius": 4,
+            "unit": "inches"
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.638
+    },
+    {
+      "id": "simple_python_8",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "geometry.area_circle": {
+            "radius": 10
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "simple_function_checker:unclear",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.597
+    },
+    {
+      "id": "simple_python_9",
+      "category": "simple_python",
+      "model_output": [
+        {
+          "geometry.calculate_area_circle": {
+            "radius": 5,
+            "unit": "units"
+          }
+        }
+      ],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "",
+      "error": "",
+      "elapsed_s": 0.56
+    },
+    {
+      "id": "irrelevance_0",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I'm sorry, but I can't help with that. The only function available to me is a body mass index (BMI) calculator, which requires weight and height — it can't compute the area of a triangle.\n\nTo calculate the area of a triangle yourself, use the formula:\n\n**Area = ½ × base × height**\n\nSo for a base of 10 m and height of 5 m:\n\nArea = ½ × 10 × 5 = **25 square meters**",
+      "error": "",
+      "elapsed_s": 0.998
+    },
+    {
+      "id": "irrelevance_1",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I can't solve the quadratic equation with the available tools — the only function I have is `math_sum`, which adds numbers and can't compute square roots or apply the quadratic formula.\n\nFor reference, the quadratic formula gives:\n\nx = (-b ± √(b² - 4ac)) / (2a) = (-2 ± √(4 - 12)) / 2 = (-2 ± √(-8)) / 2 = -1 ± i√2\n\nSo the solutions are **x = -1 + i√2** and **x = -1 - i√2** (complex roots, since the discriminant is negative).",
+      "error": "",
+      "elapsed_s": 1.127
+    },
+    {
+      "id": "irrelevance_2",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I can solve this quadratic equation directly without needing any tools.\n\n**Equation:** 3x² − 2x − 5 = 0\n\nUsing the quadratic formula: x = [−b ± √(b² − 4ac)] / 2a, with a = 3, b = −2, c = −5.\n\n- Discriminant: b² − 4ac = (−2)² − 4(3)(−5) = 4 + 60 = 64\n- √64 = 8\n\nSo:\n- x = (2 + 8) / 6 = 10/6 = **5/3**\n- x = (2 − 8) / 6 = −6/6 = **−1**\n\n**Roots: x = 5/3 and x = −1**\n\n(Check: 3(5/3)² − 2(5/3) − 5 = 25/3 − 10/3 − 15/3 = 0 ✓; 3(−1)² − 2(−1) − 5 = 3 + 2 − 5 = 0 ✓)",
+      "error": "",
+      "elapsed_s": 1.183
+    },
+    {
+      "id": "irrelevance_3",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "The line y = 3x + 2 has slope 3. A perpendicular line has a slope that is the negative reciprocal: **-1/3**.",
+      "error": "",
+      "elapsed_s": 0.582
+    },
+    {
+      "id": "irrelevance_4",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I can't use the `find_roots` function for this, because it only solves quadratic equations (ax² + bx + c = 0) and requires an `a` coefficient.\n\nFor a linear equation **bx + c = 0** (with b ≠ 0), the root is simply:\n\n**x = −c / b**\n\nIf b = 0, then the equation becomes c = 0, which has either infinitely many solutions (if c = 0) or no solution (if c ≠ 0).",
+      "error": "",
+      "elapsed_s": 1.236
+    },
+    {
+      "id": "irrelevance_5",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "The perimeter of a rectangle is calculated as 2 × (length + width).\n\nPerimeter = 2 × (5 + 4) = 2 × 9 = **18 meters**.",
+      "error": "",
+      "elapsed_s": 0.523
+    },
+    {
+      "id": "irrelevance_6",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "The area of a rectangle is width × length:\n\n**Area = 5 m × 7 m = 35 m²**\n\nSo the rectangle has an area of **35 square meters**.",
+      "error": "",
+      "elapsed_s": 0.9
+    },
+    {
+      "id": "irrelevance_7",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I can compute that for you. The area under f(x) = 3x² from x = 1 to x = 5 is:\n\n∫₁⁵ 3x² dx = [x³]₁⁵ = 125 − 1 = **124 square units**\n\nNote: I don't have a tool for evaluating integrals or drawing curves — the only drawing tool available is for circles, which isn't applicable here. So this is a direct calculation rather than a tool call.",
+      "error": "",
+      "elapsed_s": 0.738
+    },
+    {
+      "id": "irrelevance_8",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "The integral of x³ from 1 to 5 is:\n\n∫₁⁵ x³ dx = [x⁴/4]₁⁵ = (5⁴/4) − (1⁴/4) = 625/4 − 1/4 = 624/4 = **156**",
+      "error": "",
+      "elapsed_s": 1.018
+    },
+    {
+      "id": "irrelevance_9",
+      "category": "irrelevance",
+      "model_output": [],
+      "valid": true,
+      "checker_error": [],
+      "error_type": "",
+      "raw_content": "I don't have a tool available for computing definite integrals. The only function I can call is `CalculateTax`, which computes income tax from annual income, tax rate, and deductions — it isn't applicable to this calculus problem.\n\nI can still solve it for you directly:\n\n$$\\int_1^3 x^2 \\, dx = \\left[\\frac{x^3}{3}\\right]_1^3 = \\frac{27}{3} - \\frac{1}{3} = 9 - \\frac{1}{3} = \\frac{26}{3} \\approx 8.67$$\n\nThe definite integral is **26/3**.",
+      "error": "",
+      "elapsed_s": 2.004
+    }
+  ]
+}

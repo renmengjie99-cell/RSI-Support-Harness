@@ -1,0 +1,14 @@
+{
+  "goods_id": "X2",
+  "name": "X2 运动耳机",
+  "specs": {
+    "颜色": "白色",
+    "防水": "IPX5",
+    "佩戴": "耳挂式",
+    "description": "IPX5 防水，耳挂式佩戴，适合跑步。"
+  },
+  "price": 299,
+  "stock": 0,
+  "updated_at": "2026-12-11T02:07:52+00:00",
+  "source": "product_api"
+}

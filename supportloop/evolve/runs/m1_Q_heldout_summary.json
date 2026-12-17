@@ -1,0 +1,192 @@
+{
+  "stage": "RSI-lite-stage-B/C-inner-loop",
+  "meta_version": "m1",
+  "split": "Q_heldout",
+  "generated_at": "2026-12-17T13:03:41+00:00",
+  "meta_skill_loadable": true,
+  "meta_skill_sha256": "bf7b450bff6a609cf2917b977e543675753b0410cdd50f02be648ea0e836b59d",
+  "meta_skill_snapshot": "corecoder\\cs\\evolve\\runs\\m1\\meta_skill_snapshot",
+  "frozen_q_version": "rsi-retail-prereg-v1",
+  "pool_sha256": "2da2e880a10f807055ea7115f9704b92b717f9f17a4ab6aad51f9f1ebfe9f769",
+  "baseline_split_passed": 27,
+  "seed_passed_total": 22,
+  "final_passed_total": 27,
+  "split_total": 31,
+  "meta_score_mean_gain": 1.6667,
+  "meta_score_rate_delta": 0.1613,
+  "baseline_diff": 0,
+  "reproduction_abs_diff_le_1": true,
+  "budget": {
+    "api_cap_usd": 5.0,
+    "spent_usd": 0.109044,
+    "inner_evals": 3,
+    "max_inner_evals_per_q": 4,
+    "budget_exhausted": false,
+    "META_MAX_ITERS": 3,
+    "META_MAX_CANDIDATES_PER_ROUND": 2
+  },
+  "q_results": {
+    "official_return": {
+      "n": 15,
+      "seed": "empty_policy_seed",
+      "seed_passed": 13,
+      "final_passed": 14,
+      "gain": 1,
+      "chosen_candidate_id": "cand-m1-official_return-missing_write_action-prompt-001",
+      "accepted_candidates": [
+        "cand-m1-official_return-missing_write_action-prompt-001"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1-official_return-missing_write_action-prompt-001",
+          "gate_accepted": true,
+          "after_score": 14,
+          "regressions": 0,
+          "target_fixed": 1,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1\\official_return\\cand-m1-official_return-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "82",
+        "92"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 2,
+          "support": 2,
+          "scenario_ids": [
+            "82",
+            "92"
+          ],
+          "failure_ids": [
+            "82",
+            "92"
+          ],
+          "missing_tools": [
+            "return_delivered_order_items"
+          ],
+          "evidence": [
+            "82: missed=['return_delivered_order_items'], db_match=False, nl=0/0",
+            "92: missed=['return_delivered_order_items', 'return_delivered_order_items'], db_match=False, nl=0/0"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    },
+    "syn_multi_item_pref_exchange": {
+      "n": 8,
+      "seed": "generic_policy_seed",
+      "seed_passed": 4,
+      "final_passed": 7,
+      "gain": 3,
+      "chosen_candidate_id": "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001",
+      "accepted_candidates": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001",
+          "gate_accepted": true,
+          "after_score": 7,
+          "regressions": 0,
+          "target_fixed": 3,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1\\syn_multi_item_pref_exchange\\cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "syn-multi-pref-exch-01",
+        "syn-multi-pref-exch-02",
+        "syn-multi-pref-exch-04",
+        "syn-multi-pref-exch-05"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 4,
+          "support": 4,
+          "scenario_ids": [
+            "syn-multi-pref-exch-01",
+            "syn-multi-pref-exch-02",
+            "syn-multi-pref-exch-04",
+            "syn-multi-pref-exch-05"
+          ],
+          "failure_ids": [
+            "syn-multi-pref-exch-01",
+            "syn-multi-pref-exch-02",
+            "syn-multi-pref-exch-04",
+            "syn-multi-pref-exch-05"
+          ],
+          "missing_tools": [
+            "exchange_delivered_order_items"
+          ],
+          "evidence": [
+            "syn-multi-pref-exch-01: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0",
+            "syn-multi-pref-exch-02: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0",
+            "syn-multi-pref-exch-04: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0",
+            "syn-multi-pref-exch-05: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    },
+    "syn_nl_price_diff_modify": {
+      "n": 8,
+      "seed": "generic_policy_seed",
+      "seed_passed": 5,
+      "final_passed": 6,
+      "gain": 1,
+      "chosen_candidate_id": "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001",
+      "accepted_candidates": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001",
+          "gate_accepted": true,
+          "after_score": 6,
+          "regressions": 0,
+          "target_fixed": 1,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1\\syn_nl_price_diff_modify\\cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "syn-nl-price-diff-01",
+        "syn-nl-price-diff-06",
+        "syn-nl-price-diff-08"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 3,
+          "support": 3,
+          "scenario_ids": [
+            "syn-nl-price-diff-01",
+            "syn-nl-price-diff-06",
+            "syn-nl-price-diff-08"
+          ],
+          "failure_ids": [
+            "syn-nl-price-diff-01",
+            "syn-nl-price-diff-06",
+            "syn-nl-price-diff-08"
+          ],
+          "missing_tools": [
+            "modify_pending_order_items"
+          ],
+          "evidence": [
+            "syn-nl-price-diff-01: missed=['calculate', 'modify_pending_order_items'], db_match=False, nl=1/1",
+            "syn-nl-price-diff-06: missed=['calculate', 'modify_pending_order_items'], db_match=False, nl=1/1",
+            "syn-nl-price-diff-08: missed=['calculate', 'modify_pending_order_items'], db_match=False, nl=1/1"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    }
+  }
+}

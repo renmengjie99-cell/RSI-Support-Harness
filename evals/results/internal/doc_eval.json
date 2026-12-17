@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-10T22:06:32",
+  "model": "deepseek-chat",
+  "total": 10,
+  "passed": 10,
+  "completion_rate": 1.0,
+  "indexed": [
+    {
+      "doc_id": "return-sop",
+      "title": "return-sop",
+      "chunks": 1,
+      "chars": 198,
+      "source": "D:\\work\\CoreCoder-CS-Agent\\examples\\doc\\return-sop.md"
+    },
+    {
+      "doc_id": "shipping-faq",
+      "title": "shipping-faq",
+      "chunks": 1,
+      "chars": 200,
+      "source": "D:\\work\\CoreCoder-CS-Agent\\examples\\doc\\shipping-faq.md"
+    },
+    {
+      "doc_id": "x1-manual",
+      "title": "x1-manual",
+      "chunks": 1,
+      "chars": 257,
+      "source": "D:\\work\\CoreCoder-CS-Agent\\examples\\doc\\x1-manual.md"
+    }
+  ],
+  "details": [
+    {
+      "id": "doc-001",
+      "question": "X1 的续航时间是多少？",
+      "passed": true,
+      "reply": "X1 的续航：单次充电可连续播放 **8 小时**，配合充电盒总续航约 **24 小时** [DOC#x1-manual-0]。",
+      "citations": [
+        "DOC#x1-manual-0"
+      ],
+      "expect_keywords": [
+        "8"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-002",
+      "question": "X1 怎么和手机配对？",
+      "passed": true,
+      "reply": "X1 与手机配对步骤 [DOC#x1-manual-0]：\n\n1. 打开充电盒盖，耳机自动进入配对模式。\n2. 在手机蓝牙列表中选择“X1”。\n3. 听到提示音后表示配对成功。\n\n如果配对失败：先把耳机放回充电盒，长按盒内按键 5 秒重置，再重新配对。[DOC#x1-manual-0]",
+      "citations": [
+        "DOC#x1-manual-0"
+      ],
+      "expect_keywords": [
+        "配对",
+        "蓝牙"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-003",
+      "question": "X1 主机保修多久？",
+      "passed": true,
+      "reply": "X1 主机保修 **12 个月**；充电盒和耳塞等配件保修 3 个月。人为损坏、进水、私自拆修不在保修范围内。[DOC#x1-manual-0]\n\n保修流程：联系客服提供订单号和故障描述，寄回检测后维修或更换。[DOC#x1-manual-0]",
+      "citations": [
+        "DOC#x1-manual-0"
+      ],
+      "expect_keywords": [
+        "12"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-004",
+      "question": "退货期限是几天？",
+      "passed": true,
+      "reply": "根据文档，退货期限分两种情况：\n\n- **七天无理由退货**：耳机类商品签收后 **7 天内**，包装完整、配件齐全即可退货；拆封后仍可退，但需商品无损坏、配件齐全、不影响二次销售 [DOC#return-sop-0]\n- **质量问题**：签收后 **15 天内**出现非人为质量问题可换货，超过 15 天按保修政策处理 [DOC#return-sop-0]\n\n补充：质量问题导致的退换货运费由商家承担，非质量问题（如七天无理由）由客户承担 [DOC#return-sop-0]",
+      "citations": [
+        "DOC#return-sop-0"
+      ],
+      "expect_keywords": [
+        "7"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-005",
+      "question": "拆封后还能退货吗？",
+      "passed": true,
+      "reply": "可以退货，但有条件：\n\n- **拆封后仍可退货**，前提是商品无损坏、配件齐全、不影响二次销售 [DOC#return-sop-0]\n- 适用范围：耳机类商品签收后 **7 天内**，包装完整、配件齐全，支持七天无理由退货 [DOC#return-sop-0]\n- **运费**：七天无理由等非质量问题由客户承担；质量问题由商家承担 [DOC#return-sop-0]\n\n另外，若签收后 15 天内出现非人为质量问题，可换货；超过 15 天按保修政策处理 [DOC#return-sop-0]。",
+      "citations": [
+        "DOC#return-sop-0"
+      ],
+      "expect_keywords": [
+        "拆封",
+        "无损坏"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-006",
+      "question": "退货运费谁承担？",
+      "passed": true,
+      "reply": "退货运费按责任方承担 [DOC#return-sop-0]：\n\n- **质量问题**导致的退换货：运费由**商家**承担。\n- **非质量问题**（如七天无理由退货）：运费由**客户**承担。\n\n另外，七天无理由退货要求签收后 7 天内、包装完整、配件齐全，拆封后仍可退但需不影响二次销售 [DOC#return-sop-0]。",
+      "citations": [
+        "DOC#return-sop-0"
+      ],
+      "expect_keywords": [
+        "责任方",
+        "承担"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-007",
+      "question": "现货多久发货？",
+      "passed": true,
+      "reply": "现货商品在付款后 **48 小时内发货**；预售商品则按详情页说明的时间发货 [DOC#shipping-faq-0]。",
+      "citations": [
+        "DOC#shipping-faq-0"
+      ],
+      "expect_keywords": [
+        "48"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-008",
+      "question": "满多少包邮？",
+      "passed": true,
+      "reply": "单笔订单满 **99 元**包邮；不满 99 元收取 8 元运费。[DOC#shipping-faq-0]",
+      "citations": [
+        "DOC#shipping-faq-0"
+      ],
+      "expect_keywords": [
+        "99"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-009",
+      "question": "总结 X1 的保修条款",
+      "passed": true,
+      "reply": "X1 保修条款总结如下 [DOC#x1-manual-0]：\n\n**保修期限**\n- 主机：保修 12 个月\n- 充电盒、耳塞等配件：保修 3 个月\n\n**不在保修范围内的情况**\n- 人为损坏\n- 进水\n- 私自拆修\n\n**保修流程**\n1. 联系客服，提供订单号和故障描述\n2. 寄回产品进行检测\n3. 检测后维修或更换\n\n补充：签收后 15 天内出现非人为质量问题可直接换货，超过 15 天则按上述保修政策处理 [DOC#return-sop-0]。",
+      "citations": [
+        "DOC#x1-manual-0",
+        "DOC#return-sop-0"
+      ],
+      "expect_keywords": [
+        "12",
+        "保修"
+      ],
+      "expect_refusal": false,
+      "tool_error": false
+    },
+    {
+      "id": "doc-010",
+      "question": "支持哪些支付方式？",
+      "passed": true,
+      "reply": "文档中没有找到依据。检索到的文档（物流 FAQ、退换货 SOP、X1 使用手册）均未提及支付方式相关内容 [DOC#shipping-faq-0][DOC#return-sop-0][DOC#x1-manual-0]。\n\n如需确认支付方式，建议补充相关文档或咨询客服。",
+      "citations": [
+        "DOC#shipping-faq-0",
+        "DOC#return-sop-0",
+        "DOC#x1-manual-0"
+      ],
+      "expect_keywords": [],
+      "expect_refusal": true,
+      "tool_error": false
+    }
+  ],
+  "tokens": {
+    "prompt": 25234,
+    "completion": 1366,
+    "cost": 0.00831578
+  }
+}

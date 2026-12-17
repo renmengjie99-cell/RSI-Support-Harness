@@ -1,0 +1,480 @@
+{
+  "runs": {
+    "baseline_run1": {
+      "arm": "baseline",
+      "run": 1,
+      "total": 99,
+      "success": 68,
+      "rate": 0.6869,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/public/benchmarks/tau2_native_airline/tau2_native_results.json",
+          "total": 25,
+          "success": 19,
+          "rate": 0.76,
+          "error_count": 0,
+          "usage": null
+        },
+        "telecom": {
+          "path": "evals/results/public/benchmarks/tau2_native_telecom/tau2_native_results.json",
+          "total": 74,
+          "success": 49,
+          "rate": 0.6622,
+          "error_count": 0,
+          "usage": null
+        }
+      }
+    },
+    "baseline_run2": {
+      "arm": "baseline",
+      "run": 2,
+      "total": 99,
+      "success": 78,
+      "rate": 0.7879,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/baseline_airline_run2/tau2_native_results.json",
+          "total": 25,
+          "success": 20,
+          "rate": 0.8,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 25,
+            "prompt_tokens_total_all": 1829176,
+            "completion_tokens_total_all": 41360,
+            "prompt_tokens_total_agent": 1658534,
+            "completion_tokens_total_agent": 34766,
+            "prompt_tokens_total_user": 170642,
+            "completion_tokens_total_user": 6594,
+            "cost_total_all": 0.0,
+            "cost_total_agent": 0.0,
+            "cost_total_user": 0.0,
+            "avg_prompt_tokens_per_task_all": 73167.0,
+            "avg_completion_tokens_per_task_all": 1654.4,
+            "avg_cost_per_task_all": 0.0,
+            "avg_prompt_tokens_per_task_agent": 66341.4,
+            "avg_cost_per_task_agent": 0.0,
+            "cost_per_success_all": 0.0,
+            "prompt_tokens_per_success_all": 91458.8
+          }
+        },
+        "telecom": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/baseline_telecom_run2/tau2_native_results.json",
+          "total": 74,
+          "success": 58,
+          "rate": 0.7838,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 74,
+            "prompt_tokens_total_all": 18988377,
+            "completion_tokens_total_all": 156826,
+            "prompt_tokens_total_agent": 11333006,
+            "completion_tokens_total_agent": 103833,
+            "prompt_tokens_total_user": 7655371,
+            "completion_tokens_total_user": 52993,
+            "cost_total_all": 0.47305217,
+            "cost_total_agent": 0.27144253,
+            "cost_total_user": 0.20160963,
+            "avg_prompt_tokens_per_task_all": 256599.7,
+            "avg_completion_tokens_per_task_all": 2119.3,
+            "avg_cost_per_task_all": 0.0063926,
+            "avg_prompt_tokens_per_task_agent": 153148.7,
+            "avg_cost_per_task_agent": 0.00366814,
+            "cost_per_success_all": 0.00815607,
+            "prompt_tokens_per_success_all": 327385.8
+          }
+        }
+      },
+      "usage": {
+        "tasks_with_usage": 99,
+        "prompt_tokens_total_all": 20817553,
+        "completion_tokens_total_all": 198186,
+        "prompt_tokens_total_agent": 12991540,
+        "completion_tokens_total_agent": 138599,
+        "cost_total_all": 0.47305217,
+        "cost_total_agent": 0.27144253,
+        "avg_prompt_tokens_per_task_all": 210278.3,
+        "avg_cost_per_task_all": 0.0047783,
+        "cost_per_success_all": 0.00606477,
+        "prompt_tokens_per_success_all": 266891.7
+      }
+    },
+    "baseline_run3": {
+      "arm": "baseline",
+      "run": 3,
+      "total": 99,
+      "success": 70,
+      "rate": 0.7071,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/baseline_airline_run3/tau2_native_results.json",
+          "total": 25,
+          "success": 20,
+          "rate": 0.8,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 25,
+            "prompt_tokens_total_all": 1575696,
+            "completion_tokens_total_all": 37296,
+            "prompt_tokens_total_agent": 1429414,
+            "completion_tokens_total_agent": 31303,
+            "prompt_tokens_total_user": 146282,
+            "completion_tokens_total_user": 5993,
+            "cost_total_all": 0.0,
+            "cost_total_agent": 0.0,
+            "cost_total_user": 0.0,
+            "avg_prompt_tokens_per_task_all": 63027.8,
+            "avg_completion_tokens_per_task_all": 1491.8,
+            "avg_cost_per_task_all": 0.0,
+            "avg_prompt_tokens_per_task_agent": 57176.6,
+            "avg_cost_per_task_agent": 0.0,
+            "cost_per_success_all": 0.0,
+            "prompt_tokens_per_success_all": 78784.8
+          }
+        },
+        "telecom": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/baseline_telecom_run3/tau2_native_results.json",
+          "total": 74,
+          "success": 50,
+          "rate": 0.6757,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 74,
+            "prompt_tokens_total_all": 19821191,
+            "completion_tokens_total_all": 160278,
+            "prompt_tokens_total_agent": 11731603,
+            "completion_tokens_total_agent": 105423,
+            "prompt_tokens_total_user": 8089588,
+            "completion_tokens_total_user": 54855,
+            "cost_total_all": 0.48815109,
+            "cost_total_agent": 0.27739972,
+            "cost_total_user": 0.21075142,
+            "avg_prompt_tokens_per_task_all": 267853.9,
+            "avg_completion_tokens_per_task_all": 2165.9,
+            "avg_cost_per_task_all": 0.00659664,
+            "avg_prompt_tokens_per_task_agent": 158535.2,
+            "avg_cost_per_task_agent": 0.00374864,
+            "cost_per_success_all": 0.00976302,
+            "prompt_tokens_per_success_all": 396423.8
+          }
+        }
+      },
+      "usage": {
+        "tasks_with_usage": 99,
+        "prompt_tokens_total_all": 21396887,
+        "completion_tokens_total_all": 197574,
+        "prompt_tokens_total_agent": 13161017,
+        "completion_tokens_total_agent": 136726,
+        "cost_total_all": 0.48815109,
+        "cost_total_agent": 0.27739972,
+        "avg_prompt_tokens_per_task_all": 216130.2,
+        "avg_cost_per_task_all": 0.00493082,
+        "cost_per_success_all": 0.00697359,
+        "prompt_tokens_per_success_all": 305669.8
+      }
+    },
+    "all_skills_run1": {
+      "arm": "all_skills",
+      "run": 1,
+      "total": 99,
+      "success": 82,
+      "rate": 0.8283,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/postfinal/ma_tau2/all_skills_airline/tau2_native_results.json",
+          "total": 25,
+          "success": 21,
+          "rate": 0.84,
+          "error_count": 0,
+          "usage": null
+        },
+        "telecom": {
+          "path": "evals/results/postfinal/ma_tau2/all_skills_telecom/tau2_native_results.json",
+          "total": 74,
+          "success": 61,
+          "rate": 0.8243,
+          "error_count": 0,
+          "usage": null
+        }
+      }
+    },
+    "all_skills_run2": {
+      "arm": "all_skills",
+      "run": 2,
+      "total": 99,
+      "success": 75,
+      "rate": 0.7576,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/all_skills_airline_run2/tau2_native_results.json",
+          "total": 25,
+          "success": 19,
+          "rate": 0.76,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 25,
+            "prompt_tokens_total_all": 1866758,
+            "completion_tokens_total_all": 42338,
+            "prompt_tokens_total_agent": 1706190,
+            "completion_tokens_total_agent": 35602,
+            "prompt_tokens_total_user": 160568,
+            "completion_tokens_total_user": 6736,
+            "cost_total_all": 0.10035547,
+            "cost_total_agent": 0.07988932,
+            "cost_total_user": 0.02046616,
+            "avg_prompt_tokens_per_task_all": 74670.3,
+            "avg_completion_tokens_per_task_all": 1693.5,
+            "avg_cost_per_task_all": 0.00401422,
+            "avg_prompt_tokens_per_task_agent": 68247.6,
+            "avg_cost_per_task_agent": 0.00319557,
+            "cost_per_success_all": 0.00528187,
+            "prompt_tokens_per_success_all": 98250.4
+          }
+        },
+        "telecom": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/all_skills_telecom_run2/tau2_native_results.json",
+          "total": 74,
+          "success": 56,
+          "rate": 0.7568,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 74,
+            "prompt_tokens_total_all": 21593273,
+            "completion_tokens_total_all": 152000,
+            "prompt_tokens_total_agent": 13098368,
+            "completion_tokens_total_agent": 99822,
+            "prompt_tokens_total_user": 8494905,
+            "completion_tokens_total_user": 52178,
+            "cost_total_all": 0.49911003,
+            "cost_total_agent": 0.28407616,
+            "cost_total_user": 0.21503393,
+            "avg_prompt_tokens_per_task_all": 291801.0,
+            "avg_completion_tokens_per_task_all": 2054.1,
+            "avg_cost_per_task_all": 0.00674473,
+            "avg_prompt_tokens_per_task_agent": 177005.0,
+            "avg_cost_per_task_agent": 0.00383887,
+            "cost_per_success_all": 0.00891268,
+            "prompt_tokens_per_success_all": 385594.2
+          }
+        }
+      },
+      "usage": {
+        "tasks_with_usage": 99,
+        "prompt_tokens_total_all": 23460031,
+        "completion_tokens_total_all": 194338,
+        "prompt_tokens_total_agent": 14804558,
+        "completion_tokens_total_agent": 135424,
+        "cost_total_all": 0.5994655,
+        "cost_total_agent": 0.36396548,
+        "avg_prompt_tokens_per_task_all": 236970.0,
+        "avg_cost_per_task_all": 0.00605521,
+        "cost_per_success_all": 0.00799287,
+        "prompt_tokens_per_success_all": 312800.4
+      }
+    },
+    "all_skills_run3": {
+      "arm": "all_skills",
+      "run": 3,
+      "total": 99,
+      "success": 74,
+      "rate": 0.7475,
+      "error_count": 0,
+      "by_domain": {
+        "airline": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/all_skills_airline_run3/tau2_native_results.json",
+          "total": 25,
+          "success": 20,
+          "rate": 0.8,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 25,
+            "prompt_tokens_total_all": 1813279,
+            "completion_tokens_total_all": 40148,
+            "prompt_tokens_total_agent": 1665000,
+            "completion_tokens_total_agent": 34229,
+            "prompt_tokens_total_user": 148279,
+            "completion_tokens_total_user": 5919,
+            "cost_total_all": 0.0,
+            "cost_total_agent": 0.0,
+            "cost_total_user": 0.0,
+            "avg_prompt_tokens_per_task_all": 72531.2,
+            "avg_completion_tokens_per_task_all": 1605.9,
+            "avg_cost_per_task_all": 0.0,
+            "avg_prompt_tokens_per_task_agent": 66600.0,
+            "avg_cost_per_task_agent": 0.0,
+            "cost_per_success_all": 0.0,
+            "prompt_tokens_per_success_all": 90663.9
+          }
+        },
+        "telecom": {
+          "path": "evals/results/postfinal/ma_allskills_confirm/all_skills_telecom_run3/tau2_native_results.json",
+          "total": 74,
+          "success": 54,
+          "rate": 0.7297,
+          "error_count": 0,
+          "usage": {
+            "tasks_with_usage": 74,
+            "prompt_tokens_total_all": 23354647,
+            "completion_tokens_total_all": 161407,
+            "prompt_tokens_total_agent": 14222132,
+            "completion_tokens_total_agent": 106907,
+            "prompt_tokens_total_user": 9132515,
+            "completion_tokens_total_user": 54500,
+            "cost_total_all": 0.0,
+            "cost_total_agent": 0.0,
+            "cost_total_user": 0.0,
+            "avg_prompt_tokens_per_task_all": 315603.3,
+            "avg_completion_tokens_per_task_all": 2181.2,
+            "avg_cost_per_task_all": 0.0,
+            "avg_prompt_tokens_per_task_agent": 192191.0,
+            "avg_cost_per_task_agent": 0.0,
+            "cost_per_success_all": 0.0,
+            "prompt_tokens_per_success_all": 432493.5
+          }
+        }
+      },
+      "usage": {
+        "tasks_with_usage": 99,
+        "prompt_tokens_total_all": 25167926,
+        "completion_tokens_total_all": 201555,
+        "prompt_tokens_total_agent": 15887132,
+        "completion_tokens_total_agent": 141136,
+        "cost_total_all": 0.0,
+        "cost_total_agent": 0.0,
+        "avg_prompt_tokens_per_task_all": 254221.5,
+        "avg_cost_per_task_all": 0.0,
+        "cost_per_success_all": 0.0,
+        "prompt_tokens_per_success_all": 340107.1
+      }
+    }
+  },
+  "aggregate": {
+    "baseline": {
+      "successes": [
+        68,
+        78,
+        70
+      ],
+      "mean_success": 72.0,
+      "min_success": 68,
+      "max_success": 78,
+      "mean_rate": 0.7273,
+      "errors_total": 0,
+      "by_domain_mean": {
+        "airline": 19.667,
+        "telecom": 52.333
+      },
+      "by_domain_runs": {
+        "airline": [
+          19,
+          20,
+          20
+        ],
+        "telecom": [
+          49,
+          58,
+          50
+        ]
+      }
+    },
+    "all_skills": {
+      "successes": [
+        82,
+        75,
+        74
+      ],
+      "mean_success": 77.0,
+      "min_success": 74,
+      "max_success": 82,
+      "mean_rate": 0.7778,
+      "errors_total": 0,
+      "by_domain_mean": {
+        "airline": 20.0,
+        "telecom": 57.0
+      },
+      "by_domain_runs": {
+        "airline": [
+          21,
+          19,
+          20
+        ],
+        "telecom": [
+          61,
+          56,
+          54
+        ]
+      }
+    }
+  },
+  "gate": {
+    "mean_diff_tasks": 5.0,
+    "mean_diff_pass_ge_5": true,
+    "per_run_diffs": [
+      14,
+      -3,
+      4
+    ],
+    "directional_runs_at_least_2": true,
+    "errors_zero": true,
+    "domain_non_inferior": true,
+    "passed": true
+  },
+  "usage_comparison": {
+    "baseline": {
+      "runs": 2,
+      "per_run": [
+        {
+          "run": 2,
+          "avg_prompt_tokens_per_task_all": 210278.3,
+          "avg_prompt_tokens_per_task_agent": 131227.7,
+          "avg_cost_per_task_all": 0.0047783,
+          "cost_reported": true,
+          "prompt_tokens_per_success_all": 266891.7
+        },
+        {
+          "run": 3,
+          "avg_prompt_tokens_per_task_all": 216130.2,
+          "avg_prompt_tokens_per_task_agent": 132939.6,
+          "avg_cost_per_task_all": 0.00493082,
+          "cost_reported": true,
+          "prompt_tokens_per_success_all": 305669.8
+        }
+      ],
+      "mean_prompt_tokens_per_task_all": 213204.2,
+      "mean_prompt_tokens_per_task_agent": 132083.7,
+      "mean_prompt_tokens_per_success_all": 286280.8
+    },
+    "all_skills": {
+      "runs": 2,
+      "per_run": [
+        {
+          "run": 2,
+          "avg_prompt_tokens_per_task_all": 236970.0,
+          "avg_prompt_tokens_per_task_agent": 149541.0,
+          "avg_cost_per_task_all": 0.00605521,
+          "cost_reported": true,
+          "prompt_tokens_per_success_all": 312800.4
+        },
+        {
+          "run": 3,
+          "avg_prompt_tokens_per_task_all": 254221.5,
+          "avg_prompt_tokens_per_task_agent": 160476.1,
+          "avg_cost_per_task_all": 0.0,
+          "cost_reported": false,
+          "prompt_tokens_per_success_all": 340107.1
+        }
+      ],
+      "mean_prompt_tokens_per_task_all": 245595.8,
+      "mean_prompt_tokens_per_task_agent": 155008.5,
+      "mean_prompt_tokens_per_success_all": 326453.8
+    },
+    "all_skills_vs_baseline_prompt_tokens_pct": 15.19,
+    "all_skills_vs_baseline_prompt_tokens_per_success_pct": 14.03,
+    "cost_note": "tau2 message.cost was 0.0 for whole runs in some runs (not reliable); prompt tokens are the primary cost proxy."
+  }
+}

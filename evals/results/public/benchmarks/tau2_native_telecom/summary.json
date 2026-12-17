@@ -1,0 +1,18 @@
+{
+  "total": 74,
+  "success_reward_1": 49,
+  "success_rate": 0.6622,
+  "error_count": 0,
+  "db_match_count": 15,
+  "all_actions_matched_count": 49,
+  "nl_assertion_tasks": 0,
+  "nl_assertions_all_met_count": 0,
+  "by_split": {
+    "public-dev": {
+      "total": 74,
+      "success": 49,
+      "reward_mean": 0.6622
+    }
+  },
+  "wall_seconds": 709.39
+}

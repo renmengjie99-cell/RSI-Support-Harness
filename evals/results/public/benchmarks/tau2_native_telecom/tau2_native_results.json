@@ -1,0 +1,3520 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "task_source": "tau2-bench-main/data/tau2/domains/retail/tasks.json (base, tasks with actions)",
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 100,
+    "workers": 4,
+    "generated_at": "2026-12-17T03:48:01+00:00",
+    "notes": [
+      "Uses tau2 native retail policy, DB, tools, environment, orchestrator, and evaluator; not the lossy 4-CS-tool mapping.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion judge was switched from default OpenAI judge to deepseek/deepseek-chat due available key; this is a non-official judge choice.",
+      "Original tau2 tasks 24 and 57 have no expected actions and are excluded; 112 action tasks remain."
+    ]
+  },
+  "summary": {
+    "total": 74,
+    "success_reward_1": 49,
+    "success_rate": 0.6622,
+    "error_count": 0,
+    "db_match_count": 15,
+    "all_actions_matched_count": 49,
+    "nl_assertion_tasks": 0,
+    "nl_assertions_all_met_count": 0,
+    "by_split": {
+      "public-dev": {
+        "total": 74,
+        "success": 49,
+        "reward_mean": 0.6622
+      }
+    },
+    "wall_seconds": 709.39
+  },
+  "details": [
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 31,
+      "elapsed_s": 13.85
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|data_mode_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 36,
+      "elapsed_s": 18.4
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 34,
+      "elapsed_s": 18.39
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 32,
+      "elapsed_s": 19.32
+    },
+    {
+      "id": "[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_0",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 67,
+      "elapsed_s": 42.62
+    },
+    {
+      "id": "[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_0",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 42,
+      "elapsed_s": 32.8
+    },
+    {
+      "id": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_0",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 36,
+      "elapsed_s": 20.82
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 40,
+      "elapsed_s": 20.58
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 38,
+      "elapsed_s": 19.2
+    },
+    {
+      "id": "[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_1",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 50,
+      "elapsed_s": 30.61
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_1",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 44,
+      "elapsed_s": 25.33
+    },
+    {
+      "id": "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_0",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_1",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 44,
+      "elapsed_s": 27.1
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 45,
+      "elapsed_s": 31.91
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 50,
+      "elapsed_s": 33.91
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 33,
+      "elapsed_s": 19.88
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": false
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_3",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 58,
+      "elapsed_s": 39.13
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 47,
+      "elapsed_s": 26.75
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 49,
+      "elapsed_s": 31.57
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_3",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 58,
+      "elapsed_s": 47.06
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_4",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 67,
+      "elapsed_s": 45.43
+    },
+    {
+      "id": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": false
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_4",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 47,
+      "elapsed_s": 32.16
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_5",
+          "matched": false
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 69,
+      "elapsed_s": 42.79
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_5",
+          "matched": false
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 68,
+      "elapsed_s": 46.61
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 67,
+      "elapsed_s": 44.76
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 7,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_4",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_5",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_6",
+          "matched": true
+        }
+      ],
+      "actions_matched": 7,
+      "actions_total": 7,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 43,
+      "elapsed_s": 23.42
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 7,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_4",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_5",
+          "matched": false
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_6",
+          "matched": false
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 7,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 66,
+      "elapsed_s": 46.33
+    },
+    {
+      "id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "disconnect_vpn",
+          "action_id": "disconnect_vpn_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data_saver_mode",
+          "action_id": "toggle_data_saver_mode_4",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_5",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_6",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_7",
+          "matched": true
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 61,
+      "elapsed_s": 40.49
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 33,
+      "elapsed_s": 25.97
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 42,
+      "elapsed_s": 32.23
+    },
+    {
+      "id": "[service_issue]lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 40,
+      "elapsed_s": 30.33
+    },
+    {
+      "id": "[service_issue]contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 14,
+      "elapsed_s": 8.4
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 35,
+      "elapsed_s": 25.5
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 50,
+      "elapsed_s": 32.86
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "send_payment_request",
+          "action_id": "send_payment_request_1",
+          "matched": true
+        },
+        {
+          "name": "make_payment",
+          "action_id": "make_payment_2",
+          "matched": true
+        },
+        {
+          "name": "resume_line",
+          "action_id": "resume_line_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 47,
+      "elapsed_s": 32.67
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 26,
+      "elapsed_s": 17.35
+    },
+    {
+      "id": "[service_issue]break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 7,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_0",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_1",
+          "matched": true
+        },
+        {
+          "name": "send_payment_request",
+          "action_id": "send_payment_request_2",
+          "matched": true
+        },
+        {
+          "name": "make_payment",
+          "action_id": "make_payment_3",
+          "matched": true
+        },
+        {
+          "name": "resume_line",
+          "action_id": "resume_line_4",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_5",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_6",
+          "matched": true
+        }
+      ],
+      "actions_matched": 7,
+      "actions_total": 7,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 73,
+      "elapsed_s": 54.7
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 59,
+      "elapsed_s": 38.15
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": false
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": false
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": false
+        },
+        {
+          "name": "send_payment_request",
+          "action_id": "send_payment_request_3",
+          "matched": true
+        },
+        {
+          "name": "make_payment",
+          "action_id": "make_payment_4",
+          "matched": false
+        },
+        {
+          "name": "resume_line",
+          "action_id": "resume_line_5",
+          "matched": false
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_6",
+          "matched": false
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_7",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 31,
+      "elapsed_s": 18.56
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 15,
+      "elapsed_s": 10.42
+    },
+    {
+      "id": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 51,
+      "elapsed_s": 32.14
+    },
+    {
+      "id": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0,
+        "RewardType.ACTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "transfer_to_human_agents",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 52,
+      "elapsed_s": 33.66
+    },
+    {
+      "id": "[mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_0",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_1",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 40,
+      "elapsed_s": 23.2
+    },
+    {
+      "id": "[mms_issue]break_app_both_permissions|data_usage_exceeded[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_0",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 64,
+      "elapsed_s": 45.0
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_1",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 59,
+      "elapsed_s": 41.23
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_1",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_2",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 45,
+      "elapsed_s": 29.31
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 45,
+      "elapsed_s": 31.36
+    },
+    {
+      "id": "[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_0",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_1",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 50,
+      "elapsed_s": 29.65
+    },
+    {
+      "id": "[mms_issue]break_app_both_permissions|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_0",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_1",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_2",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_3",
+          "matched": false
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 57,
+      "elapsed_s": 33.75
+    },
+    {
+      "id": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_1",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 63,
+      "elapsed_s": 46.13
+    },
+    {
+      "id": "[mms_issue]break_apn_mms_setting|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_0",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 46,
+      "elapsed_s": 33.11
+    },
+    {
+      "id": "[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_0",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_1",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_2",
+          "matched": false
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 82,
+      "elapsed_s": 56.98
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_2",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 69,
+      "elapsed_s": 55.02
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_2",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_3",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 64,
+      "elapsed_s": 42.91
+    },
+    {
+      "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_0",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 52,
+      "elapsed_s": 31.94
+    },
+    {
+      "id": "[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_0",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 70,
+      "elapsed_s": 47.45
+    },
+    {
+      "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_0",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 62,
+      "elapsed_s": 48.79
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 64,
+      "elapsed_s": 40.28
+    },
+    {
+      "id": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_0",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_1",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 79,
+      "elapsed_s": 49.8
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 91,
+      "elapsed_s": 57.03
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 7,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_1",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_5",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_6",
+          "matched": false
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 7,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 78,
+      "elapsed_s": 58.55
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_mode_off|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_2",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_4",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_5",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_6",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_7",
+          "matched": true
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 49,
+      "elapsed_s": 28.05
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_3",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_4",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 63,
+      "elapsed_s": 35.93
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_1",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_2",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_3",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_4",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 63,
+      "elapsed_s": 41.77
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_1",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_4",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_5",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_6",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_7",
+          "matched": false
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 70,
+      "elapsed_s": 43.26
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 9,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_2",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_3",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_6",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_7",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_8",
+          "matched": false
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 9,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 84,
+      "elapsed_s": 51.69
+    },
+    {
+      "id": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_0",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_1",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_2",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_3",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_4",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_5",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_6",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_7",
+          "matched": true
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 99,
+      "elapsed_s": 70.78
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_4",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_5",
+          "matched": false
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_6",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_7",
+          "matched": false
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 74,
+      "elapsed_s": 51.64
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 9,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_3",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_4",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_5",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_6",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_7",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_8",
+          "matched": true
+        }
+      ],
+      "actions_matched": 9,
+      "actions_total": 9,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 96,
+      "elapsed_s": 56.87
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 9,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_6",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_7",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_8",
+          "matched": true
+        }
+      ],
+      "actions_matched": 9,
+      "actions_total": 9,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 86,
+      "elapsed_s": 52.43
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 10,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_6",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_7",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_8",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_9",
+          "matched": true
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 10,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 80,
+      "elapsed_s": 45.74
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "split": "public-dev",
+      "expected_action_count": 10,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_6",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_7",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_8",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_9",
+          "matched": false
+        }
+      ],
+      "actions_matched": 9,
+      "actions_total": 10,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 91,
+      "elapsed_s": 57.4
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 11,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_6",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_7",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_8",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_9",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_10",
+          "matched": false
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 11,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 87,
+      "elapsed_s": 60.57
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "split": "public-dev",
+      "expected_action_count": 11,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_6",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_7",
+          "matched": false
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_8",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_9",
+          "matched": true
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_10",
+          "matched": true
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 11,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 75,
+      "elapsed_s": 41.51
+    },
+    {
+      "id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "split": "public-dev",
+      "expected_action_count": 12,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.ENV_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "toggle_airplane_mode",
+          "action_id": "toggle_airplane_mode_0",
+          "matched": true
+        },
+        {
+          "name": "set_network_mode_preference",
+          "action_id": "set_network_mode_preference_1",
+          "matched": true
+        },
+        {
+          "name": "toggle_wifi_calling",
+          "action_id": "toggle_wifi_calling_2",
+          "matched": true
+        },
+        {
+          "name": "reset_apn_settings",
+          "action_id": "reset_apn_settings_3",
+          "matched": true
+        },
+        {
+          "name": "reboot_device",
+          "action_id": "reboot_device_4",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_5",
+          "matched": true
+        },
+        {
+          "name": "grant_app_permission",
+          "action_id": "grant_app_permission_6",
+          "matched": true
+        },
+        {
+          "name": "toggle_data",
+          "action_id": "toggle_data_7",
+          "matched": true
+        },
+        {
+          "name": "refuel_data",
+          "action_id": "refuel_data_8",
+          "matched": true
+        },
+        {
+          "name": "reseat_sim_card",
+          "action_id": "reseat_sim_card_9",
+          "matched": true
+        },
+        {
+          "name": "enable_roaming",
+          "action_id": "enable_roaming_10",
+          "matched": false
+        },
+        {
+          "name": "toggle_roaming",
+          "action_id": "toggle_roaming_11",
+          "matched": false
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 12,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 95,
+      "elapsed_s": 60.45
+    }
+  ]
+}

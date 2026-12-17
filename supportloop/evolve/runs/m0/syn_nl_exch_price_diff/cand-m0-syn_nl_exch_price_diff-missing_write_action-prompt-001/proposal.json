@@ -1,0 +1,19 @@
+{
+  "candidate_id": "cand-m0-syn_nl_exch_price_diff-missing_write_action-prompt-001",
+  "parent_id": "seed",
+  "meta_version": "m0",
+  "q_group": "syn_nl_exch_price_diff",
+  "failure_class": "missing_write_action",
+  "failure_ids": [
+    "syn-nl-exch-diff-02",
+    "syn-nl-exch-diff-06"
+  ],
+  "support": 2,
+  "missing_tools": [
+    "exchange_delivered_order_items"
+  ],
+  "observation": "Q group syn_nl_exch_price_diff seed failed 2 task(s) with missing_write_action; missing tools=['exchange_delivered_order_items']; failure_ids=['syn-nl-exch-diff-02', 'syn-nl-exch-diff-06'].",
+  "change": "Add prompt guard cand-m0-syn_nl_exch_price_diff-missing_write_action-prompt-001 to the seed system prompt (always-on, match_any=[]): Operational guard: complete the requested database-changing action instead of stopping after an explanation. After checking the relevant order/product details and obtaining the user's explicit confirmation, you MUST call the required write tool.\n- If the user asks to exchange items from a delivered order, call exchange_delivered_order_items exactly once with order_id, the complete item_ids list and the positionally matching new_item_ids list (each new_item_id must belong to the same product as the item_id at the same position), and payment_method_id after the user confirms. Do not stop after explaining, do not call the tool with a partial list, and if the call returns an error, correct the arguments and retry before ending the conversation.",
+  "predicted_effect": "Fix at least one of the 2 missing_write_action failures on syn_nl_exch_price_diff by prompting the required write-tool call(s): ['exchange_delivered_order_items'].",
+  "falsifier": "Candidate is falsified if, on the same Tq with temperature=0, it does not fix any target failure or lowers the pass count below the seed baseline."
+}

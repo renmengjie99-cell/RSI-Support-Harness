@@ -1,0 +1,11 @@
+{
+  "candidate_id": "m1c2",
+  "parent_id": "m0",
+  "meta_version": "m1c2",
+  "label": "checklist-protocol-for-all-write-actions",
+  "observation": "M0 on Q_dev = 32/36: remaining failures are USER_STOP before write-tool calls on multi-action or exchange tasks (official_mixed 110; syn_multi_exchange_three 03/08; syn_nl_exch_price_diff 02).",
+  "change": "Rewrite proposal-policy base as a write-action checklist protocol with explicit confirmation->immediate tool call->verify loop, and tighten exchange rule against splitting calls.",
+  "predicted_effect": "Reduce missed write actions on multi-action/exchange tasks; target >=33/36.",
+  "falsifier": "Rejected if Q_dev final passed <=32/36 or target fixes introduce regressions.",
+  "allowed_edit_target": "meta_skill/references/*.md, SKILL.md, budget"
+}

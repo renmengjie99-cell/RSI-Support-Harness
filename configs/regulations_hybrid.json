@@ -1,0 +1,35 @@
+{
+  "version": "reg-hybrid-v1",
+  "frozen_at": "2026-12-11",
+  "status": "frozen_before_test",
+  "code": {
+    "regulations_smoke": "evals/regulations_smoke.py",
+    "regulations_smoke_sha256": "bcdf9c9bbff6bf8658e9fe05ba8b0ad8867bfaef0693c2c4c5ccfe5e7abc5687"
+  },
+  "embedding": {
+    "backend": "dashscope",
+    "model": "text-embedding-v4",
+    "batch_size": 10
+  },
+  "retrieval": {
+    "mode": "dense_plus_rare_bigram",
+    "top_keywords": 4,
+    "keyword_weight": 0.2
+  },
+  "abstention": {
+    "min_score": 0.6
+  },
+  "data": {
+    "query_file": "evals/regulations_queries.jsonl",
+    "query_file_sha256": "828be6144f07277e32bb9e2d9ce2cb8914fc8591b55aa5a99e652a5b4fe75225",
+    "dev": "reg-01..reg-20",
+    "test": "test-01..test-20",
+    "abstain_dev": "abs-dev-01..abs-dev-05",
+    "abstain_test": "abs-test-01..abs-test-10"
+  },
+  "notes": [
+    "dev 上的 20 条来自早期 smoke，曾经用于发现问题，不能当 test",
+    "test 20 条按 law_id + article 分组，与 dev 的 group 完全不重叠",
+    "test 只在配置冻结后跑一次；跑完不得回改 top_keywords/weight/min_score 再重跑同一 test"
+  ]
+}

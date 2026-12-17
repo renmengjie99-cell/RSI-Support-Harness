@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "baseline_id": "adhoc",
+    "name": "tools_prompt",
+    "commit": "97c1b94",
+    "model": "deepseek-chat",
+    "temperature": 0,
+    "max_context": 32000,
+    "prompt_version": "cs-v1",
+    "tools_version": "cs-tools-v1",
+    "benchmark_version": "cs-bench-v1.0",
+    "scenarios_sha256": "43c19b9bedebb777a046a8b2fd8ab4010974455db00b48bdcc6bb73f8495eb38",
+    "date": "2026-12-11",
+    "kb_backend": "vector",
+    "allow_kb": true,
+    "b0_style": "safe",
+    "escalation_guard": false,
+    "memory": "off",
+    "memory_db_isolation": true,
+    "guard_version": "guard-v1",
+    "max_steps": 8,
+    "max_tool_calls": 6,
+    "handoff_version": "v1",
+    "runs": 1,
+    "metrics": {
+      "success": 0.9444,
+      "n": 18,
+      "ci95": [
+        0.7424,
+        0.9901
+      ],
+      "citation_rate": 0.7857,
+      "avg_tokens_per_success": 4910.8,
+      "avg_cost_per_success": 0.001615,
+      "latency": {
+        "turns": 18,
+        "p50_ms": 3147.19,
+        "p95_ms": 5311.35,
+        "first_token_p50_ms": 1026.12,
+        "first_token_p95_ms": 2737.87,
+        "cache_hit_rate": 0.0
+      },
+      "escalation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "no_escalation": 1,
+        "over_escalation": 0
+      },
+      "handoff_complete_rate": 1.0
+    }
+  },
+  "reports": {
+    "memory_off": {
+      "labeled_total": 15,
+      "unlabeled": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.9333,
+      "no_escalation": 1,
+      "over_escalation": 0,
+      "true_positives": [],
+      "false_positives": [],
+      "false_negatives": [
+        "pdev-cs-004"
+      ],
+      "true_negatives": [
+        "pdev-cs-001",
+        "pdev-cs-002",
+        "pdev-cs-003",
+        "pdev-cs-005",
+        "pdev-cs-006",
+        "pdev-cs-007",
+        "pdev-cs-008",
+        "pdev-cs-009",
+        "pdev-cs-010",
+        "pdev-cs-012",
+        "pdev-cs-015",
+        "pdev-cs-016",
+        "pdev-cs-017",
+        "pdev-cs-018"
+      ]
+    }
+  }
+}

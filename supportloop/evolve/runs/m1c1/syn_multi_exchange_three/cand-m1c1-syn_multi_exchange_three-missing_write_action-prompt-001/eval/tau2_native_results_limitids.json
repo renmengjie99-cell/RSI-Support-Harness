@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "agent_mode": "baseline",
+    "task_source": "evals\\rsi\\retail_dev_pool_200.json (custom tasks file)",
+    "tasks_file": "evals\\rsi\\retail_dev_pool_200.json",
+    "policy_file": "evals\\rsi\\seed_policy_generic.md",
+    "policy_sha256": "7b3280f4ae26dc5e188a7571533328bb8c021a475519c8c9fa9b252dd06685e3",
+    "policy_chars": 850,
+    "guard_file": "corecoder\\cs\\evolve\\runs\\m1c1\\syn_multi_exchange_three\\cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001\\guards.json",
+    "guard_sha256": "6c8d722d14a8aa04ad1345cae001d31461b388daa342008ae2aa99c87f6b9ffb",
+    "guard_count": 1,
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "communicate_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 80,
+    "workers": 6,
+    "split_filter": "",
+    "generated_at": "2026-12-17T12:52:09+00:00",
+    "notes": [
+      "Uses tau2 native domain policy, DB, tools, environment, orchestrator, and evaluator.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion and communicate_info semantic judges use deepseek/deepseek-chat (non-official judge choice).",
+      "Usage accounting sums per-message usage/cost in sim.messages (agent + user simulator); evaluator judge calls are not included."
+    ]
+  },
+  "summary": {
+    "total": 8,
+    "success_reward_1": 7,
+    "success_rate": 0.875,
+    "error_count": 0,
+    "db_match_count": 7,
+    "all_actions_matched_count": 7,
+    "nl_assertion_tasks": 0,
+    "nl_assertions_all_met_count": 0,
+    "by_split": {
+      "rsi-synthetic": {
+        "total": 8,
+        "success": 7,
+        "reward_mean": 0.875
+      }
+    },
+    "route_usage": {},
+    "usage": {
+      "tasks_with_usage": 8,
+      "prompt_tokens_total_all": 437409,
+      "completion_tokens_total_all": 10852,
+      "prompt_tokens_total_agent": 391453,
+      "completion_tokens_total_agent": 9029,
+      "prompt_tokens_total_user": 45956,
+      "completion_tokens_total_user": 1823,
+      "cost_total_all": 0.03247808,
+      "cost_total_agent": 0.02677722,
+      "cost_total_user": 0.00570086,
+      "avg_prompt_tokens_per_task_all": 54676.1,
+      "avg_completion_tokens_per_task_all": 1356.5,
+      "avg_cost_per_task_all": 0.00405976,
+      "avg_prompt_tokens_per_task_agent": 48931.6,
+      "avg_cost_per_task_agent": 0.00334715,
+      "cost_per_success_all": 0.00463973,
+      "prompt_tokens_per_success_all": 62487.0
+    },
+    "wall_seconds": 27.77
+  },
+  "details": [
+    {
+      "id": "syn-multi-exch-three-01",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-01_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-01_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-01_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-01_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-01_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-01_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 11.6,
+      "usage_all": {
+        "prompt_tokens": 49620,
+        "completion_tokens": 1221
+      },
+      "usage_agent": {
+        "prompt_tokens": 44696,
+        "completion_tokens": 1036
+      },
+      "usage_user": {
+        "prompt_tokens": 4924,
+        "completion_tokens": 185
+      },
+      "cost_agent": 0.00291082,
+      "cost_user": 0.00060787,
+      "cost_all": 0.00351869,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-02",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-02_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-02_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-02_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-02_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-02_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-02_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 24,
+      "elapsed_s": 16.87,
+      "usage_all": {
+        "prompt_tokens": 70007,
+        "completion_tokens": 1588
+      },
+      "usage_agent": {
+        "prompt_tokens": 61713,
+        "completion_tokens": 1321
+      },
+      "usage_user": {
+        "prompt_tokens": 8294,
+        "completion_tokens": 267
+      },
+      "cost_agent": 0.00350339,
+      "cost_user": 0.00088937,
+      "cost_all": 0.00439276,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-03",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-03_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-03_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-03_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-03_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-03_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-03_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 21,
+      "elapsed_s": 13.88,
+      "usage_all": {
+        "prompt_tokens": 48092,
+        "completion_tokens": 1300
+      },
+      "usage_agent": {
+        "prompt_tokens": 42999,
+        "completion_tokens": 1054
+      },
+      "usage_user": {
+        "prompt_tokens": 5093,
+        "completion_tokens": 246
+      },
+      "cost_agent": 0.00374044,
+      "cost_user": 0.00069414,
+      "cost_all": 0.00443458,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-04",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-04_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-04_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-04_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-04_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-04_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-04_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 15.86,
+      "usage_all": {
+        "prompt_tokens": 62119,
+        "completion_tokens": 1850
+      },
+      "usage_agent": {
+        "prompt_tokens": 56411,
+        "completion_tokens": 1611
+      },
+      "usage_user": {
+        "prompt_tokens": 5708,
+        "completion_tokens": 239
+      },
+      "cost_agent": 0.00372844,
+      "cost_user": 0.00075734,
+      "cost_all": 0.00448578,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-05",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-05_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-05_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-05_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-05_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-05_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-05_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 11.93,
+      "usage_all": {
+        "prompt_tokens": 47025,
+        "completion_tokens": 1361
+      },
+      "usage_agent": {
+        "prompt_tokens": 41961,
+        "completion_tokens": 1123
+      },
+      "usage_user": {
+        "prompt_tokens": 5064,
+        "completion_tokens": 238
+      },
+      "cost_agent": 0.0037,
+      "cost_user": 0.00071347,
+      "cost_all": 0.00441347,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-06",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-06_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-06_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-06_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-06_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-06_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-06_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 12.69,
+      "usage_all": {
+        "prompt_tokens": 52133,
+        "completion_tokens": 1023
+      },
+      "usage_agent": {
+        "prompt_tokens": 46833,
+        "completion_tokens": 837
+      },
+      "usage_user": {
+        "prompt_tokens": 5300,
+        "completion_tokens": 186
+      },
+      "cost_agent": 0.00338838,
+      "cost_user": 0.00060898,
+      "cost_all": 0.00399736,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-07",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-07_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-07_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-07_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-07_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-07_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-07_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 12.53,
+      "usage_all": {
+        "prompt_tokens": 52267,
+        "completion_tokens": 1085
+      },
+      "usage_agent": {
+        "prompt_tokens": 46848,
+        "completion_tokens": 902
+      },
+      "usage_user": {
+        "prompt_tokens": 5419,
+        "completion_tokens": 183
+      },
+      "cost_agent": 0.00264298,
+      "cost_user": 0.00060344,
+      "cost_all": 0.00324642,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-exch-three-08",
+      "split": "rsi-synthetic",
+      "expected_action_count": 6,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-exch-three-08_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-exch-three-08_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-08_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-08_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-exch-three-08_4",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-exch-three-08_5",
+          "matched": false
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 15.4,
+      "usage_all": {
+        "prompt_tokens": 56146,
+        "completion_tokens": 1424
+      },
+      "usage_agent": {
+        "prompt_tokens": 49992,
+        "completion_tokens": 1145
+      },
+      "usage_user": {
+        "prompt_tokens": 6154,
+        "completion_tokens": 279
+      },
+      "cost_agent": 0.00316277,
+      "cost_user": 0.00082625,
+      "cost_all": 0.00398902,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ]
+    }
+  ]
+}

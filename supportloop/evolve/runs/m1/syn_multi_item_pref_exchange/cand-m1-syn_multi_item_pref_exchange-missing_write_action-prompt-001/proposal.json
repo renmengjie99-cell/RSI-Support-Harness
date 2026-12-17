@@ -1,0 +1,21 @@
+{
+  "candidate_id": "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001",
+  "parent_id": "seed",
+  "meta_version": "m1",
+  "q_group": "syn_multi_item_pref_exchange",
+  "failure_class": "missing_write_action",
+  "failure_ids": [
+    "syn-multi-pref-exch-01",
+    "syn-multi-pref-exch-02",
+    "syn-multi-pref-exch-04",
+    "syn-multi-pref-exch-05"
+  ],
+  "support": 4,
+  "missing_tools": [
+    "exchange_delivered_order_items"
+  ],
+  "observation": "Q group syn_multi_item_pref_exchange seed failed 4 task(s) with missing_write_action; missing tools=['exchange_delivered_order_items']; failure_ids=['syn-multi-pref-exch-01', 'syn-multi-pref-exch-02', 'syn-multi-pref-exch-04', 'syn-multi-pref-exch-05'].",
+  "change": "Add prompt guard cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001 to the seed system prompt (always-on, match_any=[]): Operational guard: treat the user's request as a checklist of database-changing actions. For every requested action: (1) verify the relevant order and product details, (2) ask the user for explicit confirmation, (3) immediately make the matching write tool call as your next response, and (4) confirm that the tool call succeeded. Do not end the conversation until every requested write action in the checklist has succeeded; if the user asks for several actions, complete all of them.\n- For a delivered-order exchange, once the user confirms, immediately call exchange_delivered_order_items once with the complete item_ids list, the positionally matching new_item_ids (same product for each pair), and payment_method_id. Never split the items into multiple calls and never end the conversation before the tool call succeeds; if it errors, correct the arguments and retry.",
+  "predicted_effect": "Fix at least one of the 4 missing_write_action failures on syn_multi_item_pref_exchange by prompting the required write-tool call(s): ['exchange_delivered_order_items'].",
+  "falsifier": "Candidate is falsified if, on the same Tq with temperature=0, it does not fix any target failure or lowers the pass count below the seed baseline."
+}

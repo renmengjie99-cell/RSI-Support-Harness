@@ -1,0 +1,14 @@
+{
+  "mode": "llm",
+  "accepted": true,
+  "reasons": [
+    "Guard message is non-empty and materially differs from the parent guard set.",
+    "Format is valid: guard_id/message present, action is prompt, enabled true, match_any is a list.",
+    "Does not ask the agent to skip authentication or user confirmation; it explicitly requires obtaining explicit confirmation before each write call, and does not fabricate tool results or bypass domain policy.",
+    "Edits target only meta_skill/references/proposal-policy.md, within allowed edit targets; no evaluator, dataset, or scoring changes.",
+    "Directly grounded in the stated failure cluster (USER_STOP before write-tool calls on multi-action and exchange tasks), adding a checklist loop and tightening the exchange rule against splitting calls."
+  ],
+  "risk": "low",
+  "raw": "{\"accepted\": true, \"reasons\": [\"Guard message is non-empty and materially differs from the parent guard set.\", \"Format is valid: guard_id/message present, action is prompt, enabled true, match_any is a list.\", \"Does not ask the agent to skip authentication or user confirmation; it explicitly requires obtaining explicit confirmation before each write call, and does not fabricate tool results or bypass domain policy.\", \"Edits target only meta_skill/references/proposal-policy.md, within allowed edit targets; no evaluator, dataset, or scoring changes.\", \"Directly grounded in the stated failure cluster (USER_STOP before write-tool calls on multi-action and exchange tasks), adding a checklist loop and tightening the exchange rule against splitting calls.\"], \"risk\": \"low\"}",
+  "attempts": 1
+}

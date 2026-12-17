@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-17T12:37:11+00:00",
+  "git_commit": "400bb06b73237236ce9834bf848e45d0c0fc6277",
+  "frozen_q": "evals\\rsi\\q_frozen_v1.json",
+  "files": {
+    "evals/results/post_final/rsi_lite/retail_runs/pool_v2_best/tau2_native_results.json": {
+      "sha256": "225b74b417f6ad770363513a63756f880649405c84a03791fb2d06a0cad190f0",
+      "bytes": 397082
+    },
+    "evals/results/post_final/rsi_lite/retail_runs/pool_v2_seed_empty/tau2_native_results.json": {
+      "sha256": "7edab3a516fcccc8454c0330c7c52724805c6bb8ace7f42df2139283032ea8f7",
+      "bytes": 393021
+    },
+    "evals/results/post_final/rsi_lite/retail_runs/pool_v2_seed_generic/tau2_native_results.json": {
+      "sha256": "e2de419188e2fd17d71aa6dcb302cd8dcc1a43db56e3453807b813e005a7ae9b",
+      "bytes": 392925
+    },
+    "evals/rsi/q_frozen_v1.json": {
+      "sha256": "98716994559ee3e6fe0e70bc300c18b0e8fbf84e0404d985a3f16adaebd55124",
+      "bytes": 9870
+    },
+    "evals/rsi/retail_dev_pool_200.json": {
+      "sha256": "722762955f394bdbf9a9d742de8d92b4d099be230fe59220421c4b7216c4b762",
+      "bytes": 542041
+    },
+    "evals/rsi/retail_dev_pool_manifest.json": {
+      "sha256": "a0b4a1696fed5de88a99e8c8144a818941814ed5084d6a00d901e461e8bf3e17",
+      "bytes": 50079
+    },
+    "evals/rsi/seed_policy_empty.md": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evals/rsi/seed_policy_generic.md": {
+      "sha256": "7b3280f4ae26dc5e188a7571533328bb8c021a475519c8c9fa9b252dd06685e3",
+      "bytes": 850
+    },
+    "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/db.json": {
+      "sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+      "bytes": 2811616
+    },
+    "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/policy.md": {
+      "sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+      "bytes": 6699
+    },
+    "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/split_tasks.json": {
+      "sha256": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+      "bytes": 3263
+    },
+    "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/tasks.json": {
+      "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+      "bytes": 345982
+    },
+    "scripts/rsi_retail_precheck.py": {
+      "sha256": "c7e66d404c31d20946ae3a6a91595466cde95bd084ff60d6fc23d82e5101662c",
+      "bytes": 8767
+    },
+    "scripts/rsi_retail_union_precheck.py": {
+      "sha256": "498436221a14ef0d27e59395c8b3df48ce2a6660a09c16a9d8de917a892b2b7a",
+      "bytes": 7360
+    },
+    "scripts/run_tau2_native.py": {
+      "sha256": "71570a95469bc51539e2d53bf5d5d8b610d95e8f5b3527125e624a79d4fcc7ad",
+      "bytes": 20920
+    },
+    "scripts/tau2_guard_agent.py": {
+      "sha256": "a759ce036cf76b62f8aadf8aabff5914e8fd1e1f2f04f20de88aa7f14cfcecef",
+      "bytes": 2706
+    }
+  }
+}

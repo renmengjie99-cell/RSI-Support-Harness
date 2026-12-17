@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "agent_mode": "baseline",
+    "task_source": "evals\\rsi\\retail_dev_pool_200.json (custom tasks file)",
+    "tasks_file": "evals\\rsi\\retail_dev_pool_200.json",
+    "policy_file": "evals\\rsi\\seed_policy_generic.md",
+    "policy_sha256": "7b3280f4ae26dc5e188a7571533328bb8c021a475519c8c9fa9b252dd06685e3",
+    "policy_chars": 850,
+    "guard_file": "corecoder\\cs\\evolve\\runs\\m1\\syn_nl_price_diff_modify\\cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001\\guards.json",
+    "guard_sha256": "ff222bafc53d0cb4c8a621a1f12c887ace682c3708f9b8ddce530de1af7ce766",
+    "guard_count": 1,
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "communicate_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 80,
+    "workers": 6,
+    "split_filter": "",
+    "generated_at": "2026-12-17T13:03:40+00:00",
+    "notes": [
+      "Uses tau2 native domain policy, DB, tools, environment, orchestrator, and evaluator.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion and communicate_info semantic judges use deepseek/deepseek-chat (non-official judge choice).",
+      "Usage accounting sums per-message usage/cost in sim.messages (agent + user simulator); evaluator judge calls are not included."
+    ]
+  },
+  "summary": {
+    "total": 8,
+    "success_reward_1": 6,
+    "success_rate": 0.75,
+    "error_count": 0,
+    "db_match_count": 6,
+    "all_actions_matched_count": 0,
+    "nl_assertion_tasks": 8,
+    "nl_assertions_all_met_count": 8,
+    "by_split": {
+      "rsi-synthetic": {
+        "total": 8,
+        "success": 6,
+        "reward_mean": 0.75
+      }
+    },
+    "route_usage": {},
+    "usage": {
+      "tasks_with_usage": 8,
+      "prompt_tokens_total_all": 345793,
+      "completion_tokens_total_all": 7630,
+      "prompt_tokens_total_agent": 315130,
+      "completion_tokens_total_agent": 6318,
+      "prompt_tokens_total_user": 30663,
+      "completion_tokens_total_user": 1312,
+      "cost_total_all": 0.02299545,
+      "cost_total_agent": 0.01899153,
+      "cost_total_user": 0.00400396,
+      "avg_prompt_tokens_per_task_all": 43224.1,
+      "avg_completion_tokens_per_task_all": 953.8,
+      "avg_cost_per_task_all": 0.00287443,
+      "avg_prompt_tokens_per_task_agent": 39391.2,
+      "avg_cost_per_task_agent": 0.00237394,
+      "cost_per_success_all": 0.00383257,
+      "prompt_tokens_per_success_all": 57632.2
+    },
+    "wall_seconds": 23.46
+  },
+  "details": [
+    {
+      "id": "syn-nl-price-diff-01",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-01_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-01_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-01_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-01_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-01_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they will get back $6.31 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 13.36,
+      "usage_all": {
+        "prompt_tokens": 49749,
+        "completion_tokens": 1090
+      },
+      "usage_agent": {
+        "prompt_tokens": 44412,
+        "completion_tokens": 911
+      },
+      "usage_user": {
+        "prompt_tokens": 5337,
+        "completion_tokens": 179
+      },
+      "cost_agent": 0.00327773,
+      "cost_user": 0.00061168,
+      "cost_all": 0.0038894,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-02",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-02_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-02_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-02_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-02_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-02_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they need to pay an additional $6.00 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 15,
+      "elapsed_s": 11.73,
+      "usage_all": {
+        "prompt_tokens": 32344,
+        "completion_tokens": 855
+      },
+      "usage_agent": {
+        "prompt_tokens": 30059,
+        "completion_tokens": 665
+      },
+      "usage_user": {
+        "prompt_tokens": 2285,
+        "completion_tokens": 190
+      },
+      "cost_agent": 0.00172482,
+      "cost_user": 0.00042428,
+      "cost_all": 0.0021491,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-03",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-03_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-03_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-03_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-03_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-03_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they will get back $43.59 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 16,
+      "elapsed_s": 9.13,
+      "usage_all": {
+        "prompt_tokens": 35868,
+        "completion_tokens": 731
+      },
+      "usage_agent": {
+        "prompt_tokens": 33068,
+        "completion_tokens": 552
+      },
+      "usage_user": {
+        "prompt_tokens": 2800,
+        "completion_tokens": 179
+      },
+      "cost_agent": 0.00260482,
+      "cost_user": 0.00045416,
+      "cost_all": 0.00305897,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-04",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-04_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-04_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-04_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-04_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-04_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they will get back $33.40 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 16,
+      "elapsed_s": 11.35,
+      "usage_all": {
+        "prompt_tokens": 36421,
+        "completion_tokens": 807
+      },
+      "usage_agent": {
+        "prompt_tokens": 33562,
+        "completion_tokens": 705
+      },
+      "usage_user": {
+        "prompt_tokens": 2859,
+        "completion_tokens": 102
+      },
+      "cost_agent": 0.00184529,
+      "cost_user": 0.00034183,
+      "cost_all": 0.00218711,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-05",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-05_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-05_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-05_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-05_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-05_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they need to pay an additional $14.75 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 16,
+      "elapsed_s": 11.71,
+      "usage_all": {
+        "prompt_tokens": 34546,
+        "completion_tokens": 749
+      },
+      "usage_agent": {
+        "prompt_tokens": 31732,
+        "completion_tokens": 634
+      },
+      "usage_user": {
+        "prompt_tokens": 2814,
+        "completion_tokens": 115
+      },
+      "cost_agent": 0.00158741,
+      "cost_user": 0.00038156,
+      "cost_all": 0.00196897,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-06",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-06_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-06_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-06_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-06_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-06_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they need to pay an additional $1.55 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 14.45,
+      "usage_all": {
+        "prompt_tokens": 55266,
+        "completion_tokens": 989
+      },
+      "usage_agent": {
+        "prompt_tokens": 50417,
+        "completion_tokens": 804
+      },
+      "usage_user": {
+        "prompt_tokens": 4849,
+        "completion_tokens": 185
+      },
+      "cost_agent": 0.00325739,
+      "cost_user": 0.00066064,
+      "cost_all": 0.00391802,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-07",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-07_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-07_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-07_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-07_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-07_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they will get back $7.70 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 14.32,
+      "usage_all": {
+        "prompt_tokens": 58800,
+        "completion_tokens": 1399
+      },
+      "usage_agent": {
+        "prompt_tokens": 53294,
+        "completion_tokens": 1184
+      },
+      "usage_user": {
+        "prompt_tokens": 5506,
+        "completion_tokens": 215
+      },
+      "cost_agent": 0.00265726,
+      "cost_user": 0.00063031,
+      "cost_all": 0.00328757,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-nl-price-diff-08",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-nl-price-diff-08_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-nl-price-diff-08_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-nl-price-diff-08_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "syn-nl-price-diff-08_3",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "syn-nl-price-diff-08_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user they will get back $13.04 for the price difference.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 18,
+      "elapsed_s": 9.35,
+      "usage_all": {
+        "prompt_tokens": 42799,
+        "completion_tokens": 1010
+      },
+      "usage_agent": {
+        "prompt_tokens": 38586,
+        "completion_tokens": 863
+      },
+      "usage_user": {
+        "prompt_tokens": 4213,
+        "completion_tokens": 147
+      },
+      "cost_agent": 0.00203681,
+      "cost_user": 0.0004995,
+      "cost_all": 0.00253631,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_nl_price_diff_modify-missing_write_action-prompt-001"
+      ]
+    }
+  ]
+}

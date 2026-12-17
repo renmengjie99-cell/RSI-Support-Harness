@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-12T08:11:06+00:00",
+  "adapter": "dureader_most_related_para",
+  "scope": "smoke_only",
+  "not_full_dureader": true,
+  "input": "public_data\\raw\\dureader\\DuReader-2.0\\data\\preprocessed\\devset\\search.dev.json",
+  "input_total": 5000,
+  "sampled_rows": 200,
+  "queries": 100,
+  "passages": 479,
+  "source": "search",
+  "seed": 42,
+  "suite": "D:\\work\\CoreCoder-CS-Agent\\evals\\public_suite\\scenarios_public_rag_dureader_smoke100.jsonl",
+  "suite_sha256": "fff3edbc43e66e0864fb6173d782bc653f5cccfc22ee66f676df63232b4fc7f5",
+  "corpus": "D:\\work\\CoreCoder-CS-Agent\\public_data\\processed\\dureader_smoke_corpus100.jsonl",
+  "corpus_sha256": "cd6b64fb200fa7322e9b905c77521b8554ce23f4fc2d5222ea5d8ae81360c1a4",
+  "question_types": {
+    "DESCRIPTION": 72,
+    "YES_NO": 6,
+    "ENTITY": 22
+  },
+  "notes": [
+    "Gold = most_related_para of answer_docs[0].",
+    "Corpus = most_related_para from the 5 candidate docs of each sampled query.",
+    "This is a retrieval smoke, not full DuReader and not answer generation."
+  ]
+}

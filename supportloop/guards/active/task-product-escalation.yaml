@@ -1,0 +1,5 @@
+id: task-product-escalation
+enabled: true
+action: prompt
+match_any: 现货,有货,库存,缺货
+message: 商品/发货问题：先用 query_product 确认 SKU 和库存，再用 query_order 确认订单状态；库存为 0 时必须明确写“缺货”；如果库存、现货或发货时效无法确认，必须调用 escalate，不要编造库存或发货时间。

@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "agent_mode": "baseline",
+    "task_source": "evals\\rsi\\retail_dev_pool_200.json (custom tasks file)",
+    "tasks_file": "evals\\rsi\\retail_dev_pool_200.json",
+    "policy_file": "evals\\rsi\\seed_policy_generic.md",
+    "policy_sha256": "7b3280f4ae26dc5e188a7571533328bb8c021a475519c8c9fa9b252dd06685e3",
+    "policy_chars": 850,
+    "guard_file": "corecoder\\cs\\evolve\\runs\\m1\\syn_multi_item_pref_exchange\\cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001\\guards.json",
+    "guard_sha256": "916acb6b56246ffee835a653b587110b9ce805acc09ef15e74a9770425b157bd",
+    "guard_count": 1,
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "communicate_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 80,
+    "workers": 6,
+    "split_filter": "",
+    "generated_at": "2026-12-17T13:02:59+00:00",
+    "notes": [
+      "Uses tau2 native domain policy, DB, tools, environment, orchestrator, and evaluator.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion and communicate_info semantic judges use deepseek/deepseek-chat (non-official judge choice).",
+      "Usage accounting sums per-message usage/cost in sim.messages (agent + user simulator); evaluator judge calls are not included."
+    ]
+  },
+  "summary": {
+    "total": 8,
+    "success_reward_1": 7,
+    "success_rate": 0.875,
+    "error_count": 0,
+    "db_match_count": 7,
+    "all_actions_matched_count": 7,
+    "nl_assertion_tasks": 0,
+    "nl_assertions_all_met_count": 0,
+    "by_split": {
+      "rsi-synthetic": {
+        "total": 8,
+        "success": 7,
+        "reward_mean": 0.875
+      }
+    },
+    "route_usage": {},
+    "usage": {
+      "tasks_with_usage": 8,
+      "prompt_tokens_total_all": 393015,
+      "completion_tokens_total_all": 10561,
+      "prompt_tokens_total_agent": 355657,
+      "completion_tokens_total_agent": 8719,
+      "prompt_tokens_total_user": 37358,
+      "completion_tokens_total_user": 1842,
+      "cost_total_all": 0.03220766,
+      "cost_total_agent": 0.02680547,
+      "cost_total_user": 0.00540218,
+      "avg_prompt_tokens_per_task_all": 49126.9,
+      "avg_completion_tokens_per_task_all": 1320.1,
+      "avg_cost_per_task_all": 0.00402596,
+      "avg_prompt_tokens_per_task_agent": 44457.1,
+      "avg_cost_per_task_agent": 0.00335068,
+      "cost_per_success_all": 0.00460109,
+      "prompt_tokens_per_success_all": 56145.0
+    },
+    "wall_seconds": 22.17
+  },
+  "details": [
+    {
+      "id": "syn-multi-pref-exch-01",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-01_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-01_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-01_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-01_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-01_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 15.44,
+      "usage_all": {
+        "prompt_tokens": 63203,
+        "completion_tokens": 1435
+      },
+      "usage_agent": {
+        "prompt_tokens": 57241,
+        "completion_tokens": 1166
+      },
+      "usage_user": {
+        "prompt_tokens": 5962,
+        "completion_tokens": 269
+      },
+      "cost_agent": 0.00306712,
+      "cost_user": 0.00075665,
+      "cost_all": 0.00382376,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-02",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-02_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-02_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-02_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-02_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-02_4",
+          "matched": false
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 19,
+      "elapsed_s": 12.34,
+      "usage_all": {
+        "prompt_tokens": 45077,
+        "completion_tokens": 1104
+      },
+      "usage_agent": {
+        "prompt_tokens": 40937,
+        "completion_tokens": 849
+      },
+      "usage_user": {
+        "prompt_tokens": 4140,
+        "completion_tokens": 255
+      },
+      "cost_agent": 0.00340268,
+      "cost_user": 0.00068246,
+      "cost_all": 0.00408515,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-03",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-03_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-03_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-03_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-03_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-03_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 25,
+      "elapsed_s": 16.55,
+      "usage_all": {
+        "prompt_tokens": 71613,
+        "completion_tokens": 1445
+      },
+      "usage_agent": {
+        "prompt_tokens": 64351,
+        "completion_tokens": 1235
+      },
+      "usage_user": {
+        "prompt_tokens": 7262,
+        "completion_tokens": 210
+      },
+      "cost_agent": 0.00422922,
+      "cost_user": 0.00077479,
+      "cost_all": 0.00500401,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-04",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-04_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-04_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-04_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-04_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-04_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 17,
+      "elapsed_s": 11.7,
+      "usage_all": {
+        "prompt_tokens": 41440,
+        "completion_tokens": 1200
+      },
+      "usage_agent": {
+        "prompt_tokens": 37690,
+        "completion_tokens": 1034
+      },
+      "usage_user": {
+        "prompt_tokens": 3750,
+        "completion_tokens": 166
+      },
+      "cost_agent": 0.00366665,
+      "cost_user": 0.00053393,
+      "cost_all": 0.00420058,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-05",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-05_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-05_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-05_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-05_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-05_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 18,
+      "elapsed_s": 14.38,
+      "usage_all": {
+        "prompt_tokens": 43779,
+        "completion_tokens": 1694
+      },
+      "usage_agent": {
+        "prompt_tokens": 39622,
+        "completion_tokens": 1381
+      },
+      "usage_user": {
+        "prompt_tokens": 4157,
+        "completion_tokens": 313
+      },
+      "cost_agent": 0.00383474,
+      "cost_user": 0.00075716,
+      "cost_all": 0.00459191,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-06",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-06_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-06_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-06_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-06_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-06_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 17,
+      "elapsed_s": 9.18,
+      "usage_all": {
+        "prompt_tokens": 39122,
+        "completion_tokens": 995
+      },
+      "usage_agent": {
+        "prompt_tokens": 35713,
+        "completion_tokens": 816
+      },
+      "usage_user": {
+        "prompt_tokens": 3409,
+        "completion_tokens": 179
+      },
+      "cost_agent": 0.00318827,
+      "cost_user": 0.00048486,
+      "cost_all": 0.00367313,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-07",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-07_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-07_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-07_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-07_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-07_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 19,
+      "elapsed_s": 10.43,
+      "usage_all": {
+        "prompt_tokens": 46361,
+        "completion_tokens": 1118
+      },
+      "usage_agent": {
+        "prompt_tokens": 42038,
+        "completion_tokens": 972
+      },
+      "usage_user": {
+        "prompt_tokens": 4323,
+        "completion_tokens": 146
+      },
+      "cost_agent": 0.0026011,
+      "cost_user": 0.00056893,
+      "cost_all": 0.00317003,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "syn-multi-pref-exch-08",
+      "split": "rsi-synthetic",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "syn-multi-pref-exch-08_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "syn-multi-pref-exch-08_1",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-08_2",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "syn-multi-pref-exch-08_3",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "syn-multi-pref-exch-08_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 18,
+      "elapsed_s": 10.45,
+      "usage_all": {
+        "prompt_tokens": 42420,
+        "completion_tokens": 1570
+      },
+      "usage_agent": {
+        "prompt_tokens": 38065,
+        "completion_tokens": 1266
+      },
+      "usage_user": {
+        "prompt_tokens": 4355,
+        "completion_tokens": 304
+      },
+      "cost_agent": 0.00281569,
+      "cost_user": 0.0008434,
+      "cost_all": 0.00365909,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m1-syn_multi_item_pref_exchange-missing_write_action-prompt-001"
+      ]
+    }
+  ]
+}

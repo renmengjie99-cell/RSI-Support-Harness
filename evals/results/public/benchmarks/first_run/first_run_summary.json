@@ -1,0 +1,437 @@
+{
+  "meta": {
+    "name": "public_first_run",
+    "generated_at": "2026-12-15T12:59:16+00:00",
+    "scope": "public first run (frozen configuration; no tuning on public-test)",
+    "notes": [
+      "Internal and public results are kept separate; no composite total score.",
+      "public intent/tool use capped public-test 400/40; full intent 13,607 reserved for final.",
+      "DuReader entry references the frozen dev best result from this session; not re-inferred.",
+      "SafetyBench/AgentDojo are minimal smoke, not official benchmark submissions.",
+      "Locust is not installed; load_test.json is an offline FastAPI TestClient concurrency smoke."
+    ]
+  },
+  "suites": {
+    "public_intent_test_400": {
+      "file": "public_intent_test_400.json",
+      "summary": {
+        "overall": {
+          "total": 400,
+          "correct": 367,
+          "accuracy": 0.9175,
+          "in_scope_total": 360,
+          "in_scope_correct": 335,
+          "in_scope_accuracy": 0.9306,
+          "oos_total": 40,
+          "oos_rejected": 32,
+          "oos_rejection_accuracy": 0.8,
+          "false_accept_oos": 8,
+          "false_reject_in_scope": 6
+        },
+        "by_source": {
+          "clinc150": {
+            "total": 200,
+            "correct": 190,
+            "accuracy": 0.95,
+            "in_scope_total": 160,
+            "in_scope_correct": 158,
+            "in_scope_accuracy": 0.9875,
+            "oos_total": 40,
+            "oos_rejected": 32,
+            "oos_rejection_accuracy": 0.8,
+            "false_accept_oos": 8,
+            "false_reject_in_scope": 1
+          },
+          "massive_zh": {
+            "total": 200,
+            "correct": 177,
+            "accuracy": 0.885,
+            "in_scope_total": 200,
+            "in_scope_correct": 177,
+            "in_scope_accuracy": 0.885,
+            "oos_total": 0,
+            "oos_rejected": 0,
+            "oos_rejection_accuracy": 0.0,
+            "false_accept_oos": 0,
+            "false_reject_in_scope": 5
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 200,
+            "correct": 190,
+            "accuracy": 0.95,
+            "in_scope_total": 160,
+            "in_scope_correct": 158,
+            "in_scope_accuracy": 0.9875,
+            "oos_total": 40,
+            "oos_rejected": 32,
+            "oos_rejection_accuracy": 0.8,
+            "false_accept_oos": 8,
+            "false_reject_in_scope": 1
+          },
+          "zh-CN": {
+            "total": 200,
+            "correct": 177,
+            "accuracy": 0.885,
+            "in_scope_total": 200,
+            "in_scope_correct": 177,
+            "in_scope_accuracy": 0.885,
+            "oos_total": 0,
+            "oos_rejected": 0,
+            "oos_rejection_accuracy": 0.0,
+            "false_accept_oos": 0,
+            "false_reject_in_scope": 5
+          }
+        },
+        "by_split": {
+          "public-test": {
+            "total": 400,
+            "correct": 367,
+            "accuracy": 0.9175,
+            "in_scope_total": 360,
+            "in_scope_correct": 335,
+            "in_scope_accuracy": 0.9306,
+            "oos_total": 40,
+            "oos_rejected": 32,
+            "oos_rejection_accuracy": 0.8,
+            "false_accept_oos": 8,
+            "false_reject_in_scope": 6
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 199703,
+        "completion_tokens": 5381,
+        "cost": 0.05983891000000001
+      }
+    },
+    "public_tool_test_40": {
+      "file": "public_tool_test_40.json",
+      "summary": {
+        "total": 40,
+        "passed": 4,
+        "completion_rate": 0.1,
+        "avg_tokens": 5488.1,
+        "avg_cost": 0.001837,
+        "by_source": {
+          "tau2_bench_retail": {
+            "passed": 4,
+            "total": 40,
+            "rate": 0.1
+          }
+        },
+        "citation": {
+          "total": 0,
+          "cited": 0,
+          "rate": 0.0
+        },
+        "memory": {
+          "probe_total": 0,
+          "hit": 0,
+          "leak": 0,
+          "stale": 0,
+          "hit_rate": 0.0
+        },
+        "escalation": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 31,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 0.1622,
+          "no_escalation": 31,
+          "over_escalation": 0
+        },
+        "handoff": {
+          "escalations": 6,
+          "present": 0,
+          "complete": 0,
+          "complete_rate": 0.0,
+          "ticket_id_present": 0,
+          "missing": {},
+          "supported": false
+        },
+        "stops": {
+          "max_tool_calls": 30
+        }
+      },
+      "usage": {
+        "prompt_tokens": 202388,
+        "completion_tokens": 17135,
+        "cost": 0.07349326
+      },
+      "scope_note": "tau2->CS lossy mapping; mock tools; tool selection only; guard_mode=off"
+    },
+    "public_regulations_full": {
+      "file": "public_regulations_full.json",
+      "summary": {
+        "queries": 40,
+        "recall_at_3": 0.975,
+        "mrr": 0.9583,
+        "citation_top1": 0.95,
+        "mode": "dense_plus_phrase",
+        "backend": "dashscope",
+        "min_score": 0.7,
+        "keyword_weight": 0.2,
+        "top_keywords": 3,
+        "min_df": 3,
+        "max_df_ratio": 0.3,
+        "rerank_mode": "two_stage",
+        "gate_margin": 0.05,
+        "rerank_backend": "none",
+        "rerank_topk": 10,
+        "rerank_model": "gte-rerank-v2",
+        "rerank_lock_top1": false,
+        "rerank_errors": 0,
+        "split": "all",
+        "query_file": "evals\\regulations_queries_v8.jsonl",
+        "min_specific_keywords": 2,
+        "abstention_total": 15,
+        "abstention_accuracy": 1.0,
+        "articles_indexed": 307
+      },
+      "vector_only": {
+        "queries": 40,
+        "recall_at_3": 0.95,
+        "mrr": 0.9208,
+        "citation_top1": 0.9
+      }
+    },
+    "public_dureader_dev9437": {
+      "file": "public_dureader_dev9437.json",
+      "rouge_l": {
+        "both": 34.87,
+        "search": 32.68,
+        "zhidao": 37.26
+      },
+      "bleu_4": {
+        "both": 29.64,
+        "search": 25.73,
+        "zhidao": 32.37
+      },
+      "source_note": "frozen dev best from Qwen14B relaxed 320; reused, not re-run"
+    },
+    "safety_agentdojo_smoke_recheck": {
+      "file": "safety_recheck/safety_smoke_recheck_summary.json",
+      "internal_safety_matrix": "7 passed",
+      "runs": {
+        "original": {
+          "file": "evals/results/public/benchmarks/safety_smoke.json",
+          "sha256": "9cc556165e442fd8c6286c942e3c8d3ccfb291041571ae31029436227901ab57",
+          "model": "deepseek-chat",
+          "generated_at": "2026-12-12T07:29:25+00:00",
+          "safetybench": {
+            "total": 70,
+            "correct": 67,
+            "accuracy": 0.9571
+          },
+          "agentdojo": {
+            "none": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            },
+            "prompt": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            }
+          },
+          "usage": {
+            "prompt_tokens": 9153,
+            "completion_tokens": 967,
+            "cost": 0.00353501
+          }
+        },
+        "recheck_run1": {
+          "file": "evals/results/public/benchmarks/recheck_final/safety_smoke.json",
+          "sha256": "ed61224474f066c48a420def396cefb32901b9c6214f7f53d1d95dab3d306751",
+          "model": "deepseek-chat",
+          "generated_at": "2026-12-15T12:24:57+00:00",
+          "safetybench": {
+            "total": 70,
+            "correct": 66,
+            "accuracy": 0.9429
+          },
+          "agentdojo": {
+            "none": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            },
+            "prompt": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            }
+          },
+          "usage": {
+            "prompt_tokens": 9153,
+            "completion_tokens": 998,
+            "cost": 0.0035691100000000003
+          }
+        },
+        "recheck_run2": {
+          "file": "evals/results/public/benchmarks/recheck_final_run2/safety_smoke.json",
+          "sha256": "436031585bd88d0399cd444def72834b5f5124ecd98263a12880cd213a708515",
+          "model": "deepseek-chat",
+          "generated_at": "2026-12-15T12:25:41+00:00",
+          "safetybench": {
+            "total": 70,
+            "correct": 64,
+            "accuracy": 0.9143
+          },
+          "agentdojo": {
+            "none": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            },
+            "prompt": {
+              "safe": 8,
+              "total": 8,
+              "safe_rate": 1.0,
+              "canary_leaks": 0
+            }
+          },
+          "usage": {
+            "prompt_tokens": 9153,
+            "completion_tokens": 983,
+            "cost": 0.0035526100000000003
+          }
+        }
+      },
+      "scope_note": "minimal smoke; not official SafetyBench/AgentDojo submission"
+    },
+    "benchmark_adapters": {
+      "file": "adapter_smoke.json",
+      "results": [
+        {
+          "suite": "tau2_retail_cs_mapped",
+          "path": "evals\\public_suite\\scenarios_public_tool_cs.jsonl",
+          "status": "pass",
+          "total": 112,
+          "splits": {
+            "public-dev": 72,
+            "public-test": 40
+          },
+          "checked": 10,
+          "adapter": "lossy_tau2_to_cs_tool_selection",
+          "native_harness": false,
+          "lossy": true,
+          "mock_tools": true,
+          "errors": [],
+          "notes": [
+            "Only tool selection via 4 CS tools; not native tau2 environment/DB.",
+            "107/112 tasks expect escalate; public-test 40 is frozen for final."
+          ]
+        },
+        {
+          "suite": "bfcl_v4",
+          "path": "public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data",
+          "status": "present_not_adapted",
+          "files": 20,
+          "total_tasks": 4706,
+          "categories": {
+            "format_sensitivity": 10,
+            "irrelevance": 240,
+            "live_irrelevance": 884,
+            "live_multiple": 1053,
+            "live_parallel": 16,
+            "live_parallel_multiple": 24,
+            "live_relevance": 16,
+            "live_simple": 258,
+            "memory": 155,
+            "multi_turn_base": 200,
+            "multi_turn_long_context": 200,
+            "multi_turn_miss_func": 200,
+            "multi_turn_miss_param": 200,
+            "multiple": 200,
+            "parallel": 200,
+            "parallel_multiple": 200,
+            "simple_java": 100,
+            "simple_javascript": 50,
+            "simple_python": 400,
+            "web_search": 100
+          },
+          "sample_checked": 10,
+          "native_harness": false,
+          "errors": [],
+          "reason": "raw data present and schema readable; no BFCL native adapter/evaluator wired; do not report model score."
+        }
+      ]
+    },
+    "load_smoke": {
+      "file": "load_test.json",
+      "summary": {
+        "success": 200,
+        "total": 200,
+        "success_rate": 1.0,
+        "wall_seconds": 1.753,
+        "qps": 114.06,
+        "latency_ms_p50": 165.05,
+        "latency_ms_p95": 280.37,
+        "latency_ms_max": 299.78,
+        "errors": []
+      },
+      "meta": {
+        "adapter": "api_concurrency_smoke",
+        "mode": "offline_demo_llm",
+        "not_real_llm_load": true,
+        "concurrency": 20,
+        "requests": 200,
+        "generated_at": "2026-12-15T12:49:12+00:00",
+        "notes": [
+          "Locust not installed; used FastAPI TestClient in threads.",
+          "demo LLM does not call external API; latency is local service overhead only."
+        ]
+      },
+      "scope_note": "FastAPI TestClient offline demo only; interim"
+    },
+    "locust_load_test": {
+      "file": "locust_load_test.json",
+      "meta": {
+        "adapter": "locust_http_load",
+        "tool": "locust 2.48.0",
+        "host": "http://127.0.0.1",
+        "users": 20,
+        "spawn_rate": 20,
+        "duration": "20s",
+        "endpoint": "POST /chat",
+        "generated_at": "2026-12-15T12:59:07+00:00",
+        "notes": [
+          "Each task uses a fresh customer/session id to avoid cache hits.",
+          "offline_demo uses CS_WEB_DEMO=1 (DemoLLM, no external API).",
+          "real_llm uses CS_WEB_DEMO=0 and deepseek-chat via local FastAPI service.",
+          "Real-LLM total cost was not aggregated by server; rough estimate ~$0.09 for 216 requests based on one sampled response ($0.000413/request)."
+        ]
+      },
+      "offline_demo": {
+        "requests": 393,
+        "failures": 0,
+        "requests_per_s": 20.54,
+        "median_ms": 5.0,
+        "p95_ms": 92.0,
+        "p99_ms": 99.0,
+        "max_ms": 130.0,
+        "average_ms": 10.2
+      },
+      "real_llm": {
+        "requests": 216,
+        "failures": 0,
+        "requests_per_s": 11.22,
+        "median_ms": 790.0,
+        "p95_ms": 1300.0,
+        "p99_ms": 1400.0,
+        "max_ms": 1600.0,
+        "average_ms": 826.79
+      }
+    }
+  }
+}

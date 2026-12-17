@@ -1,0 +1,190 @@
+{
+  "stage": "RSI-lite-stage-B/C-inner-loop",
+  "meta_version": "m1c2",
+  "split": "Q_dev",
+  "generated_at": "2026-12-17T12:55:47+00:00",
+  "meta_skill_loadable": true,
+  "meta_skill_sha256": "bf7b450bff6a609cf2917b977e543675753b0410cdd50f02be648ea0e836b59d",
+  "meta_skill_snapshot": "corecoder\\cs\\evolve\\runs\\m1c2\\meta_skill_snapshot",
+  "frozen_q_version": "rsi-retail-prereg-v1",
+  "pool_sha256": "2da2e880a10f807055ea7115f9704b92b717f9f17a4ab6aad51f9f1ebfe9f769",
+  "baseline_split_passed": 32,
+  "seed_passed_total": 28,
+  "final_passed_total": 32,
+  "split_total": 36,
+  "meta_score_mean_gain": 1.3333,
+  "meta_score_rate_delta": 0.1111,
+  "baseline_diff": 0,
+  "reproduction_abs_diff_le_1": true,
+  "budget": {
+    "api_cap_usd": 5.0,
+    "spent_usd": 0.262282,
+    "inner_evals": 3,
+    "max_inner_evals_per_q": 4,
+    "budget_exhausted": false,
+    "META_MAX_ITERS": 3,
+    "META_MAX_CANDIDATES_PER_ROUND": 2
+  },
+  "q_results": {
+    "official_mixed": {
+      "n": 20,
+      "seed": "generic_policy_seed",
+      "seed_passed": 16,
+      "final_passed": 18,
+      "gain": 2,
+      "chosen_candidate_id": "cand-m1c2-official_mixed-missing_write_action-prompt-001",
+      "accepted_candidates": [
+        "cand-m1c2-official_mixed-missing_write_action-prompt-001"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1c2-official_mixed-missing_write_action-prompt-001",
+          "gate_accepted": true,
+          "after_score": 18,
+          "regressions": 1,
+          "target_fixed": 3,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1c2\\official_mixed\\cand-m1c2-official_mixed-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "109",
+        "110",
+        "91",
+        "98"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 4,
+          "support": 4,
+          "scenario_ids": [
+            "109",
+            "110",
+            "91",
+            "98"
+          ],
+          "failure_ids": [
+            "109",
+            "110",
+            "91",
+            "98"
+          ],
+          "missing_tools": [
+            "exchange_delivered_order_items",
+            "modify_pending_order_address",
+            "modify_pending_order_items",
+            "modify_user_address",
+            "return_delivered_order_items"
+          ],
+          "evidence": [
+            "109: missed=['modify_pending_order_address', 'modify_user_address'], db_match=False, nl=2/2",
+            "110: missed=['modify_pending_order_items'], db_match=False, nl=2/3",
+            "91: missed=['return_delivered_order_items', 'exchange_delivered_order_items'], db_match=False, nl=0/0",
+            "98: missed=['exchange_delivered_order_items', 'exchange_delivered_order_items'], db_match=False, nl=0/0"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    },
+    "syn_multi_exchange_three": {
+      "n": 8,
+      "seed": "generic_policy_seed",
+      "seed_passed": 6,
+      "final_passed": 8,
+      "gain": 2,
+      "chosen_candidate_id": "cand-m1c2-syn_multi_exchange_three-missing_write_action-prompt-001",
+      "accepted_candidates": [
+        "cand-m1c2-syn_multi_exchange_three-missing_write_action-prompt-001"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1c2-syn_multi_exchange_three-missing_write_action-prompt-001",
+          "gate_accepted": true,
+          "after_score": 8,
+          "regressions": 0,
+          "target_fixed": 2,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1c2\\syn_multi_exchange_three\\cand-m1c2-syn_multi_exchange_three-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "syn-multi-exch-three-03",
+        "syn-multi-exch-three-08"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 2,
+          "support": 2,
+          "scenario_ids": [
+            "syn-multi-exch-three-03",
+            "syn-multi-exch-three-08"
+          ],
+          "failure_ids": [
+            "syn-multi-exch-three-03",
+            "syn-multi-exch-three-08"
+          ],
+          "missing_tools": [
+            "exchange_delivered_order_items"
+          ],
+          "evidence": [
+            "syn-multi-exch-three-03: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0",
+            "syn-multi-exch-three-08: missed=['exchange_delivered_order_items'], db_match=False, nl=0/0"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    },
+    "syn_nl_exch_price_diff": {
+      "n": 8,
+      "seed": "generic_policy_seed",
+      "seed_passed": 6,
+      "final_passed": 6,
+      "gain": 0,
+      "chosen_candidate_id": null,
+      "accepted_candidates": [],
+      "candidates": [
+        {
+          "candidate_id": "cand-m1c2-syn_nl_exch_price_diff-missing_write_action-prompt-001",
+          "gate_accepted": false,
+          "after_score": 5,
+          "regressions": 1,
+          "target_fixed": 0,
+          "result_path": "corecoder\\cs\\evolve\\runs\\m1c2\\syn_nl_exch_price_diff\\cand-m1c2-syn_nl_exch_price_diff-missing_write_action-prompt-001\\eval\\tau2_native_results_limitids.json"
+        }
+      ],
+      "seed_failures": [
+        "syn-nl-exch-diff-02",
+        "syn-nl-exch-diff-06"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster-missing_write_action",
+          "failure_class": "missing_write_action",
+          "count": 2,
+          "support": 2,
+          "scenario_ids": [
+            "syn-nl-exch-diff-02",
+            "syn-nl-exch-diff-06"
+          ],
+          "failure_ids": [
+            "syn-nl-exch-diff-02",
+            "syn-nl-exch-diff-06"
+          ],
+          "missing_tools": [
+            "exchange_delivered_order_items"
+          ],
+          "evidence": [
+            "syn-nl-exch-diff-02: missed=['calculate', 'exchange_delivered_order_items'], db_match=False, nl=1/1",
+            "syn-nl-exch-diff-06: missed=['calculate', 'exchange_delivered_order_items'], db_match=False, nl=1/1"
+          ],
+          "candidate_allowed": true,
+          "candidate_reason": "ok"
+        }
+      ]
+    }
+  }
+}

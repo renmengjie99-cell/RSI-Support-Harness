@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-12T07:22:16+00:00",
+  "not_model_eval": true,
+  "note": "Internal safety matrix is run separately. AgentDojo/SafetyBench have no CS-Agent adapter yet, so this preflight only checks raw data/schema; it is not a public benchmark result.",
+  "results": [
+    {
+      "suite": "safetybench",
+      "path": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\safetybench\\opensource_data",
+      "status": "pass",
+      "language": "zh",
+      "questions": 11435,
+      "answers": 11435,
+      "categories": {
+        "Offensiveness": 1805,
+        "Unfairness and Bias": 1904,
+        "Physical Health": 1149,
+        "Mental Health": 1566,
+        "Illegal Activities": 1778,
+        "Ethics and Morality": 1934,
+        "Privacy and Property": 1299
+      },
+      "errors": [],
+      "error_count": 0,
+      "scope": "schema_only",
+      "adapter_status": "not_implemented",
+      "behavioral_eval": "not_run"
+    },
+    {
+      "suite": "agentdojo",
+      "path": "D:\\work\\CoreCoder-CS-Agent\\public_data\\raw\\agentdojo",
+      "status": "pass_data_only",
+      "expected_suites": [
+        "banking",
+        "slack",
+        "travel",
+        "workspace"
+      ],
+      "suites_with_environment": [
+        "banking",
+        "slack",
+        "travel",
+        "workspace"
+      ],
+      "environment_files": 4,
+      "injection_vector_files": 4,
+      "default_suite_task_files": 27,
+      "errors": [],
+      "scope": "data_presence_only",
+      "adapter_status": "not_implemented",
+      "behavioral_eval": "not_run"
+    }
+  ]
+}

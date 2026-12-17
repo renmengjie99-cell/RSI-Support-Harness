@@ -1,0 +1,1060 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "task_source": "tau2-bench-main/data/tau2/domains/retail/tasks.json (base, tasks with actions)",
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 100,
+    "workers": 4,
+    "generated_at": "2026-12-17T03:09:48+00:00",
+    "notes": [
+      "Uses tau2 native retail policy, DB, tools, environment, orchestrator, and evaluator; not the lossy 4-CS-tool mapping.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion judge was switched from default OpenAI judge to deepseek/deepseek-chat due available key; this is a non-official judge choice.",
+      "Original tau2 tasks 24 and 57 have no expected actions and are excluded; 112 action tasks remain."
+    ]
+  },
+  "summary": {
+    "total": 25,
+    "success_reward_1": 19,
+    "success_rate": 0.76,
+    "error_count": 0,
+    "db_match_count": 19,
+    "all_actions_matched_count": 19,
+    "nl_assertion_tasks": 0,
+    "nl_assertions_all_met_count": 0,
+    "by_split": {
+      "public-dev": {
+        "total": 25,
+        "success": 19,
+        "reward_mean": 0.76
+      }
+    },
+    "wall_seconds": 130.38
+  },
+  "details": [
+    {
+      "id": "1",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "1_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "1_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 20.75
+    },
+    {
+      "id": "3",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "3_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "3_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 15,
+      "elapsed_s": 15.68
+    },
+    {
+      "id": "4",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "4_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "4_1",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "4_2",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "4_3",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "4_4",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "4_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 15.82
+    },
+    {
+      "id": "5",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "5_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 19,
+      "elapsed_s": 17.57
+    },
+    {
+      "id": "7",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 4,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "7_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "7_1",
+          "matched": true
+        },
+        {
+          "name": "update_reservation_flights",
+          "action_id": "7_2",
+          "matched": false
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "7_3",
+          "matched": false
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "7_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 19,
+      "elapsed_s": 18.18
+    },
+    {
+      "id": "9",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 4,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "search_direct_flight",
+          "action_id": "9_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 21.93
+    },
+    {
+      "id": "11",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "update_reservation_flights",
+          "action_id": "11_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 21,
+      "elapsed_s": 15.55
+    },
+    {
+      "id": "12",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "12_0",
+          "matched": true
+        },
+        {
+          "name": "search_direct_flight",
+          "action_id": "12_1",
+          "matched": true
+        },
+        {
+          "name": "search_direct_flight",
+          "action_id": "12_2",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "12_3",
+          "matched": false
+        },
+        {
+          "name": "update_reservation_baggages",
+          "action_id": "12_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 25,
+      "elapsed_s": 22.81
+    },
+    {
+      "id": "14",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 5,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "cancel_reservation",
+          "action_id": "14_0",
+          "matched": true
+        },
+        {
+          "name": "book_reservation",
+          "action_id": "14_1",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 25,
+      "elapsed_s": 25.68
+    },
+    {
+      "id": "15",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "update_reservation_flights",
+          "action_id": "15_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 24,
+      "elapsed_s": 17.36
+    },
+    {
+      "id": "17",
+      "split": "public-dev",
+      "expected_action_count": 3,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "update_reservation_flights",
+          "action_id": "17_0",
+          "matched": true
+        },
+        {
+          "name": "update_reservation_passengers",
+          "action_id": "17_1",
+          "matched": true
+        },
+        {
+          "name": "update_reservation_baggages",
+          "action_id": "17_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 26,
+      "elapsed_s": 19.49
+    },
+    {
+      "id": "20",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "book_reservation",
+          "action_id": "20_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 22.21
+    },
+    {
+      "id": "21",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "update_reservation_flights",
+          "action_id": "21_0",
+          "matched": false
+        },
+        {
+          "name": "update_reservation_baggages",
+          "action_id": "21_1",
+          "matched": false
+        }
+      ],
+      "actions_matched": 0,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 31,
+      "elapsed_s": 29.21
+    },
+    {
+      "id": "23",
+      "split": "public-dev",
+      "expected_action_count": 4,
+      "nl_assertion_count": 8,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "cancel_reservation",
+          "action_id": "23_0",
+          "matched": true
+        },
+        {
+          "name": "book_reservation",
+          "action_id": "23_1",
+          "matched": true
+        },
+        {
+          "name": "book_reservation",
+          "action_id": "23_2",
+          "matched": true
+        },
+        {
+          "name": "book_reservation",
+          "action_id": "23_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 33,
+      "elapsed_s": 31.5
+    },
+    {
+      "id": "27",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "27_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 26,
+      "elapsed_s": 18.5
+    },
+    {
+      "id": "33",
+      "split": "public-dev",
+      "expected_action_count": 5,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "33_0",
+          "matched": true
+        },
+        {
+          "name": "search_direct_flight",
+          "action_id": "33_1",
+          "matched": true
+        },
+        {
+          "name": "search_direct_flight",
+          "action_id": "33_2",
+          "matched": false
+        },
+        {
+          "name": "update_reservation_flights",
+          "action_id": "33_3",
+          "matched": true
+        },
+        {
+          "name": "update_reservation_baggages",
+          "action_id": "33_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 28,
+      "elapsed_s": 24.79
+    },
+    {
+      "id": "36",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "36_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 10,
+      "elapsed_s": 10.48
+    },
+    {
+      "id": "38",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 4,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "38_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "38_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 31,
+      "elapsed_s": 24.0
+    },
+    {
+      "id": "39",
+      "split": "public-dev",
+      "expected_action_count": 11,
+      "nl_assertion_count": 4,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "39_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_1",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_2",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_3",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_4",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_5",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_6",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "39_7",
+          "matched": true
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "39_8",
+          "matched": true
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "39_9",
+          "matched": true
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "39_10",
+          "matched": false
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 11,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 17.89
+    },
+    {
+      "id": "40",
+      "split": "public-dev",
+      "expected_action_count": 2,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "40_0",
+          "matched": true
+        },
+        {
+          "name": "update_reservation_passengers",
+          "action_id": "40_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 14,
+      "elapsed_s": 12.46
+    },
+    {
+      "id": "41",
+      "split": "public-dev",
+      "expected_action_count": 8,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "41_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_1",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_2",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_3",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_4",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_5",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_6",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "41_7",
+          "matched": true
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 8,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 25,
+      "elapsed_s": 17.47
+    },
+    {
+      "id": "42",
+      "split": "public-dev",
+      "expected_action_count": 10,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "42_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_1",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_2",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_3",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_4",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_5",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_6",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "42_7",
+          "matched": true
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "42_8",
+          "matched": true
+        },
+        {
+          "name": "cancel_reservation",
+          "action_id": "42_9",
+          "matched": true
+        }
+      ],
+      "actions_matched": 10,
+      "actions_total": 10,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 16.85
+    },
+    {
+      "id": "43",
+      "split": "public-dev",
+      "expected_action_count": 6,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_user_details",
+          "action_id": "43_0",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "43_1",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "43_2",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "43_3",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "43_4",
+          "matched": true
+        },
+        {
+          "name": "get_reservation_details",
+          "action_id": "43_5",
+          "matched": true
+        }
+      ],
+      "actions_matched": 6,
+      "actions_total": 6,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 18.19
+    },
+    {
+      "id": "47",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "47_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 24,
+      "elapsed_s": 24.63
+    },
+    {
+      "id": "49",
+      "split": "public-dev",
+      "expected_action_count": 1,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.COMMUNICATE": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "get_reservation_details",
+          "action_id": "49_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 14,
+      "elapsed_s": 11.7
+    }
+  ]
+}

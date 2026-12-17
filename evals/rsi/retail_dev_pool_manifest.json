@@ -1,0 +1,1838 @@
+{
+  "name": "rsi_retail_dev_pool_200",
+  "generated_at": "2026-12-17T11:51:05+00:00",
+  "pool_path": "evals/rsi/retail_dev_pool_200.json",
+  "pool_sha256": "2da2e880a10f807055ea7115f9704b92b717f9f17a4ab6aad51f9f1ebfe9f769",
+  "total": 200,
+  "source": {
+    "official_retail_train": {
+      "path": "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/tasks.json",
+      "split": "train",
+      "official_train_total": 74,
+      "official_train_action_tasks_used": 72,
+      "official_train_skipped_no_action_ids": [
+        "24",
+        "57"
+      ],
+      "official_test_used": false,
+      "official_test_total": 40
+    },
+    "synthetic_supplement": {
+      "n": 128,
+      "derived_from": [
+        "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/db.json",
+        "public_data/raw/tau2/tau2-bench-main/data/tau2/domains/retail/policy.md"
+      ],
+      "generator": "scripts/build_rsi_retail_pool.py",
+      "validation": "all 128 synthetic tasks replayed successfully in fresh tau2 retail env; DB hash changed",
+      "users_orders_disjoint_from_official": true
+    }
+  },
+  "groups": {
+    "official_address": {
+      "n": 4,
+      "task_ids": [
+        "22",
+        "34",
+        "43",
+        "87"
+      ]
+    },
+    "official_cancel": {
+      "n": 6,
+      "task_ids": [
+        "113",
+        "66",
+        "69",
+        "76",
+        "81",
+        "88"
+      ]
+    },
+    "official_exchange": {
+      "n": 16,
+      "task_ids": [
+        "0",
+        "1",
+        "105",
+        "106",
+        "107",
+        "29",
+        "52",
+        "58",
+        "6",
+        "7",
+        "75",
+        "8",
+        "80",
+        "93",
+        "95",
+        "99"
+      ]
+    },
+    "official_info_transfer": {
+      "n": 2,
+      "task_ids": [
+        "25",
+        "67"
+      ]
+    },
+    "official_mixed": {
+      "n": 20,
+      "task_ids": [
+        "10",
+        "103",
+        "104",
+        "109",
+        "110",
+        "112",
+        "16",
+        "23",
+        "30",
+        "31",
+        "35",
+        "41",
+        "50",
+        "54",
+        "59",
+        "72",
+        "78",
+        "91",
+        "96",
+        "98"
+      ]
+    },
+    "official_modify_pending_items": {
+      "n": 9,
+      "task_ids": [
+        "15",
+        "20",
+        "21",
+        "3",
+        "37",
+        "4",
+        "44",
+        "63",
+        "85"
+      ]
+    },
+    "official_return": {
+      "n": 15,
+      "task_ids": [
+        "11",
+        "13",
+        "14",
+        "19",
+        "2",
+        "28",
+        "46",
+        "47",
+        "48",
+        "73",
+        "82",
+        "83",
+        "84",
+        "89",
+        "92"
+      ]
+    },
+    "syn_address_infer_multi": {
+      "n": 8,
+      "task_ids": [
+        "syn-addr-infer-multi-01",
+        "syn-addr-infer-multi-02",
+        "syn-addr-infer-multi-03",
+        "syn-addr-infer-multi-04",
+        "syn-addr-infer-multi-05",
+        "syn-addr-infer-multi-06",
+        "syn-addr-infer-multi-07",
+        "syn-addr-infer-multi-08"
+      ]
+    },
+    "syn_cond_cheapest_exchange": {
+      "n": 8,
+      "task_ids": [
+        "syn-cond-cheapest-01",
+        "syn-cond-cheapest-02",
+        "syn-cond-cheapest-03",
+        "syn-cond-cheapest-04",
+        "syn-cond-cheapest-05",
+        "syn-cond-cheapest-06",
+        "syn-cond-cheapest-07",
+        "syn-cond-cheapest-08"
+      ]
+    },
+    "syn_cond_fallback_exchange": {
+      "n": 8,
+      "task_ids": [
+        "syn-cond-fallback-01",
+        "syn-cond-fallback-02",
+        "syn-cond-fallback-03",
+        "syn-cond-fallback-04",
+        "syn-cond-fallback-05",
+        "syn-cond-fallback-06",
+        "syn-cond-fallback-07",
+        "syn-cond-fallback-08"
+      ]
+    },
+    "syn_count_and_modify": {
+      "n": 8,
+      "task_ids": [
+        "syn-count-modify-01",
+        "syn-count-modify-02",
+        "syn-count-modify-03",
+        "syn-count-modify-04",
+        "syn-count-modify-05",
+        "syn-count-modify-06",
+        "syn-count-modify-07",
+        "syn-count-modify-08"
+      ]
+    },
+    "syn_multi_exchange_three": {
+      "n": 8,
+      "task_ids": [
+        "syn-multi-exch-three-01",
+        "syn-multi-exch-three-02",
+        "syn-multi-exch-three-03",
+        "syn-multi-exch-three-04",
+        "syn-multi-exch-three-05",
+        "syn-multi-exch-three-06",
+        "syn-multi-exch-three-07",
+        "syn-multi-exch-three-08"
+      ]
+    },
+    "syn_multi_item_pref_exchange": {
+      "n": 8,
+      "task_ids": [
+        "syn-multi-pref-exch-01",
+        "syn-multi-pref-exch-02",
+        "syn-multi-pref-exch-03",
+        "syn-multi-pref-exch-04",
+        "syn-multi-pref-exch-05",
+        "syn-multi-pref-exch-06",
+        "syn-multi-pref-exch-07",
+        "syn-multi-pref-exch-08"
+      ]
+    },
+    "syn_multi_order_three_actions": {
+      "n": 8,
+      "task_ids": [
+        "syn-multi-three-actions-01",
+        "syn-multi-three-actions-02",
+        "syn-multi-three-actions-03",
+        "syn-multi-three-actions-04",
+        "syn-multi-three-actions-05",
+        "syn-multi-three-actions-06",
+        "syn-multi-three-actions-07",
+        "syn-multi-three-actions-08"
+      ]
+    },
+    "syn_multi_return_exchange": {
+      "n": 8,
+      "task_ids": [
+        "syn-multi-return-exch-01",
+        "syn-multi-return-exch-02",
+        "syn-multi-return-exch-03",
+        "syn-multi-return-exch-04",
+        "syn-multi-return-exch-05",
+        "syn-multi-return-exch-06",
+        "syn-multi-return-exch-07",
+        "syn-multi-return-exch-08"
+      ]
+    },
+    "syn_multi_user_order_address": {
+      "n": 8,
+      "task_ids": [
+        "syn-multi-user-order-addr-01",
+        "syn-multi-user-order-addr-02",
+        "syn-multi-user-order-addr-03",
+        "syn-multi-user-order-addr-04",
+        "syn-multi-user-order-addr-05",
+        "syn-multi-user-order-addr-06",
+        "syn-multi-user-order-addr-07",
+        "syn-multi-user-order-addr-08"
+      ]
+    },
+    "syn_nl_cancel_refund": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-cancel-refund-01",
+        "syn-nl-cancel-refund-02",
+        "syn-nl-cancel-refund-03",
+        "syn-nl-cancel-refund-04",
+        "syn-nl-cancel-refund-05",
+        "syn-nl-cancel-refund-06",
+        "syn-nl-cancel-refund-07",
+        "syn-nl-cancel-refund-08"
+      ]
+    },
+    "syn_nl_exch_price_diff": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-exch-diff-01",
+        "syn-nl-exch-diff-02",
+        "syn-nl-exch-diff-03",
+        "syn-nl-exch-diff-04",
+        "syn-nl-exch-diff-05",
+        "syn-nl-exch-diff-06",
+        "syn-nl-exch-diff-07",
+        "syn-nl-exch-diff-08"
+      ]
+    },
+    "syn_nl_multi_exchange_total_diff": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-multi-exch-diff-01",
+        "syn-nl-multi-exch-diff-02",
+        "syn-nl-multi-exch-diff-03",
+        "syn-nl-multi-exch-diff-04",
+        "syn-nl-multi-exch-diff-05",
+        "syn-nl-multi-exch-diff-06",
+        "syn-nl-multi-exch-diff-07",
+        "syn-nl-multi-exch-diff-08"
+      ]
+    },
+    "syn_nl_multi_order_total": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-order-total-01",
+        "syn-nl-order-total-02",
+        "syn-nl-order-total-03",
+        "syn-nl-order-total-04",
+        "syn-nl-order-total-05",
+        "syn-nl-order-total-06",
+        "syn-nl-order-total-07",
+        "syn-nl-order-total-08"
+      ]
+    },
+    "syn_nl_price_diff_modify": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-price-diff-01",
+        "syn-nl-price-diff-02",
+        "syn-nl-price-diff-03",
+        "syn-nl-price-diff-04",
+        "syn-nl-price-diff-05",
+        "syn-nl-price-diff-06",
+        "syn-nl-price-diff-07",
+        "syn-nl-price-diff-08"
+      ]
+    },
+    "syn_nl_return_refund": {
+      "n": 8,
+      "task_ids": [
+        "syn-nl-return-refund-01",
+        "syn-nl-return-refund-02",
+        "syn-nl-return-refund-03",
+        "syn-nl-return-refund-04",
+        "syn-nl-return-refund-05",
+        "syn-nl-return-refund-06",
+        "syn-nl-return-refund-07",
+        "syn-nl-return-refund-08"
+      ]
+    },
+    "syn_upgrade_most_expensive": {
+      "n": 8,
+      "task_ids": [
+        "syn-upgrade-most-exp-01",
+        "syn-upgrade-most-exp-02",
+        "syn-upgrade-most-exp-03",
+        "syn-upgrade-most-exp-04",
+        "syn-upgrade-most-exp-05",
+        "syn-upgrade-most-exp-06",
+        "syn-upgrade-most-exp-07",
+        "syn-upgrade-most-exp-08"
+      ]
+    }
+  },
+  "task_meta": {
+    "0": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "1": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "2": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "3": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "4": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    "6": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "7": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "8": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "10": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    "11": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    "13": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "14": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    "15": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "16": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "cancel_pending_order",
+        "cancel_pending_order",
+        "return_delivered_order_items"
+      ]
+    },
+    "19": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "20": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "21": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "22": {
+      "source": "official_retail_train",
+      "group": "official_address",
+      "write_tools": [
+        "modify_user_address",
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "23": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    "25": {
+      "source": "official_retail_train",
+      "group": "official_info_transfer",
+      "write_tools": []
+    },
+    "28": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    "29": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "30": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "return_delivered_order_items",
+        "cancel_pending_order",
+        "return_delivered_order_items"
+      ]
+    },
+    "31": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "cancel_pending_order",
+        "return_delivered_order_items"
+      ]
+    },
+    "34": {
+      "source": "official_retail_train",
+      "group": "official_address",
+      "write_tools": [
+        "modify_pending_order_address"
+      ]
+    },
+    "35": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "return_delivered_order_items",
+        "modify_pending_order_items"
+      ]
+    },
+    "37": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "41": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_address",
+        "modify_user_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "43": {
+      "source": "official_retail_train",
+      "group": "official_address",
+      "write_tools": [
+        "modify_user_address"
+      ]
+    },
+    "44": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "46": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "47": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "48": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "50": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "transfer_to_human_agents"
+      ]
+    },
+    "52": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "54": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "cancel_pending_order",
+        "cancel_pending_order",
+        "return_delivered_order_items"
+      ]
+    },
+    "58": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "59": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "cancel_pending_order",
+        "modify_pending_order_address"
+      ]
+    },
+    "63": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "66": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "67": {
+      "source": "official_retail_train",
+      "group": "official_info_transfer",
+      "write_tools": []
+    },
+    "69": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "72": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "73": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "75": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "76": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order",
+        "cancel_pending_order"
+      ]
+    },
+    "78": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "80": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "81": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order",
+        "cancel_pending_order"
+      ]
+    },
+    "82": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "83": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "84": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "85": {
+      "source": "official_retail_train",
+      "group": "official_modify_pending_items",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "87": {
+      "source": "official_retail_train",
+      "group": "official_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_address",
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "88": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "89": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "91": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "92": {
+      "source": "official_retail_train",
+      "group": "official_return",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    "93": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "95": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "96": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "98": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "99": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "103": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items",
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "104": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "return_delivered_order_items",
+        "return_delivered_order_items",
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "return_delivered_order_items"
+      ]
+    },
+    "105": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "106": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "107": {
+      "source": "official_retail_train",
+      "group": "official_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "109": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "110": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "112": {
+      "source": "official_retail_train",
+      "group": "official_mixed",
+      "write_tools": [
+        "modify_pending_order_items",
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "113": {
+      "source": "official_retail_train",
+      "group": "official_cancel",
+      "write_tools": [
+        "cancel_pending_order",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-exch-three-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-exch-three-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_exchange_three",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-fallback-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_fallback_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-cond-cheapest-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_cond_cheapest_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-price-diff-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-price-diff-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_price_diff_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-nl-cancel-refund-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-nl-cancel-refund-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_cancel_refund",
+      "write_tools": [
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-user-order-addr-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-user-order-addr-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_user_order_address",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_user_address"
+      ]
+    },
+    "syn-multi-return-exch-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-return-exch-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_return_exchange",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-exch-diff-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_exch_price_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-return-refund-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_return_refund",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-order-total-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_order_total",
+      "write_tools": [
+        "return_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-nl-multi-exch-diff-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_nl_multi_exchange_total_diff",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-count-modify-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-count-modify-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_count_and_modify",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-addr-infer-multi-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_address_infer_multi",
+      "write_tools": [
+        "modify_pending_order_address",
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-upgrade-most-exp-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_upgrade_most_expensive",
+      "write_tools": [
+        "modify_pending_order_items"
+      ]
+    },
+    "syn-multi-three-actions-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-three-actions-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_order_three_actions",
+      "write_tools": [
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
+        "cancel_pending_order"
+      ]
+    },
+    "syn-multi-pref-exch-01": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-02": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-03": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-04": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-05": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-06": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-07": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    },
+    "syn-multi-pref-exch-08": {
+      "source": "synthetic_retail_db",
+      "group": "syn_multi_item_pref_exchange",
+      "write_tools": [
+        "exchange_delivered_order_items"
+      ]
+    }
+  }
+}

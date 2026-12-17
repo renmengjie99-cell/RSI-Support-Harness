@@ -1,0 +1,47 @@
+{
+  "version": "reg-hybrid-v6",
+  "parent": "reg-hybrid-v5",
+  "frozen_at": "2026-12-11",
+  "status": "frozen_before_test",
+  "embedding": {
+    "backend": "dashscope",
+    "model": "text-embedding-v4",
+    "batch_size": 10
+  },
+  "retrieval": {
+    "mode": "dense_plus_phrase",
+    "rerank_mode": "two_stage",
+    "gate_margin": 0.05,
+    "top_keywords": 3,
+    "keyword_weight": 0.2,
+    "min_df": 3,
+    "tokenizer": "jieba.lcut"
+  },
+  "reranker": {
+    "backend": "dashscope",
+    "model": "gte-rerank-v2",
+    "topk": 10,
+    "lock_top1": true
+  },
+  "abstention": {
+    "min_score": 0.6
+  },
+  "data": {
+    "query_file": "evals/regulations_queries_v6.jsonl",
+    "query_file_sha256": "f09952f72f918690a689f83b1cc77700eb2bca48c1b6fb0c0a603f3954a5a1af",
+    "dev": "reg-01..reg-20",
+    "test": "test6-01..test6-20",
+    "abstain_dev": "abs-dev-01..abs-dev-05",
+    "abstain_test": "abs6-test-01..abs6-test-10",
+    "previous_tests": "test-v1..v5 burned"
+  },
+  "code": {
+    "regulations_smoke": "evals/regulations_smoke.py",
+    "regulations_smoke_sha256": "f9a45ac35358dda917eca2aae8e4d81a53263384ad16b080eb8a2dac9fcc02e8"
+  },
+  "notes": [
+    "v6 = v5 margin gate + gte-rerank-v2，topK=10，锁 top1 只重排 2..K",
+    "锁 top1 是为了不让 reranker 破坏 dev 20/20；reranker 只影响 rank2/3、MRR、recall@3",
+    "test-v6 只跑一次；不得根据结果改 rerank/gate"
+  ]
+}

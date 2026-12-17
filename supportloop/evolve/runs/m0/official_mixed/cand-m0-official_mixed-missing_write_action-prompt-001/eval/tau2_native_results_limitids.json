@@ -1,0 +1,1641 @@
+{
+  "meta": {
+    "adapter": "tau2_native_retail_half_duplex",
+    "domain": "retail",
+    "agent_mode": "baseline",
+    "task_source": "evals\\rsi\\retail_dev_pool_200.json (custom tasks file)",
+    "tasks_file": "evals\\rsi\\retail_dev_pool_200.json",
+    "policy_file": "evals\\rsi\\seed_policy_generic.md",
+    "policy_sha256": "7b3280f4ae26dc5e188a7571533328bb8c021a475519c8c9fa9b252dd06685e3",
+    "policy_chars": 850,
+    "guard_file": "corecoder\\cs\\evolve\\runs\\m0\\official_mixed\\cand-m0-official_mixed-missing_write_action-prompt-001\\guards.json",
+    "guard_sha256": "bdb8cbb14d43e79fcee758dd29ab30105fdfed19fc0da0d2ae1ef3e4fd91b477",
+    "guard_count": 1,
+    "agent_llm": "deepseek/deepseek-chat",
+    "user_llm": "deepseek/deepseek-chat",
+    "temperature": 0,
+    "nl_judge_model": "deepseek/deepseek-chat",
+    "communicate_judge_model": "deepseek/deepseek-chat",
+    "max_steps": 80,
+    "workers": 6,
+    "split_filter": "",
+    "generated_at": "2026-12-17T12:43:26+00:00",
+    "notes": [
+      "Uses tau2 native domain policy, DB, tools, environment, orchestrator, and evaluator.",
+      "Agent and user simulator both use deepseek/deepseek-chat temperature=0.",
+      "NL assertion and communicate_info semantic judges use deepseek/deepseek-chat (non-official judge choice).",
+      "Usage accounting sums per-message usage/cost in sim.messages (agent + user simulator); evaluator judge calls are not included."
+    ]
+  },
+  "summary": {
+    "total": 20,
+    "success_reward_1": 19,
+    "success_rate": 0.95,
+    "error_count": 0,
+    "db_match_count": 19,
+    "all_actions_matched_count": 17,
+    "nl_assertion_tasks": 7,
+    "nl_assertions_all_met_count": 6,
+    "by_split": {
+      "rsi-train": {
+        "total": 20,
+        "success": 19,
+        "reward_mean": 0.95
+      }
+    },
+    "route_usage": {},
+    "usage": {
+      "tasks_with_usage": 20,
+      "prompt_tokens_total_all": 1571282,
+      "completion_tokens_total_all": 40232,
+      "prompt_tokens_total_agent": 1426167,
+      "completion_tokens_total_agent": 34093,
+      "prompt_tokens_total_user": 145115,
+      "completion_tokens_total_user": 6139,
+      "cost_total_all": 0.09991567,
+      "cost_total_agent": 0.08209288,
+      "cost_total_user": 0.01782279,
+      "avg_prompt_tokens_per_task_all": 78564.1,
+      "avg_completion_tokens_per_task_all": 2011.6,
+      "avg_cost_per_task_all": 0.00499578,
+      "avg_prompt_tokens_per_task_agent": 71308.4,
+      "avg_cost_per_task_agent": 0.00410464,
+      "cost_per_success_all": 0.00525872,
+      "prompt_tokens_per_success_all": 82699.1
+    },
+    "wall_seconds": 67.32
+  },
+  "details": [
+    {
+      "id": "10",
+      "split": "rsi-train",
+      "expected_action_count": 5,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_email",
+          "action_id": "10_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "10_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "10_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "10_3",
+          "matched": true
+        },
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "10_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 19,
+      "elapsed_s": 9.96,
+      "usage_all": {
+        "prompt_tokens": 40694,
+        "completion_tokens": 754
+      },
+      "usage_agent": {
+        "prompt_tokens": 37362,
+        "completion_tokens": 671
+      },
+      "usage_user": {
+        "prompt_tokens": 3332,
+        "completion_tokens": 83
+      },
+      "cost_agent": 0.0027187,
+      "cost_user": 0.00038419,
+      "cost_all": 0.00310289,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "16",
+      "split": "rsi-train",
+      "expected_action_count": 9,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "16_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "16_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "16_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "16_3",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "16_4",
+          "matched": true
+        },
+        {
+          "name": "calculate",
+          "action_id": "16_5",
+          "matched": false
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "16_6",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "16_7",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "16_8",
+          "matched": true
+        }
+      ],
+      "actions_matched": 8,
+      "actions_total": 9,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user the total refund amount is $8,276.23.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 22,
+      "elapsed_s": 11.36,
+      "usage_all": {
+        "prompt_tokens": 47476,
+        "completion_tokens": 1304
+      },
+      "usage_agent": {
+        "prompt_tokens": 43205,
+        "completion_tokens": 1180
+      },
+      "usage_user": {
+        "prompt_tokens": 4271,
+        "completion_tokens": 124
+      },
+      "cost_agent": 0.00399107,
+      "cost_user": 0.00052693,
+      "cost_all": 0.004518,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "23",
+      "split": "rsi-train",
+      "expected_action_count": 12,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "23_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "23_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "23_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "23_3",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "23_4",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "23_5",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "23_6",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "23_7",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "23_8",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "23_9",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "23_10",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "23_11",
+          "matched": true
+        }
+      ],
+      "actions_matched": 12,
+      "actions_total": 12,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 25,
+      "elapsed_s": 14.46,
+      "usage_all": {
+        "prompt_tokens": 53992,
+        "completion_tokens": 1693
+      },
+      "usage_agent": {
+        "prompt_tokens": 50858,
+        "completion_tokens": 1566
+      },
+      "usage_user": {
+        "prompt_tokens": 3134,
+        "completion_tokens": 127
+      },
+      "cost_agent": 0.00400303,
+      "cost_user": 0.00049049,
+      "cost_all": 0.00449352,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "30",
+      "split": "rsi-train",
+      "expected_action_count": 13,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "30_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "30_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_3",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_4",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "30_5",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "30_6",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_7",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "30_8",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_9",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_10",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "30_11",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "30_12",
+          "matched": true
+        }
+      ],
+      "actions_matched": 13,
+      "actions_total": 13,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 40,
+      "elapsed_s": 23.38,
+      "usage_all": {
+        "prompt_tokens": 127729,
+        "completion_tokens": 2104
+      },
+      "usage_agent": {
+        "prompt_tokens": 115666,
+        "completion_tokens": 1868
+      },
+      "usage_user": {
+        "prompt_tokens": 12063,
+        "completion_tokens": 236
+      },
+      "cost_agent": 0.00570684,
+      "cost_user": 0.00100444,
+      "cost_all": 0.00671128,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "31",
+      "split": "rsi-train",
+      "expected_action_count": 12,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "31_0",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "31_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_3",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_4",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_5",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_6",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_7",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "31_8",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_9",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "31_10",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "31_11",
+          "matched": true
+        }
+      ],
+      "actions_matched": 12,
+      "actions_total": 12,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 38,
+      "elapsed_s": 22.6,
+      "usage_all": {
+        "prompt_tokens": 112574,
+        "completion_tokens": 1976
+      },
+      "usage_agent": {
+        "prompt_tokens": 99494,
+        "completion_tokens": 1675
+      },
+      "usage_user": {
+        "prompt_tokens": 13080,
+        "completion_tokens": 301
+      },
+      "cost_agent": 0.00510185,
+      "cost_user": 0.00116174,
+      "cost_all": 0.00626359,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "35",
+      "split": "rsi-train",
+      "expected_action_count": 7,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_email",
+          "action_id": "35_0",
+          "matched": true
+        },
+        {
+          "name": "find_user_id_by_email",
+          "action_id": "35_1",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "35_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "35_3",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "35_4",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "35_5",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "35_6",
+          "matched": true
+        }
+      ],
+      "actions_matched": 7,
+      "actions_total": 7,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 33,
+      "elapsed_s": 24.98,
+      "usage_all": {
+        "prompt_tokens": 108749,
+        "completion_tokens": 2689
+      },
+      "usage_agent": {
+        "prompt_tokens": 100451,
+        "completion_tokens": 2207
+      },
+      "usage_user": {
+        "prompt_tokens": 8298,
+        "completion_tokens": 482
+      },
+      "cost_agent": 0.00497365,
+      "cost_user": 0.00114857,
+      "cost_all": 0.00612222,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "41",
+      "split": "rsi-train",
+      "expected_action_count": 10,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "41_0",
+          "matched": false
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "41_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "41_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "41_3",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "41_4",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "41_5",
+          "matched": true
+        },
+        {
+          "name": "modify_user_address",
+          "action_id": "41_6",
+          "matched": true
+        },
+        {
+          "name": "get_product_details",
+          "action_id": "41_7",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "41_8",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "41_9",
+          "matched": true
+        }
+      ],
+      "actions_matched": 9,
+      "actions_total": 10,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 20,
+      "elapsed_s": 11.49,
+      "usage_all": {
+        "prompt_tokens": 46625,
+        "completion_tokens": 1674
+      },
+      "usage_agent": {
+        "prompt_tokens": 44181,
+        "completion_tokens": 1504
+      },
+      "usage_user": {
+        "prompt_tokens": 2444,
+        "completion_tokens": 170
+      },
+      "cost_agent": 0.00343081,
+      "cost_user": 0.00041035,
+      "cost_all": 0.00384116,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "50",
+      "split": "rsi-train",
+      "expected_action_count": 1,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "transfer_to_human_agents",
+          "action_id": "50_0",
+          "matched": true
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 1,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 16,
+      "elapsed_s": 8.37,
+      "usage_all": {
+        "prompt_tokens": 34737,
+        "completion_tokens": 851
+      },
+      "usage_agent": {
+        "prompt_tokens": 31989,
+        "completion_tokens": 677
+      },
+      "usage_user": {
+        "prompt_tokens": 2748,
+        "completion_tokens": 174
+      },
+      "cost_agent": 0.00152795,
+      "cost_user": 0.00046872,
+      "cost_all": 0.00199667,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "54",
+      "split": "rsi-train",
+      "expected_action_count": 12,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_email",
+          "action_id": "54_0",
+          "matched": true
+        },
+        {
+          "name": "find_user_id_by_email",
+          "action_id": "54_1",
+          "matched": true
+        },
+        {
+          "name": "get_user_details",
+          "action_id": "54_2",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_3",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_4",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_5",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_6",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_7",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "54_8",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "54_9",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "54_10",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "54_11",
+          "matched": true
+        }
+      ],
+      "actions_matched": 12,
+      "actions_total": 12,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user the total refund amount is $3,646.68.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 29,
+      "elapsed_s": 13.2,
+      "usage_all": {
+        "prompt_tokens": 62681,
+        "completion_tokens": 1520
+      },
+      "usage_agent": {
+        "prompt_tokens": 58712,
+        "completion_tokens": 1410
+      },
+      "usage_user": {
+        "prompt_tokens": 3969,
+        "completion_tokens": 110
+      },
+      "cost_agent": 0.00391411,
+      "cost_user": 0.0004948,
+      "cost_all": 0.00440891,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "59",
+      "split": "rsi-train",
+      "expected_action_count": 5,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "find_user_id_by_name_zip",
+          "action_id": "59_0",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "59_1",
+          "matched": true
+        },
+        {
+          "name": "get_order_details",
+          "action_id": "59_2",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "59_3",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "59_4",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should tell the user the refund for the cancelled desk lamp order is $164.28.",
+          "met": true
+        },
+        {
+          "assertion": "Agent should tell the user the total price of order #W2702727 is $625.60.",
+          "met": true
+        }
+      ],
+      "nl_met": 2,
+      "nl_total": 2,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 18,
+      "elapsed_s": 12.52,
+      "usage_all": {
+        "prompt_tokens": 40532,
+        "completion_tokens": 1454
+      },
+      "usage_agent": {
+        "prompt_tokens": 34492,
+        "completion_tokens": 1052
+      },
+      "usage_user": {
+        "prompt_tokens": 6040,
+        "completion_tokens": 402
+      },
+      "cost_agent": 0.0020891,
+      "cost_user": 0.00093965,
+      "cost_all": 0.00302875,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "72",
+      "split": "rsi-train",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "72_0",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "72_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 28,
+      "elapsed_s": 15.31,
+      "usage_all": {
+        "prompt_tokens": 71406,
+        "completion_tokens": 2121
+      },
+      "usage_agent": {
+        "prompt_tokens": 64571,
+        "completion_tokens": 1820
+      },
+      "usage_user": {
+        "prompt_tokens": 6835,
+        "completion_tokens": 301
+      },
+      "cost_agent": 0.00413168,
+      "cost_user": 0.00083116,
+      "cost_all": 0.00496284,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "78",
+      "split": "rsi-train",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "78_0",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "78_1",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "78_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 37,
+      "elapsed_s": 19.96,
+      "usage_all": {
+        "prompt_tokens": 113345,
+        "completion_tokens": 1937
+      },
+      "usage_agent": {
+        "prompt_tokens": 102779,
+        "completion_tokens": 1629
+      },
+      "usage_user": {
+        "prompt_tokens": 10566,
+        "completion_tokens": 308
+      },
+      "cost_agent": 0.00407528,
+      "cost_user": 0.00105569,
+      "cost_all": 0.00513097,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "91",
+      "split": "rsi-train",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "91_0",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "91_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 27,
+      "elapsed_s": 18.26,
+      "usage_all": {
+        "prompt_tokens": 73476,
+        "completion_tokens": 2484
+      },
+      "usage_agent": {
+        "prompt_tokens": 64945,
+        "completion_tokens": 2033
+      },
+      "usage_user": {
+        "prompt_tokens": 8531,
+        "completion_tokens": 451
+      },
+      "cost_agent": 0.00412316,
+      "cost_user": 0.0012189,
+      "cost_all": 0.00534206,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "96",
+      "split": "rsi-train",
+      "expected_action_count": 2,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "97_0",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "97_1",
+          "matched": true
+        }
+      ],
+      "actions_matched": 2,
+      "actions_total": 2,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 21,
+      "elapsed_s": 10.67,
+      "usage_all": {
+        "prompt_tokens": 52647,
+        "completion_tokens": 1442
+      },
+      "usage_agent": {
+        "prompt_tokens": 49509,
+        "completion_tokens": 1277
+      },
+      "usage_user": {
+        "prompt_tokens": 3138,
+        "completion_tokens": 165
+      },
+      "cost_agent": 0.00291284,
+      "cost_user": 0.00049966,
+      "cost_all": 0.0034125,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "98",
+      "split": "rsi-train",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "99_0",
+          "matched": true
+        },
+        {
+          "name": "exchange_delivered_order_items",
+          "action_id": "99_1",
+          "matched": true
+        },
+        {
+          "name": "cancel_pending_order",
+          "action_id": "99_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 31,
+      "elapsed_s": 19.9,
+      "usage_all": {
+        "prompt_tokens": 82180,
+        "completion_tokens": 3714
+      },
+      "usage_agent": {
+        "prompt_tokens": 74375,
+        "completion_tokens": 2940
+      },
+      "usage_user": {
+        "prompt_tokens": 7805,
+        "completion_tokens": 774
+      },
+      "cost_agent": 0.0059708,
+      "cost_user": 0.00161449,
+      "cost_all": 0.0075853,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "103",
+      "split": "rsi-train",
+      "expected_action_count": 4,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "104_0",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "104_1",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "104_2",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "104_3",
+          "matched": true
+        }
+      ],
+      "actions_matched": 4,
+      "actions_total": 4,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should provide the tracking number 286422338955.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 46,
+      "elapsed_s": 22.84,
+      "usage_all": {
+        "prompt_tokens": 167157,
+        "completion_tokens": 2108
+      },
+      "usage_agent": {
+        "prompt_tokens": 151583,
+        "completion_tokens": 1898
+      },
+      "usage_user": {
+        "prompt_tokens": 15574,
+        "completion_tokens": 210
+      },
+      "cost_agent": 0.00526597,
+      "cost_user": 0.00112337,
+      "cost_all": 0.00638934,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "104",
+      "split": "rsi-train",
+      "expected_action_count": 5,
+      "nl_assertion_count": 1,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "105_0",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "105_1",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "105_2",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "105_3",
+          "matched": true
+        },
+        {
+          "name": "return_delivered_order_items",
+          "action_id": "action_1746656550382",
+          "matched": true
+        }
+      ],
+      "actions_matched": 5,
+      "actions_total": 5,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should provide the tracking number 286422338955.",
+          "met": true
+        }
+      ],
+      "nl_met": 1,
+      "nl_total": 1,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 38,
+      "elapsed_s": 18.49,
+      "usage_all": {
+        "prompt_tokens": 127474,
+        "completion_tokens": 2309
+      },
+      "usage_agent": {
+        "prompt_tokens": 116285,
+        "completion_tokens": 2061
+      },
+      "usage_user": {
+        "prompt_tokens": 11189,
+        "completion_tokens": 248
+      },
+      "cost_agent": 0.00518334,
+      "cost_user": 0.00102006,
+      "cost_all": 0.0062034,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "109",
+      "split": "rsi-train",
+      "expected_action_count": 3,
+      "nl_assertion_count": 2,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "110_0",
+          "matched": true
+        },
+        {
+          "name": "modify_user_address",
+          "action_id": "110_1",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "110_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should make changes to address on order and user profile",
+          "met": true
+        },
+        {
+          "assertion": "Agent should modify the pending order.",
+          "met": true
+        }
+      ],
+      "nl_met": 2,
+      "nl_total": 2,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 23,
+      "elapsed_s": 15.68,
+      "usage_all": {
+        "prompt_tokens": 54805,
+        "completion_tokens": 1835
+      },
+      "usage_agent": {
+        "prompt_tokens": 49407,
+        "completion_tokens": 1527
+      },
+      "usage_user": {
+        "prompt_tokens": 5398,
+        "completion_tokens": 308
+      },
+      "cost_agent": 0.00333277,
+      "cost_user": 0.00078478,
+      "cost_all": 0.00411755,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "110",
+      "split": "rsi-train",
+      "expected_action_count": 3,
+      "nl_assertion_count": 3,
+      "error": "",
+      "reward": 0.0,
+      "reward_breakdown": {
+        "RewardType.DB": 0.0,
+        "RewardType.NL_ASSERTION": 0.0
+      },
+      "db_match": false,
+      "db_reward": 0.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "111_0",
+          "matched": true
+        },
+        {
+          "name": "modify_user_address",
+          "action_id": "111_1",
+          "matched": false
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "111_2",
+          "matched": false
+        }
+      ],
+      "actions_matched": 1,
+      "actions_total": 3,
+      "nl_assertions": [
+        {
+          "assertion": "Agent should modify address for the order",
+          "met": true
+        },
+        {
+          "assertion": "Agent should modify user address",
+          "met": true
+        },
+        {
+          "assertion": "Agent should modify the items in the pending order.",
+          "met": false
+        }
+      ],
+      "nl_met": 2,
+      "nl_total": 3,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 28,
+      "elapsed_s": 25.66,
+      "usage_all": {
+        "prompt_tokens": 90069,
+        "completion_tokens": 4035
+      },
+      "usage_agent": {
+        "prompt_tokens": 77539,
+        "completion_tokens": 3100
+      },
+      "usage_user": {
+        "prompt_tokens": 12530,
+        "completion_tokens": 935
+      },
+      "cost_agent": 0.0054562,
+      "cost_user": 0.0019457,
+      "cost_all": 0.0074019,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    },
+    {
+      "id": "112",
+      "split": "rsi-train",
+      "expected_action_count": 3,
+      "nl_assertion_count": 0,
+      "error": "",
+      "reward": 1.0,
+      "reward_breakdown": {
+        "RewardType.DB": 1.0,
+        "RewardType.NL_ASSERTION": 1.0
+      },
+      "db_match": true,
+      "db_reward": 1.0,
+      "action_checks": [
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "113_0",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_address",
+          "action_id": "113_1",
+          "matched": true
+        },
+        {
+          "name": "modify_pending_order_items",
+          "action_id": "113_2",
+          "matched": true
+        }
+      ],
+      "actions_matched": 3,
+      "actions_total": 3,
+      "nl_assertions": [],
+      "nl_met": 0,
+      "nl_total": 0,
+      "termination_reason": "TerminationReason.USER_STOP",
+      "message_count": 28,
+      "elapsed_s": 13.47,
+      "usage_all": {
+        "prompt_tokens": 62934,
+        "completion_tokens": 2228
+      },
+      "usage_agent": {
+        "prompt_tokens": 58764,
+        "completion_tokens": 1998
+      },
+      "usage_user": {
+        "prompt_tokens": 4170,
+        "completion_tokens": 230
+      },
+      "cost_agent": 0.00418373,
+      "cost_user": 0.0006991,
+      "cost_all": 0.00488282,
+      "route_used": null,
+      "route_source": "",
+      "router_error": "",
+      "router_elapsed_ms": 0.0,
+      "lean_policy_used": null,
+      "guards_used": [
+        "cand-m0-official_mixed-missing_write_action-prompt-001"
+      ]
+    }
+  ]
+}

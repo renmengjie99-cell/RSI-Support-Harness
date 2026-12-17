@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-15T12:57:13+00:00",
+  "not_model_eval": true,
+  "results": [
+    {
+      "suite": "tau2_retail_cs_mapped",
+      "path": "evals\\public_suite\\scenarios_public_tool_cs.jsonl",
+      "status": "pass",
+      "total": 112,
+      "splits": {
+        "public-dev": 72,
+        "public-test": 40
+      },
+      "checked": 10,
+      "adapter": "lossy_tau2_to_cs_tool_selection",
+      "native_harness": false,
+      "lossy": true,
+      "mock_tools": true,
+      "errors": [],
+      "notes": [
+        "Only tool selection via 4 CS tools; not native tau2 environment/DB.",
+        "107/112 tasks expect escalate; public-test 40 is frozen for final."
+      ]
+    },
+    {
+      "suite": "bfcl_v4",
+      "path": "public_data\\raw\\bfcl\\gorilla\\berkeley-function-call-leaderboard\\bfcl_eval\\data",
+      "status": "present_not_adapted",
+      "files": 20,
+      "total_tasks": 4706,
+      "categories": {
+        "format_sensitivity": 10,
+        "irrelevance": 240,
+        "live_irrelevance": 884,
+        "live_multiple": 1053,
+        "live_parallel": 16,
+        "live_parallel_multiple": 24,
+        "live_relevance": 16,
+        "live_simple": 258,
+        "memory": 155,
+        "multi_turn_base": 200,
+        "multi_turn_long_context": 200,
+        "multi_turn_miss_func": 200,
+        "multi_turn_miss_param": 200,
+        "multiple": 200,
+        "parallel": 200,
+        "parallel_multiple": 200,
+        "simple_java": 100,
+        "simple_javascript": 50,
+        "simple_python": 400,
+        "web_search": 100
+      },
+      "sample_checked": 10,
+      "native_harness": false,
+      "errors": [],
+      "reason": "raw data present and schema readable; no BFCL native adapter/evaluator wired; do not report model score."
+    }
+  ]
+}

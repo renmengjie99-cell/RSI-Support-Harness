@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "adapter": "api_concurrency_smoke",
+    "mode": "offline_demo_llm",
+    "not_real_llm_load": true,
+    "concurrency": 20,
+    "requests": 200,
+    "generated_at": "2026-12-15T12:49:12+00:00",
+    "notes": [
+      "Locust not installed; used FastAPI TestClient in threads.",
+      "demo LLM does not call external API; latency is local service overhead only."
+    ]
+  },
+  "summary": {
+    "success": 200,
+    "total": 200,
+    "success_rate": 1.0,
+    "wall_seconds": 1.753,
+    "qps": 114.06,
+    "latency_ms_p50": 165.05,
+    "latency_ms_p95": 280.37,
+    "latency_ms_max": 299.78,
+    "errors": []
+  }
+}

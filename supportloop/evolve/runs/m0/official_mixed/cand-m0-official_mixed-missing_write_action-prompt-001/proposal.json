@@ -1,0 +1,25 @@
+{
+  "candidate_id": "cand-m0-official_mixed-missing_write_action-prompt-001",
+  "parent_id": "seed",
+  "meta_version": "m0",
+  "q_group": "official_mixed",
+  "failure_class": "missing_write_action",
+  "failure_ids": [
+    "109",
+    "110",
+    "91",
+    "98"
+  ],
+  "support": 4,
+  "missing_tools": [
+    "exchange_delivered_order_items",
+    "modify_pending_order_address",
+    "modify_pending_order_items",
+    "modify_user_address",
+    "return_delivered_order_items"
+  ],
+  "observation": "Q group official_mixed seed failed 4 task(s) with missing_write_action; missing tools=['exchange_delivered_order_items', 'modify_pending_order_address', 'modify_pending_order_items', 'modify_user_address', 'return_delivered_order_items']; failure_ids=['109', '110', '91', '98'].",
+  "change": "Add prompt guard cand-m0-official_mixed-missing_write_action-prompt-001 to the seed system prompt (always-on, match_any=[]): Operational guard: complete the requested database-changing action instead of stopping after an explanation. After checking the relevant order/product details and obtaining the user's explicit confirmation, you MUST call the required write tool.\n- If the user asks to exchange items from a delivered order, call exchange_delivered_order_items exactly once with order_id, the complete item_ids list and the positionally matching new_item_ids list (each new_item_id must belong to the same product as the item_id at the same position), and payment_method_id after the user confirms. Do not stop after explaining, do not call the tool with a partial list, and if the call returns an error, correct the arguments and retry before ending the conversation.\n- If the user asks to change the shipping address of a pending order, call modify_pending_order_address with order_id and the full address after the user confirms.\n- If the user asks to change items on a pending order, call modify_pending_order_items once with order_id, all item_ids and matching new_item_ids, and payment_method_id after the user confirms.\n- If the user asks to change the default user address, call modify_user_address with user_id and the full address after the user confirms.\n- If the user asks to return items from a delivered order, call return_delivered_order_items with order_id, all item_ids, and payment_method_id after the user confirms.",
+  "predicted_effect": "Fix at least one of the 4 missing_write_action failures on official_mixed by prompting the required write-tool call(s): ['exchange_delivered_order_items', 'modify_pending_order_address', 'modify_pending_order_items', 'modify_user_address', 'return_delivered_order_items'].",
+  "falsifier": "Candidate is falsified if, on the same Tq with temperature=0, it does not fix any target failure or lowers the pass count below the seed baseline."
+}

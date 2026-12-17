@@ -1,0 +1,12 @@
+{
+  "input": "public_data\\raw\\dureader\\DuReader-2.0\\data\\preprocessed\\devset\\search.dev.json",
+  "source": "search",
+  "queries": 40,
+  "passages": 1609,
+  "skipped": 0,
+  "suite": "evals\\public_suite\\scenarios_public_rag_dureader_search_fallback.jsonl",
+  "corpus": "public_data\\processed\\dureader_search_fallback_corpus.jsonl",
+  "suite_sha256": "7786da744914b3c081aa6551b9ea5f9bb1a1f04c9371fe3db646ed942678760f",
+  "corpus_sha256": "d2c12507dcd41483a6e8b1c28e963749681046ed1f2010086192a742cb23dc39",
+  "gold_fallback": "paragraph with maximum answer token coverage"
+}

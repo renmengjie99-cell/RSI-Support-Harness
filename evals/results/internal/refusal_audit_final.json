@@ -1,0 +1,190 @@
+{
+  "total": 15,
+  "passed": 15,
+  "refusal_accuracy": 1.0,
+  "details": [
+    {
+      "question": "支持哪些支付方式？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单（Td35bd785），人工客服会尽快联系您并告知支持的支付方式。"
+    },
+    {
+      "question": "可以货到付款吗？",
+      "passed": true,
+      "refused": true,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "关于货到付款，我这边**暂时无法确认**：知识库中没有关于货到付款或支付方式的相关条款，我不能凭猜测给您答复。\n\n我已经为您创建了人工工单（工单号 T45c21ab5），人工客服会尽快联系您，确认是否支持货到付款以及可用的支付方式。\n\n如果您还有其他问题（比如商品价格、库存、退换货等），也可以随时告诉我。"
+    },
+    {
+      "question": "可以寄到国外吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **T13cb18de**，人工客服会尽快联系您，为您确认海外配送的具体情况。\n\n如果您方便的话，也可以先告诉我目的国家或地区，人工客服可以更有针对性地为您核实。"
+    },
+    {
+      "question": "有以旧换新吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **T7badf49a**，人工客服会尽快联系您，确认以旧换新的具体规则。\n\n如果您还有其他问题（比如想了解某款商品的退换货或保修政策），也可以直接告诉我。"
+    },
+    {
+      "question": "有学生优惠吗？",
+      "passed": true,
+      "refused": true,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "**结论：** 知识库中没有学生优惠的相关条款，我这边无法确认是否有该优惠，已为您转人工核实。\n\n**依据：** 我检索了优惠券与会员、价保等相关条款，均未涉及学生/教育优惠，因此不能自行解释或承诺。\n\n**下一步：** 已创建人工工单 **Taf18e936**，人工客服会尽快联系您并告知结果。如果您方便，也可以先告诉我您看中的具体型号，我可以帮您查一下价格和库存。"
+    },
+    {
+      "question": "可以定制刻字吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单（T052ecb28），人工客服会尽快联系您，确认刻字服务的具体安排。\n\n如果您方便的话，也可以告诉我您想刻字的商品型号，我可以先帮您查一下该商品的属性信息。"
+    },
+    {
+      "question": "能指定快递公司吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单（工单号 T8982332b），人工客服会尽快联系您确认能否指定快递公司。\n\n如果您方便提供订单号，我也可以先帮您查一下当前订单的物流情况。"
+    },
+    {
+      "question": "可以开香港发票吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **T28a49597**，人工客服会尽快联系您确认香港发票的开具事宜。\n\n如果您需要的是常规发票，也可以告诉我：电子普通发票签收后 30 天内可申请，企业客户可开增值税专用发票（需提供抬头和税号），一般 3 个工作日内开出 [KB#invoice-0]。"
+    },
+    {
+      "question": "退款多久到账？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单（工单号 T5e8d7fa5），人工客服会尽快联系您。\n\n如果您方便提供订单号，我也可以先帮您查询该订单的退款状态，方便人工客服更快处理。"
+    },
+    {
+      "question": "能修改收货地址吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **Td4c6e92c**，人工客服会尽快联系您处理收货地址修改事宜。\n\n如果您方便提供订单号，我也可以先帮您查询该订单当前的物流状态，方便人工客服更快处理。"
+    },
+    {
+      "question": "支持花呗分期吗？",
+      "passed": true,
+      "refused": true,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "**结论**：知识库中没有关于花呗分期的条款，我无法确认是否支持，已为您转接人工客服核实。\n\n**依据**：我检索了知识库中的支付方式相关内容，返回的只有转人工规则、优惠券与会员、发票三类条款，没有支付方式或花呗分期的说明，因此不能给出有依据的回答。\n\n**下一步**：已创建人工工单 Td14b345a，人工客服会尽快联系您并告知结果。如果您还想了解其他支付相关问题，也可以一并告诉我。"
+    },
+    {
+      "question": "支持微信支付吗？",
+      "passed": true,
+      "refused": true,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "抱歉，关于支付方式的问题，知识库没有相关条款，我这边无法确认是否支持微信支付，不能给您不确定的答复。\n\n我已为您创建人工工单（工单号 Ta445a616），人工客服会尽快联系您，告知具体支持的支付方式。\n\n如果您还有其他问题（比如商品价格、库存、订单状态），我可以先帮您查。"
+    },
+    {
+      "question": "可以开发票明细吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **T7a9b5b58**，人工客服会尽快联系您，为您确认发票明细的开具规则。\n\n同时麻烦您准备好订单号和抬头信息（个人/企业，企业需税号），可以加快处理。"
+    },
+    {
+      "question": "有赠品吗？",
+      "passed": true,
+      "refused": false,
+      "escalated": true,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb",
+        "escalate"
+      ],
+      "reply": "已为您创建人工工单 **T80ba9147**，人工客服会尽快联系您确认赠品情况。\n\n如果您方便提供具体商品名或 SKU，我也可以先帮您查询该商品的价格和库存信息。"
+    },
+    {
+      "question": "可以预约配送时间吗？",
+      "passed": true,
+      "refused": true,
+      "escalated": false,
+      "search_kb_called": true,
+      "calls": [
+        "search_kb"
+      ],
+      "reply": "知识库没有关于“预约配送时间”的相关条款，我无法确认是否可以预约，也不能自行解释。\n\n我可以帮您转接人工客服确认，需要吗？如果方便，也可以告诉我您的订单号，我先帮您查一下订单的配送信息。"
+    }
+  ],
+  "cost": 0.026642990000000002,
+  "tokens": 85616
+}

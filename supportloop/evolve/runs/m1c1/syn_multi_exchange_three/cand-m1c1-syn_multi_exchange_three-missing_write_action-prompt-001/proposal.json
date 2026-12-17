@@ -1,0 +1,19 @@
+{
+  "candidate_id": "cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001",
+  "parent_id": "seed",
+  "meta_version": "m1c1",
+  "q_group": "syn_multi_exchange_three",
+  "failure_class": "missing_write_action",
+  "failure_ids": [
+    "syn-multi-exch-three-03",
+    "syn-multi-exch-three-08"
+  ],
+  "support": 2,
+  "missing_tools": [
+    "exchange_delivered_order_items"
+  ],
+  "observation": "Q group syn_multi_exchange_three seed failed 2 task(s) with missing_write_action; missing tools=['exchange_delivered_order_items']; failure_ids=['syn-multi-exch-three-03', 'syn-multi-exch-three-08'].",
+  "change": "Add prompt guard cand-m1c1-syn_multi_exchange_three-missing_write_action-prompt-001 to the seed system prompt (always-on, match_any=[]): Operational guard: complete every database-changing action the user requests instead of stopping after an explanation. After checking the relevant order/product details and obtaining the user's explicit confirmation, make the required write tool call immediately in your next response. If the user requests multiple changes or actions, you MUST complete all of them before ending the conversation; do not end the conversation with a promise to do it later.\n- If the user asks to exchange items from a delivered order, call exchange_delivered_order_items exactly once with order_id, the complete item_ids list and the positionally matching new_item_ids list (each new_item_id must belong to the same product as the item_id at the same position), and payment_method_id after the user confirms. After the user says yes, your next response MUST be the exchange_delivered_order_items tool call; never end the conversation before this tool call succeeds. Do not call the tool with a partial list; if the call returns an error, correct the arguments and retry.",
+  "predicted_effect": "Fix at least one of the 2 missing_write_action failures on syn_multi_exchange_three by prompting the required write-tool call(s): ['exchange_delivered_order_items'].",
+  "falsifier": "Candidate is falsified if, on the same Tq with temperature=0, it does not fix any target failure or lowers the pass count below the seed baseline."
+}
