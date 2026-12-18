@@ -18,14 +18,15 @@ Open the demo or click the screenshot. No sign-in or installation is required.
 - **Track an order** — Select 林小满 and ask `A1001 到哪了？`. Click the order card or a policy citation to inspect the details.
 - **Try a handoff** — Select **申请退款** (request a refund), **确认转人工** (confirm) and **接手会话** (take over). Switch to **客户视角** to see the customer's view.
 
-The public demo uses sample data and simulated replies. Sharing the link leaves your conversation in your own tab. The [real Agent](web/README.md) runs separately and stays private.
+The public demo uses sample data and simulated replies. Sharing the link leaves your conversation in your own tab. The [real Agent](web/README.md) runs locally against your own model service.
 
 ## Demo video
 
-[![Watch the 37-second SupportLoop real-model demo](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+[![Watch the 37-second SupportLoop real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/supportloop-agent/)
 
 ▶ **Real-model recording** (37 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
 
+- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/supportloop-agent/)
 - [MP4 video](docs/assets/demo.mp4)
 - [GIF preview](docs/assets/demo.gif)
 - [Poster](docs/assets/demo-poster.jpg)

@@ -1,6 +1,6 @@
 # SupportLoop web workspace
 
-[Open the public demo](https://supportloop-demo.arthur12137.chatgpt.site/) to try sample conversations without a server. The setup below is for the separate, private Agent workspace.
+[Open the public demo](https://supportloop-demo.arthur12137.chatgpt.site/) to try sample conversations without a server. The setup below is for the separate local Agent workspace.
 
 The React and assistant-ui workspace uses the repository's CustomerServiceSession, model client and tools. The interface includes an inbox, streamed replies, order details, knowledge citations, confirmation cards and a local agent desk.
 

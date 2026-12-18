@@ -18,14 +18,15 @@
 - **查订单**　选择林小满的会话，输入「A1001 到哪了？」，点开订单卡和政策引用查看详情。
 - **转人工**　依次点击「申请退款」「确认转人工」「接手会话」。发送客服回复后，切换到「客户视角」查看效果。
 
-公开版使用示例数据和模拟回复。对话只保存在当前标签页，分享链接不会带上聊天记录。连接真实模型的 [Agent 工作台](web/frontend/README.md) 保持私有。
+公开版使用示例数据和模拟回复。对话只保存在当前标签页，分享链接不会带上聊天记录。连接真实模型的 [Agent 工作台](web/frontend/README.md) 在本机运行，需要自己配置模型服务。
 
 ## 演示视频
 
-[![观看 37 秒 SupportLoop 真实模型演示](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+[![观看 37 秒 SupportLoop 真实模型演示](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/supportloop-agent/)
 
 ▶ **真实模型实录**（37 秒，1440×900）：订单查询 → 政策引用 → 知识库原文 → 退款确认 → 人工服务单 → 人工接手 → 运行记录 → 客户视角。录制使用 `deepseek-flash`，模型等待时间按 1× 速度保留。
 
+- [在线播放页（GitHub Pages）](https://renmengjie99-cell.github.io/supportloop-agent/)
 - [MP4 视频](docs/assets/demo.mp4)
 - [GIF 预览](docs/assets/demo.gif)
 - [视频封面](docs/assets/demo-poster.jpg)
