@@ -60,3 +60,31 @@ def test_order_id_without_spaces_is_still_explicit():
     )
     assert decision.escalate is True
     assert decision.reason == "return_exception"
+
+
+def test_refund_status_known_blocks_model_escalate_before_confirmation():
+    from corecoder.llm import ToolCall
+    from supportloop.runtime.agent import CustomerAgent
+    from supportloop.tools.cs import CS_TOOLS
+
+    state = _state_with_order("C007", "A1008")  # refunding / returnable=True
+    state.current_user_text = "订单 A1008 退款进度怎么样？"
+    agent = CustomerAgent(
+        llm=object(),
+        tools=CS_TOOLS,
+        state=state,
+        confirm_writes=True,
+    )
+    tc = ToolCall(
+        id="t1",
+        name="escalate",
+        arguments={
+            "reason": "refund_progress",
+            "summary": "客户询问退款进度",
+            "customer_id": "C007",
+        },
+    )
+    blocked = agent._permit(tc)
+    assert blocked is not None
+    assert "不要调用 escalate" in blocked
+    assert state.pending_confirmation is None

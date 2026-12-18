@@ -171,8 +171,8 @@ class CustomerAgent(Agent):
         )
         if not decision.escalate and decision.reason == "refund_status_known":
             return (
-                "策略判定：该订单退款进度已知，无需转人工。"
-                "请直接告知客户当前退款状态，不要创建工单。"
+                "退款进度已由订单查询结果给出：请直接告知客户当前退款状态，"
+                "不要调用 escalate，也不要创建人工工单。"
             )
         return None
 
@@ -227,6 +227,18 @@ class CustomerAgent(Agent):
                 phase="blocked_permission",
             )
             return result
+
+        if tc.name == "escalate":
+            blocked = self._blocked_escalation()
+            if blocked is not None:
+                self._audit_call(
+                    tc.name,
+                    getattr(tc, "arguments", None),
+                    result=blocked,
+                    error=blocked,
+                    phase="blocked_policy",
+                )
+                return blocked
 
         tool = self._tool_by_name.get(tc.name)
         if (
