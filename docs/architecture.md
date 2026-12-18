@@ -4,27 +4,20 @@ SupportLoop separates the reusable agent harness from the customer-service domai
 
 ## Layers
 
-```mermaid
-flowchart TD
-    U[User / Web / MCP / Channel] --> I[Interfaces: FastAPI, SSE, Streamlit, ChannelAdapter]
-    I --> S[CustomerServiceSession]
-    S --> R[SupportLoop runtime: FSM, policy, confirmation, handoff, audit, trace]
-    R --> H[CoreCoder harness: Agent loop, tools, context, permissions]
-    R --> T[Domain tools: query_product, query_order, search_kb, escalate]
-    T --> D[(Mock product/order data + policy KB)]
-    R --> M[(Memory store)]
-    R --> G[Guard registry / evolution / skills]
-    H --> DOC[Document domain pack]
-```
+![SupportLoop sessions, clients, model, storage and customer service tools](assets/architecture.svg)
+
+The [React workspace](../web/README.md) uses the FastAPI adapter in `web/backend/workspace.py`.
+It streams turns through `/api/chat/stream` and submits confirmations through `/api/chat`.
+The standalone API exposes `/chat` and `/chat/stream` separately.
 
 ## Request lifecycle
 
-1. An interface (FastAPI `/chat`, SSE `/chat/stream`, MCP, CLI, or `MockChannel`) receives a customer message.
+1. An interface such as the React workspace, standalone API, MCP or CLI receives a customer message.
 2. `CustomerServiceSession` obtains the per-session lock and checks `message_id` idempotency.
-3. The session loads customer-scoped memory and builds a structured prompt with tool descriptions and active guards.
+3. The session builds a prompt with tool descriptions and active guards. Cross-session memory is optional and disabled in the local workspace.
 4. `CustomerAgent` runs the CoreCoder tool loop with stop conditions: max steps, max tool calls, repeated calls, and token budget.
 5. Every tool passes through permission checks, optional confirmation, the sandbox policy, the timed executor, and audit logging.
-6. The reply is validated for citations, escalation, and handoff; a `HandoffPacket` is created when needed.
+6. The workspace checks citations against the current retrieval results. Both agent and policy requests for handoff wait for confirmation before a ticket and `HandoffPacket` are created.
 7. Trace, audit, usage, latency, and FSM state transitions are recorded.
 
 ## Main modules
@@ -41,7 +34,7 @@ flowchart TD
 | `supportloop/domain/doc/` | Document domain pack: upload, parse, retrieval, summary, citations. |
 | `supportloop/interfaces/` | FastAPI/SSE, channel contract, Streamlit demo, CLI. |
 | `mcp/` | MCP stdio server plus HTTP gateway/server with auth and confirmation. |
-| `web/` | Production frontend workspace; backend wrapper now, React UI pending. |
+| [`web/`](../web/README.md) | React workspace, assistant-ui message thread, FastAPI adapter and SSE endpoints. |
 
 ## Design principles
 
