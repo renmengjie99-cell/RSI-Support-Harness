@@ -1,5 +1,7 @@
 # SupportLoop 客服工作台
 
+[在线体验客服工作台](https://supportloop-demo.arthur12137.chatgpt.site/)，无需安装。公开版使用示例数据和模拟回复，以下配置仅用于私有 Agent 联调。
+
 使用 React、TypeScript、Vite 和 assistant-ui 实现。请先按[工作台说明](../README.md)配置模型，并在仓库根目录运行下列命令。
 
 ```sh
