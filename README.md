@@ -22,11 +22,11 @@ The public demo uses sample data and simulated replies. Sharing the link leaves 
 
 ## Demo video
 
-[![Watch the 40-second RSI Closed-Loop Support Harness real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
+[![Watch the 40-second RSI Closed-Loop Support Harness real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
 
 ▶ **Real-model recording** (40 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
 
-- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
+- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
 - [MP4 video](docs/assets/demo.mp4)
 - [GIF preview](docs/assets/demo.gif)
 - [Poster](docs/assets/demo-poster.jpg)

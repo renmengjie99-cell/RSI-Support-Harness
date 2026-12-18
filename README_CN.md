@@ -22,11 +22,11 @@
 
 ## 演示视频
 
-[![观看 40 秒 RSI Closed-Loop Support Harness 真实模型演示](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
+[![观看 40 秒 RSI Closed-Loop Support Harness 真实模型演示](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
 
 ▶ **真实模型实录**（40 秒，1440×900）：订单查询 → 政策引用 → 知识库原文 → 退款确认 → 人工服务单 → 人工接手 → 运行记录 → 客户视角。录制使用 `deepseek-flash`，模型等待时间按 1× 速度保留。
 
-- [在线播放页（GitHub Pages）](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
+- [在线播放页（GitHub Pages）](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
 - [MP4 视频](docs/assets/demo.mp4)
 - [GIF 预览](docs/assets/demo.gif)
 - [视频封面](docs/assets/demo-poster.jpg)
