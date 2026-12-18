@@ -228,7 +228,7 @@ def main() -> None:
     ap.add_argument(
         "--results",
         nargs="+",
-        default=["evals/results/B4_harness.json"],
+        default=["evals/results/internal/B4_harness.json"],
         help="一个或多个评测结果 JSON",
     )
     ap.add_argument(

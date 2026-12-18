@@ -7,13 +7,13 @@ This is a zero-shot intent-classification adapter, not a full CS Agent run:
 - does not exercise tools, RAG, memory, or escalation.
 
 Run a small dry-run prompt first:
-    python scripts/run_public_intent.py --suite evals/public_suite/scenarios_public_intent.jsonl --limit 3 --dry-run
+    python scripts/run_public_intent.py --suite evals/public/suites/scenarios_public_intent.jsonl --limit 3 --dry-run
 
 Real run:
-    python scripts/run_public_intent.py --suite evals/public_suite/scenarios_public_intent.jsonl --split public-dev --limit 20 --out evals/results/public/public_intent_smoke.json
+    python scripts/run_public_intent.py --suite evals/public/suites/scenarios_public_intent.jsonl --split public-dev --limit 20 --out evals/results/public/public_intent_smoke.json
 
 Full capped/full run (costs API):
-    python scripts/run_public_intent.py --suite evals/public_suite/scenarios_public_intent.jsonl --split public-test --out evals/results/public/public_intent_test.json
+    python scripts/run_public_intent.py --suite evals/public/suites/scenarios_public_intent.jsonl --split public-test --out evals/results/public/public_intent_test.json
 """
 
 from __future__ import annotations
@@ -445,7 +445,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--suite",
-        default="evals/public_suite/scenarios_public_intent.jsonl",
+        default="evals/public/suites/scenarios_public_intent.jsonl",
     )
     ap.add_argument("--split", default="public-dev", choices=["public-dev", "public-test", ""])
     ap.add_argument("--source", default="", choices=["", "clinc150", "massive_zh"])

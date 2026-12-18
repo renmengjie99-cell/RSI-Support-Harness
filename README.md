@@ -135,7 +135,7 @@ supportloop-agent/
 ├── web/                        # production frontend workspace
 ├── evals/                      # scenarios, behavior, RSI, public suite, results
 ├── data/mock/                  # synthetic mock data
-├── configs/ guards/ kb/ scripts/ tests/
+├── configs/ kb/ scripts/ tests/
 ├── docs/                       # design, experiments, post-final notes
 ├── reports/                    # final report, scorecards
 ├── assets/ .github/

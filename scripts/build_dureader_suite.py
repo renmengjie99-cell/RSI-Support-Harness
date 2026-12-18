@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "public_data" / "raw" / "dureader" / "DuReader-2.0" / "data" / "preprocessed"
-DEFAULT_SUITE = ROOT / "evals" / "public_suite" / "scenarios_public_rag_dureader_smoke100.jsonl"
+DEFAULT_SUITE = ROOT / "evals" / "public" / "suites" / "scenarios_public_rag_dureader_smoke100.jsonl"
 DEFAULT_CORPUS = ROOT / "public_data" / "processed" / "dureader_smoke_corpus100.jsonl"
 DEFAULT_MANIFEST = ROOT / "evals" / "results" / "public" / "benchmarks" / "dureader_smoke100_manifest.json"
 

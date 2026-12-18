@@ -2,7 +2,7 @@
 
 Run against a local uvicorn server:
   locust -f scripts/locustfile.py --headless -u 20 -r 20 -t 20s \
-    --host http://127.0.0.1:8011 --csv evals/results/public/benchmarks/first_run/locust_demo
+    --host http://127.0.0.1:8011 --csv evals/results/engineering/locust
 
 Each request uses a fresh customer/session id to avoid semantic/tool cache hits,
 so every request exercises the service/LLM path.

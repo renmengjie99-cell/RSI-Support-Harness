@@ -1,96 +1,45 @@
 # SupportLoop
 
-**SupportLoop** is a customer-service agent runtime built on top of the [CoreCoder](https://github.com/he-yufeng/CoreCoder) agent harness. It keeps CoreCoder's agent loop, tool protocol, permissions, context management, and trace foundation, and adds a domain layer for customer service: RAG with citations, cross-session memory, explicit conversation FSM, human handoff, guarded tool execution, auditable guard evolution, MCP, Skills, and FastAPI/SSE interfaces.
+**SupportLoop** 是一个基于 [CoreCoder](https://github.com/he-yufeng/CoreCoder) Agent Harness 构建的客服 Agent 运行时。它保留 CoreCoder 的主循环、工具协议、权限、上下文和 trace，并增加客服领域层：带引用的 RAG、跨会话记忆、显式对话 FSM、人工转接（Handoff）、工具治理、可审计的护栏演化、MCP、Skill 与 FastAPI/SSE 接口。
 
-> Engineering learning project / reproducible research harness. Not a production deployment. All numbers come from local JSON results and are reported per benchmark, without a synthetic total score.
+> 工程学习项目 / 可复现实验框架，不是生产系统。所有数字来自本地 JSON 结果，按评测层分别汇报，不合成总分。
 
-## Highlights
+## 核心能力
 
-- **Agent runtime**: CoreCoder loop + `supportloop` domain layer (`runtime/`, `tools/`, `memory/`, `rag/`, `guards/`, `evolve/`, `skills/`, `interfaces/`).
-- **Evidence-first RAG**: policy/product knowledge retrieval with `[KB#...]` / `[P#...]` citations, vector + keyword backends, dual-KB option.
-- **Long-term memory**: cross-session facts with provenance, leak/stale guards, and customer isolation.
-- **Controlled workflow**: strict conversation FSM, persistent pending confirmations, idempotency, per-session lock, HandoffPacket.
-- **Governance**: permission levels, audit log, sandbox policy, tool `side_effect/read_only/timeout_s` metadata, executor concurrency rules.
-- **Guard evolution**: taxonomy → mine → propose → shadow → gate → ledger → active, with held-out protection.
-- **Interfaces**: FastAPI `/chat` + `/chat/stream` SSE, Streamlit single-page demo, MCP stdio and MCP over HTTP (Bearer auth, confirm/cancel, audit).
-- **Post-final research**: RSI-lite meta-skill optimization; multi-agent pilot recorded as a negative result and rolled back.
+- **Agent 运行时**：CoreCoder 主循环 + `supportloop` 领域层。
+- **证据优先的 RAG**：政策/商品知识检索，支持 `[KB#...]`、`[P#...]` 引用、向量/关键词检索和双知识库。
+- **长期记忆**：跨会话事实、来源记录、防泄漏/防过期、客户隔离。
+- **受控流程**：严格 FSM、持久化确认、幂等、会话锁、HandoffPacket。
+- **治理**：权限分级、审计日志、沙箱策略、工具 `side_effect/read_only/timeout_s` 元数据与执行器并发规则。
+- **护栏演化**：taxonomy → mine → propose → shadow → gate → ledger → active，并保护 held-out。
+- **接口**：FastAPI `/chat` 与 `/chat/stream` SSE、Streamlit 单页 demo、MCP stdio 与 MCP over HTTP。
+- **Post-final 实验**：RSI-lite meta-skill 优化；多 Agent 试点记录为负结果并回滚。
 
-## Architecture
+## 主要结果
 
-```mermaid
-flowchart TD
-    U[User / Web / MCP / Channel] --> I[FastAPI / SSE / Streamlit / ChannelAdapter]
-    I --> S[CustomerServiceSession]
-    S --> H[CoreCoder harness: Agent loop + Tool + Permission + Context + Trace]
-    H --> CS[SupportLoop domain pack]
-    H --> DOC[Document domain pack]
-    CS --> KB[(Policy KB / vector store)]
-    CS --> MEM[(Memory store)]
-    CS --> G[Guards / FSM / confirmation / handoff]
-    DOC --> DD[(Doc index / DOC# citations)]
-```
-
-| Layer | Responsibility |
-|---|---|
-| `corecoder/` | Upstream fork: agent loop, tool base, context, permission, session. |
-| `supportloop/runtime/` | Session orchestration, FSM, confirmation, policy, handoff, audit, trace. |
-| `supportloop/tools/` | Customer-service tools: `query_product`, `query_order`, `search_kb`, `escalate`; tool executor. |
-| `supportloop/memory/` | SQLite fact store and extractor. |
-| `supportloop/rag/` | Embedders (DashScope `text-embedding-v4` / local hash fallback) and local vector store. |
-| `supportloop/guards/` | YAML guard loader, active/history/candidate sets, shadow stats. |
-| `supportloop/evolve/` | Guard evolution pipeline and RSI-lite meta-skill infrastructure. |
-| `supportloop/skills/` | Skill definitions and loader. |
-| `supportloop/interfaces/` | FastAPI/SSE, channel adapter, Streamlit demo, CLI entry. |
-| `mcp/` | MCP stdio server + HTTP gateway/server. |
-| `web/` | Production frontend workspace (backend wrapper; React UI pending). |
-| `evals/` | Internal scenarios, G13 behavior evals, public benchmarks, RSI pools, results. |
-
-## Results at a glance
-
-### Internal benchmark (synthetic, business acceptance)
-
-| Item | Result |
+| 层级 | 结果 |
 |---|---:|
 | B4 dev / held-out | 39/40 = 97.5% / 19/20 = 95.0% |
 | B5-new dev / guard-val / final-heldout | 40/40 / 18/18 / 19/20 |
-| Internal held-out ×3 | 20/20 ×3 |
+| 内部 held-out ×3 | 20/20 ×3 |
 | RAG recall@3 dev / held-out | 100% / 100% |
-| Memory | 10/10; leak=0, stale=0 |
-| Document domain pack | 10/10 |
-| Citation / refusal final audit | 37/37 = 100% / 15/15 = 100% |
+| 记忆 | 10/10；leak=0、stale=0 |
+| 文档 domain pack | 10/10 |
+| G13 FSM / 确认持久化 / 安全矩阵 | 15/15 / 24/24 / 7/7 |
+| 引用 / 拒答最终审计 | 37/37 / 15/15 |
+| Public intent full | 86.10%（public-test 85.41%） |
+| Public regulations | recall@3 97.5%、top1 95.0%、abstention 100% |
+| SafetyBench full | 89.02% |
+| τ² native retail | 88.39% |
+| BFCL minimal | 88.44% |
+| DuReader dev（Qwen2.5-7B QLoRA v2） | ROUGE-L 40.63 / BLEU-4 36.76 |
+| Locust（20 并发真实 LLM） | P95 1,400ms，0 失败 |
+| MCP over HTTP | 已实现：Bearer 鉴权、`/mcp`、`/confirm`、`/cancel`、`/health` |
+| 多 Agent 试点 | 负结果回滚 |
+| RSI-lite | Q_heldout 22/31 → 27/31，gap -0.3334，RETAIN_M1（追平基线） |
+| 生产前端 | 尚未实现；已有 Streamlit demo 与前端交接包 |
 
-### G13 behavior evaluations
-
-| Check | Result |
-|---|---:|
-| Strict FSM | 15/15 |
-| Confirmation persistence / timeout / duplicate / cross-session | 24/24 |
-| Safety matrix | 7/7 |
-| B5 generalization guard-val | 18/18 |
-
-### Public benchmark layer (separate tables, no composite score)
-
-| Suite | Result | Note |
-|---|---:|---|
-| Public intent full (13,607) | 86.10% | public-test 85.41% |
-| Public tool (lossy τ²→CS mapping, public-test 40) | 10.0% ×3 | diagnostic only |
-| Public regulations (55 queries) | recall@3 97.5%, top1 95.0%, abstention 100% | ×3 identical |
-| SafetyBench full (11,435) | 89.02% | general MCQ, not official submission |
-| τ²-bench native retail (112) | 88.39% | not official leaderboard |
-| BFCL v4 minimal (640) | 88.44% | subset adapter |
-| DuReader dev 9,437 (Qwen2.5-7B QLoRA v2) | ROUGE-L 40.63 / BLEU-4 36.76 | test has no local labels |
-| Locust (20 concurrent, real LLM) | P95 1,400 ms | local `/chat`, 216 requests, 0 failures |
-
-### Post-final
-
-| Experiment | Outcome |
-|---|---|
-| MCP over HTTP | Implemented: Bearer auth, `/mcp`, `/confirm`, `/cancel`, health; stdio regression preserved. |
-| Multi-agent pilot | Negative result and rollback. Part 1 all-skills mean +5.0 tasks but +15.19% prompt tokens; Part 2 cost -30.24% but TSR non-inferiority failed. |
-| RSI-lite | Stage A–E complete; Q_heldout 22/31 → 27/31; held-out gap -0.3334; RETAIN_M1, ties baseline (not exceeded). |
-| Production frontend | Not yet implemented; Streamlit demo + frontend handoff package exist. |
-
-## Quick start
+## 快速开始
 
 ```bash
 python -m venv .venv
@@ -101,60 +50,60 @@ cp .env.example .env
 python scripts/demo.py
 ```
 
-Run the API:
+启动 API：
 
 ```bash
 uvicorn supportloop.interfaces.api:app --host 127.0.0.1 --port 8000
 ```
 
-Run MCP over HTTP (requires `MCP_HTTP_TOKEN`):
+启动 MCP over HTTP（需要 `MCP_HTTP_TOKEN`）：
 
 ```bash
-set MCP_HTTP_TOKEN=change-me   # PowerShell: $env:MCP_HTTP_TOKEN="change-me"
+set MCP_HTTP_TOKEN=change-me
 python -m mcp.http_server
 ```
 
-Run tests:
+运行测试：
 
 ```bash
 pytest -q tests
 python -m compileall -q corecoder supportloop mcp
 ```
 
-## Repository layout
+## 目录
 
 ```text
 supportloop-agent/
-├── corecoder/                  # upstream CoreCoder fork
-├── supportloop/                # domain layer
+├── corecoder/                  # 上游 CoreCoder fork
+├── supportloop/                # 客服领域层
 │   ├── runtime/ tools/ memory/ rag/
-│   ├── guards/ evolve/ skills/ routes/
-│   ├── domain/                 # document domain pack
-│   └── interfaces/             # FastAPI/SSE, channel, Streamlit, CLI
-├── mcp/                        # stdio and HTTP MCP
-├── web/                        # production frontend workspace
-├── evals/                      # scenarios, behavior, RSI, public suite, results
-├── data/mock/                  # synthetic mock data
-├── configs/ guards/ kb/ scripts/ tests/
-├── docs/                       # design, experiments, post-final notes
-├── reports/                    # final report, scorecards
-├── assets/ .github/
+│   ├── guards/ evolve/ skills/
+│   ├── domain/                 # 文档 domain pack
+│   └── interfaces/             # FastAPI/SSE、Channel、Streamlit、CLI
+├── mcp/                        # stdio + HTTP MCP
+├── web/                        # 生产前端工作区（React UI 待建设）
+├── evals/                      # 场景、行为评测、RSI、公开数据套件、结果
+├── data/mock/                  # 合成 mock 数据
+├── configs/ kb/ scripts/ tests/
+├── docs/                       # 架构、评测、实验、post-final 文档
+├── reports/                    # 最终报告
+├── .github/
 ├── pyproject.toml Makefile docker-compose.yml
 └── README.md LICENSE NOTICE .env.example .gitignore
 ```
 
-## Documents
+## 文档
 
-- [Architecture](docs/architecture.md)
-- [Evaluation](docs/evaluation.md)
-- [Public scorecard](docs/public-scorecard.md)
-- [Security and governance](docs/security.md)
-- [Limitations](docs/limitations.md)
-- [Roadmap](docs/roadmap.md)
-- [Experiments](docs/experiments/)
-- [Post-final notes](docs/post-final/)
-- [Final report](reports/final_report.md)
+- [架构](docs/architecture.md)
+- [评测](docs/evaluation.md)
+- [公开评分表](docs/public-scorecard.md)
+- [安全与治理](docs/security.md)
+- [局限](docs/limitations.md)
+- [路线图](docs/roadmap.md)
+- [实验记录](docs/experiments/)
+- [Post-final 记录](docs/post-final/)
+- [最终报告](reports/final_report.md)
 
-## Attribution and license
+## 来源与许可
 
-SupportLoop is a fork of CoreCoder (MIT). See `NOTICE` and `LICENSE`. Original CoreCoder copyright belongs to Yufeng He; SupportLoop additions are maintained in this repository.
+SupportLoop 是基于 CoreCoder（MIT）的 fork。详见 `NOTICE` 和 `LICENSE`。

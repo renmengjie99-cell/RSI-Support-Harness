@@ -2,8 +2,8 @@
 
 用法：
     python scripts/gate.py \
-      --before evals/results/B4_harness.json \
-      --after evals/results/B5_guards.json \
+      --before evals/results/internal/B4_harness.json \
+      --after evals/results/internal/B5_guards.json \
       --candidate-id prompt_tool_guard_v1 \
       --reason "补 query_order -> search_kb 工具提示" \
       --ledger ledger.jsonl

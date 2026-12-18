@@ -7,7 +7,7 @@ Qwen-style chat model instead of the DeepSeek API.
 Example:
   CUDA_VISIBLE_DEVICES=2 python evals/dureader_local_reader.py \
     --result evals/results/dureader_search1k_bge_top10.json \
-    --suite evals/public_suite/scenarios_public_rag_dureader_search1k_all.jsonl \
+    --suite evals/public/suites/scenarios_public_rag_dureader_search1k_all.jsonl \
     --model ~/models/Qwen2.5-14B-Instruct \
     --out evals/results/dureader_search1k_qwen14b_reader.json
 """

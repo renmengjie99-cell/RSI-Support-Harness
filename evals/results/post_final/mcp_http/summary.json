@@ -1,0 +1,20 @@
+{
+  "suite": "mcp_http",
+  "status": "passed",
+  "checks": {
+    "http_checkpoint": "35/35",
+    "stdio_regression": "7/7",
+    "pytest_mcp": "92 passed"
+  },
+  "endpoints": [
+    "GET /health",
+    "POST /mcp",
+    "POST /confirm",
+    "POST /cancel"
+  ],
+  "auth": "Bearer token required; fail-closed when MCP_HTTP_TOKEN is unset",
+  "notes": [
+    "escalate remains subject to confirmation, permission and audit",
+    "stdio server unchanged"
+  ]
+}

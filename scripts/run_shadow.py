@@ -2,7 +2,7 @@
 
 用法：
     python scripts/run_shadow.py \
-      --guards supportloop/guards/candidates \
+      --guards supportloop/guards/active \
       --scenarios evals/scenarios/dev.jsonl \
       --split dev \
       --positive-ids tau-007 \
@@ -33,7 +33,7 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--guards", default="supportloop/guards/candidates")
+    ap.add_argument("--guards", default="supportloop/guards/active")
     ap.add_argument("--scenarios", default="evals/scenarios/dev.jsonl")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--positive-ids", default="")

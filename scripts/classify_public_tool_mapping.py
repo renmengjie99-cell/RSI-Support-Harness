@@ -62,7 +62,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--suite",
-        default="evals/public_suite/scenarios_public_tool.jsonl",
+        default="evals/public/suites/scenarios_public_tool.jsonl",
     )
     ap.add_argument(
         "--out",

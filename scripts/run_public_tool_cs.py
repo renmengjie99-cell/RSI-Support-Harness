@@ -318,7 +318,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--suite",
-        default="evals/public_suite/scenarios_public_tool_cs.jsonl",
+        default="evals/public/suites/scenarios_public_tool_cs.jsonl",
     )
     ap.add_argument("--split", default="public-dev")
     ap.add_argument("--limit", type=int, default=0)

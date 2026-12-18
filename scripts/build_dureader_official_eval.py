@@ -11,7 +11,7 @@ fields without changing the reference answers.
 Usage:
   python scripts/build_dureader_official_eval.py \
     --ref public_data/raw/dureader/DuReader-2.0/data/preprocessed/devset/search.dev.json \
-    --suite evals/public_suite/scenarios_public_rag_dureader_smoke100_all.jsonl \
+    --suite evals/public/suites/scenarios_public_rag_dureader_smoke100_all.jsonl \
     --pred-result evals/results/dureader_smoke100_reader_top20_long.json \
     --pred-out evals/results/dureader_official_pred_100.jsonl \
     --ref-out evals/results/dureader_official_ref_100.jsonl

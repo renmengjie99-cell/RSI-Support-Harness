@@ -302,7 +302,7 @@ def two_stage_order(
     return [top] + [index for index in combined_order if index != top], reason
 
 
-DEFAULT_QUERY_FILE = ROOT / "evals" / "regulations_queries.jsonl"
+DEFAULT_QUERY_FILE = ROOT / "evals" / "regulations_queries_v8.jsonl"
 
 
 def load_query_bank(path: Path) -> list[dict]:

@@ -6,8 +6,8 @@ Default is a deterministic capped suite for affordable public-dev/public-test
 runs. Use --full to include every official example.
 
 Outputs:
-  evals/public_suite/scenarios_public_intent.jsonl
-  evals/public_suite/scenarios_public_tool.jsonl
+  evals/public/suites/scenarios_public_intent.jsonl
+  evals/public/suites/scenarios_public_tool.jsonl
   public_data/manifests/public_suite.json
 """
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "public_data" / "raw"
-SUITE = ROOT / "evals" / "public_suite"
+SUITE = ROOT / "evals" / "public" / "suites"
 MANIFESTS = ROOT / "public_data" / "manifests"
 
 

@@ -85,7 +85,7 @@ def main() -> None:
             "errors": errors,
         },
     }
-    out = Path("evals/results/public/benchmarks/first_run/load_test.json")
+    out = Path("evals/results/engineering/api_load_smoke.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False, indent=2))

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITE = ROOT / "evals" / "public_suite" / "scenarios_public_intent_full.jsonl"
+SUITE = ROOT / "evals" / "public" / "suites" / "scenarios_public_intent_full.jsonl"
 OUT_DIR = ROOT / "evals" / "results" / "public" / "benchmarks" / "final_run"
 CHUNK_DIR = OUT_DIR / "_intent_chunks"
 WORKERS = 8

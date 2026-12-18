@@ -10,7 +10,7 @@
 
 运行：
     python scripts/taxonomy.py
-    python scripts/taxonomy.py --results evals/results/B4_harness.json \
+    python scripts/taxonomy.py --results evals/results/internal/B4_harness.json \
         --scenarios evals/scenarios/dev.jsonl \
         --out evals/results/taxonomy_dev.json
 """
@@ -346,7 +346,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--results",
-        default="evals/results/B4_harness.json",
+        default="evals/results/internal/B4_harness.json",
         help="评测结果 JSON",
     )
     ap.add_argument(

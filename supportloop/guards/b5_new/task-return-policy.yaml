@@ -1,5 +1,0 @@
-id: task-return-policy
-enabled: true
-action: prompt
-match_any: 退货,退款,退吗,能退,换货,退钱
-message: 退货/退款问题：先调用 query_order 确认签收时间、订单状态和可退状态，再调用 search_kb 查退货政策；必须明确说明是否超过 7 天、是否不能退；如果涉及质量问题，也要说明 15 天内可换货；如果订单状态或政策仍无法确认，再调用 escalate。

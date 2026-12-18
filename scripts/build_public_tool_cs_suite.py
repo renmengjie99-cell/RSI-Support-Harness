@@ -7,7 +7,7 @@
 - calculate -> 无 CS 对应，跳过该 action
 
 输出：
-  evals/public_suite/scenarios_public_tool_cs.jsonl
+  evals/public/suites/scenarios_public_tool_cs.jsonl
 """
 
 from __future__ import annotations
@@ -74,11 +74,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--source",
-        default="evals/public_suite/scenarios_public_tool.jsonl",
+        default="evals/public/suites/scenarios_public_tool.jsonl",
     )
     ap.add_argument(
         "--out",
-        default="evals/public_suite/scenarios_public_tool_cs.jsonl",
+        default="evals/public/suites/scenarios_public_tool_cs.jsonl",
     )
     ap.add_argument(
         "--manifest",

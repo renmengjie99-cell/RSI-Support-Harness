@@ -11,7 +11,7 @@ Inputs (already downloaded):
 Outputs:
   public_data/manifests/datasets.json
   public_data/processed/public_smoke.jsonl
-  evals/public_suite/scenarios_public_smoke.jsonl
+  evals/public/suites/scenarios_public_smoke.jsonl
   PUBLIC_DATA_CARD.md
   public_data/licenses/*
 """
@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "public_data" / "raw"
 PROCESSED = ROOT / "public_data" / "processed"
-SUITE = ROOT / "evals" / "public_suite"
+SUITE = ROOT / "evals" / "public" / "suites"
 LICENSES = ROOT / "public_data" / "licenses"
 
 
@@ -268,7 +268,7 @@ def main() -> None:
 
 ## Smoke output
 
-- `evals/public_suite/scenarios_public_smoke.jsonl`
+- `evals/public/suites/scenarios_public_smoke.jsonl`
 - `public_data/processed/public_smoke.jsonl`
 - `public_data/manifests/datasets.json`
 - `evals/results/public/public_data_smoke.json`
