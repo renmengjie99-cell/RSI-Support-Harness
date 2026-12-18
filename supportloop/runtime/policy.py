@@ -43,6 +43,22 @@ _CUSTOMER_ID_RE = re.compile(r"C\d{3}", re.IGNORECASE)
 _ADDRESS_RE = re.compile(r"改(?:一下)?地址|修改地址|地址改|换地址")
 _CANCEL_RE = re.compile(r"取消.{0,6}订单|取消订单|不要了|退订")
 _RETURN_RE = re.compile(r"退货|退换|能退|可以退|申请退|想退|要退")
+_ORDER_ID_RE = re.compile(r"(?i)(?<![A-Za-z0-9])A\d{4,}(?![A-Za-z0-9])")
+_ORDER_REFERENCE_RE = re.compile(
+    r"我的订单|这个订单|这笔订单|该订单|这单|订单状态|查订单|订单号|我的快递"
+)
+_RETURN_REQUEST_RE = re.compile(
+    r"申请退货|申请退换|我要退货|我要退|我要退换|想退货|想退|帮我退|退货申请|退掉"
+)
+
+
+def _has_explicit_order_context(text: str) -> bool:
+    """Return True when a return question refers to an order or asks to act on one."""
+    return bool(
+        _ORDER_ID_RE.search(text)
+        or _ORDER_REFERENCE_RE.search(text)
+        or _RETURN_REQUEST_RE.search(text)
+    )
 _RESTOCK_RE = re.compile(
     r"补货|到货|什么时候有货|何时有货|多久有货|再次到货|重新上架"
 )
@@ -221,8 +237,9 @@ class EscalationPolicy:
                     f"订单状态为 {_status_label(order)}，不能直接取消",
                 )
 
-        # 8. 退货请求遇到不可退或未发货订单。
-        if _RETURN_RE.search(compact):
+        # 8. 退货请求遇到不可退或未发货订单；仅对明确指向订单/退货动作的提问生效，
+        # 避免把“拆封了还能退货吗”这类通用政策咨询误判成具体订单异常。
+        if _RETURN_RE.search(compact) and _has_explicit_order_context(compact):
             if order and (
                 order.get("returnable") is False or _order_not_shipped(order)
             ):
