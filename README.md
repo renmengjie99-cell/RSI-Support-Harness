@@ -20,6 +20,33 @@ Open the demo or click the screenshot. No sign-in or installation is required.
 
 The public demo uses sample data and simulated replies. Sharing the link leaves your conversation in your own tab. The [real Agent](web/README.md) runs separately and stays private.
 
+## Demo video
+
+[![Watch the 37-second SupportLoop real-model demo](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+
+▶ **Real-model recording** (37 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
+
+- [MP4 video](docs/assets/demo.mp4)
+- [GIF preview](docs/assets/demo.gif)
+- [Poster](docs/assets/demo-poster.jpg)
+
+## Screenshots
+
+| 01 · Inbox | 02 · Order lookup | 03 · Policy answer and citation |
+| :---: | :---: | :---: |
+| ![Inbox with eight sample customer sessions and status filters](docs/assets/screenshots/01-inbox.png) | ![Order A1001 lookup with an order progress card](docs/assets/screenshots/02-order-query.png) | ![Return policy answer with a KB citation chip](docs/assets/screenshots/03-policy-citation.png) |
+| Eight sample customers, session search and status filters. | `query_order` returns delivery status; the order card shows the timeline. | `search_kb` answers the return question and attaches a clickable policy citation. |
+
+| 04 · Knowledge article | 05 · Confirm handoff | 06 · Handoff packet |
+| :---: | :---: | :---: |
+| ![Policy article opened from the citation](docs/assets/screenshots/04-knowledge-article.png) | ![Confirmation card asking whether to transfer to a human agent](docs/assets/screenshots/05-confirm-handoff.png) | ![Human service ticket packet after confirmation](docs/assets/screenshots/06-handoff-created.png) |
+| Clicking the citation opens the source policy text. | Escalation pauses until the user explicitly confirms; no ticket is created before confirmation. | Confirming creates the ticket and shows the handoff summary and findings. |
+
+| 07 · Human takeover | 08 · Run trace | 09 · Customer view |
+| :---: | :---: | :---: |
+| ![Human agent replying after takeover](docs/assets/screenshots/07-human-takeover.png) | ![Agent run trace with tool calls and latency](docs/assets/screenshots/08-run-trace.png) | ![Customer-facing view filtered to public messages](docs/assets/screenshots/09-customer-view.png) |
+| The operator takes over the conversation and replies to the customer. | Tool calls, latency, token usage and handoff IDs are visible in the trace tab. | The customer only sees public messages, order cards and citations. |
+
 ## Architecture
 
 ![SupportLoop connects clients to the language model, session storage, audit log and four service tools.](docs/assets/architecture.svg)

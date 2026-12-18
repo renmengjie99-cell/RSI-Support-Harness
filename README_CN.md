@@ -20,6 +20,33 @@
 
 公开版使用示例数据和模拟回复。对话只保存在当前标签页，分享链接不会带上聊天记录。连接真实模型的 [Agent 工作台](web/frontend/README.md) 保持私有。
 
+## 演示视频
+
+[![观看 37 秒 SupportLoop 真实模型演示](docs/assets/demo-poster.jpg)](docs/assets/demo.mp4)
+
+▶ **真实模型实录**（37 秒，1440×900）：订单查询 → 政策引用 → 知识库原文 → 退款确认 → 人工服务单 → 人工接手 → 运行记录 → 客户视角。录制使用 `deepseek-flash`，模型等待时间按 1× 速度保留。
+
+- [MP4 视频](docs/assets/demo.mp4)
+- [GIF 预览](docs/assets/demo.gif)
+- [视频封面](docs/assets/demo-poster.jpg)
+
+## 界面截图
+
+| 01 · 收件箱 | 02 · 订单查询 | 03 · 政策回答与引用 |
+| :---: | :---: | :---: |
+| ![包含 8 个示例客户会话和状态筛选的收件箱](docs/assets/screenshots/01-inbox.png) | ![查询订单 A1001 并显示订单进度卡](docs/assets/screenshots/02-order-query.png) | ![带 KB 引用标签的退货政策回答](docs/assets/screenshots/03-policy-citation.png) |
+| 展示 8 个示例客户、会话搜索和状态筛选。 | `query_order` 返回物流状态，订单卡片展示下单、发货、签收进度。 | `search_kb` 回答退换货政策，并附带可点击的引用标签。 |
+
+| 04 · 知识库原文 | 05 · 确认转人工 | 06 · 人工服务单 |
+| :---: | :---: | :---: |
+| ![从引用打开的政策原文](docs/assets/screenshots/04-knowledge-article.png) | ![询问是否转交人工客服的确认卡片](docs/assets/screenshots/05-confirm-handoff.png) | ![确认后生成的人工服务单和交接摘要](docs/assets/screenshots/06-handoff-created.png) |
+| 点击引用会打开对应的政策原文。 | 转人工会暂停在确认卡片，用户确认前不会创建工单。 | 确认后创建工单，并展示交接摘要、发现和关联订单。 |
+
+| 07 · 人工接手 | 08 · 运行记录 | 09 · 客户视角 |
+| :---: | :---: | :---: |
+| ![人工客服接手并回复客户](docs/assets/screenshots/07-human-takeover.png) | ![包含工具调用和延迟的 Agent 运行记录](docs/assets/screenshots/08-run-trace.png) | ![只显示公开消息和卡片的客户视角](docs/assets/screenshots/09-customer-view.png) |
+| 人工客服接手会话并回复客户。 | 运行记录展示工具调用、延迟、token 用量和交接 ID。 | 客户视角只显示公开消息、订单卡片和引用。 |
+
 ## 系统架构
 
 ![工作台等客户端通过 SupportLoop 会话接入模型、存储与审计，并调用订单、商品、知识库和转人工工具。](docs/assets/architecture-zh.svg)
