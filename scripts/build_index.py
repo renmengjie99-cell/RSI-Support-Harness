@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from supportloop.rag.store import LocalVectorStore
+from rsi_support_harness.rag.store import LocalVectorStore
 
 KB_DIR = Path("data/mock/kb")
 

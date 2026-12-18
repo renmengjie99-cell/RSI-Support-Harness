@@ -1,10 +1,10 @@
 # Architecture
 
-SupportLoop separates the reusable agent harness from the customer-service domain layer.
+RSI Closed-Loop Support Harness separates the reusable agent harness from the customer-service domain layer.
 
 ## Layers
 
-![SupportLoop sessions, clients, model, storage and customer service tools](assets/architecture.svg)
+![RSI Closed-Loop Support Harness sessions, clients, model, storage and customer service tools](assets/architecture.svg)
 
 The [React workspace](../web/README.md) uses the FastAPI adapter in `web/backend/workspace.py`.
 It streams turns through `/api/chat/stream` and submits confirmations through `/api/chat`.
@@ -25,14 +25,14 @@ The standalone API exposes `/chat` and `/chat/stream` separately.
 | Path | Role |
 |---|---|
 | `corecoder/` | Upstream fork: loop, tool base, context compaction, permissions, session, CLI. |
-| `supportloop/runtime/` | `service.py`, `fsm.py`, `confirmation.py`, `policy.py`, `handoff.py`, `audit.py`, `trace.py`, `sandbox.py`, `session_guard.py`. |
-| `supportloop/tools/` | Four customer-service tools and the read-only/write executor. |
-| `supportloop/memory/` | Fact extraction and SQLite memory store with provenance and customer isolation. |
-| `supportloop/rag/` | Embedding adapters and a local SQLite vector store. |
-| `supportloop/guards/` | YAML guard registry, active/history/candidate sets, shadow statistics. |
-| `supportloop/evolve/` | Guard evolution helpers and the RSI-lite meta-skill workspace. |
-| `supportloop/domain/doc/` | Document domain pack: upload, parse, retrieval, summary, citations. |
-| `supportloop/interfaces/` | FastAPI/SSE, channel contract, Streamlit demo, CLI. |
+| `rsi_support_harness/runtime/` | `service.py`, `fsm.py`, `confirmation.py`, `policy.py`, `handoff.py`, `audit.py`, `trace.py`, `sandbox.py`, `session_guard.py`. |
+| `rsi_support_harness/tools/` | Four customer-service tools and the read-only/write executor. |
+| `rsi_support_harness/memory/` | Fact extraction and SQLite memory store with provenance and customer isolation. |
+| `rsi_support_harness/rag/` | Embedding adapters and a local SQLite vector store. |
+| `rsi_support_harness/guards/` | YAML guard registry, active/history/candidate sets, shadow statistics. |
+| `rsi_support_harness/evolve/` | Guard evolution helpers and the RSI-lite meta-skill workspace. |
+| `rsi_support_harness/domain/doc/` | Document domain pack: upload, parse, retrieval, summary, citations. |
+| `rsi_support_harness/interfaces/` | FastAPI/SSE, channel contract, Streamlit demo, CLI. |
 | `mcp/` | MCP stdio server plus HTTP gateway/server with auth and confirmation. |
 | [`web/`](../web/README.md) | React workspace, assistant-ui message thread, FastAPI adapter and SSE endpoints. |
 

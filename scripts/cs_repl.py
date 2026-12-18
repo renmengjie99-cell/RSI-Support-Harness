@@ -3,10 +3,10 @@
 import sys
 
 from corecoder.config import Config
-from supportloop.runtime.permission import CSPermission
-from supportloop.runtime.service import CustomerServiceSession
+from rsi_support_harness.runtime.permission import CSPermission
+from rsi_support_harness.runtime.service import CustomerServiceSession
 from corecoder.llm import LLM
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 
 def ask_permission(tool_name, arguments):

@@ -308,7 +308,7 @@ class CustomerAgent(Agent):
 
     def _exec_tools_parallel(self, tool_calls, on_tool=None):
         """复用 执行器：只读并发、写串行；runner 保留审计/state/缓存。"""
-        from supportloop.tools.executor import execute_tools
+        from rsi_support_harness.tools.executor import execute_tools
 
         for tc in tool_calls:
             if on_tool:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import ClassVar
 
-from supportloop.runtime.product_kb import ProductKB
+from rsi_support_harness.runtime.product_kb import ProductKB
 from corecoder.tools.base import Tool
 
 

@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
 
 from corecoder.config import Config  # noqa: E402
 from corecoder.llm import LLM  # noqa: E402
-from supportloop.rag.store import chunk_text  # noqa: E402
+from rsi_support_harness.rag.store import chunk_text  # noqa: E402
 
 DATA_DIR = Path(os.getenv("CS_DATA_DIR", ROOT / "data" / "mock"))
 CITATION_RE = re.compile(r"\[(KB#[A-Za-z0-9._-]+)\]")

@@ -25,10 +25,10 @@ os.environ["CS_DATA_DIR"] = str(TMP / "cs")
 os.environ["CS_KB_BACKEND"] = "keyword"
 
 from corecoder.config import Config  # noqa: E402
-from supportloop.runtime.service import CustomerServiceSession  # noqa: E402
+from rsi_support_harness.runtime.service import CustomerServiceSession  # noqa: E402
 from corecoder.llm import LLM  # noqa: E402
 from corecoder.permissions import Permission  # noqa: E402
-from supportloop.tools.cs import CS_TOOLS  # noqa: E402
+from rsi_support_harness.tools.cs import CS_TOOLS  # noqa: E402
 
 QUESTIONS = [
     "支持哪些支付方式？",

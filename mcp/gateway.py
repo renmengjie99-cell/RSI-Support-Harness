@@ -21,10 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.runtime.audit import AuditLogger
-from supportloop.runtime.confirmation import PendingConfirmationStore
-from supportloop.runtime.permission import CSPermission
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.runtime.audit import AuditLogger
+from rsi_support_harness.runtime.confirmation import PendingConfirmationStore
+from rsi_support_harness.runtime.permission import CSPermission
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_VERSION = "0.2"

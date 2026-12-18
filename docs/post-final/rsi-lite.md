@@ -30,7 +30,7 @@ M1 ties the baseline and does not exceed it. Treat this as a demonstration of a 
 - `evals/rsi/q_frozen_v1.json`
 - `evals/rsi/retail_dev_pool_200.json`
 - `evals/results/post_final/rsi_lite/`
-- `supportloop/evolve/meta_evolve.py`, `run_stage_c.py`, `run_stage_d.py`, `meta_skill/`
+- `rsi_support_harness/evolve/meta_evolve.py`, `run_stage_c.py`, `run_stage_d.py`, `meta_skill/`
 
 ## Limitations
 

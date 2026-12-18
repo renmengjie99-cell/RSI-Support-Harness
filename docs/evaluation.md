@@ -1,6 +1,6 @@
 # Evaluation
 
-SupportLoop keeps four evaluation layers separate. There is no composite total score.
+RSI Closed-Loop Support Harness keeps four evaluation layers separate. There is no composite total score.
 
 | Layer | Purpose | Main artifacts |
 |---|---|---|
@@ -55,7 +55,7 @@ python evals/behavior/fsm_eval.py
 python evals/behavior/confirmation_recovery.py
 
 # Compile/import checks
-python -m compileall -q corecoder supportloop mcp
+python -m compileall -q corecoder rsi_support_harness mcp
 pytest -q tests
 ```
 

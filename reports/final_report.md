@@ -1,8 +1,8 @@
-# SupportLoop Final Report
+# RSI Closed-Loop Support Harness Final Report
 
 ## Summary
 
-SupportLoop is a customer-service agent runtime built on the CoreCoder harness. It adds evidence-first RAG, cross-session memory, an explicit conversation FSM, persistent confirmation, human handoff, permissions/audit/sandbox, guard evolution, MCP (stdio + HTTP), Skills, FastAPI/SSE, and a document domain pack.
+RSI Closed-Loop Support Harness is a customer-service agent runtime built on the CoreCoder harness. It adds evidence-first RAG, cross-session memory, an explicit conversation FSM, persistent confirmation, human handoff, permissions/audit/sandbox, guard evolution, MCP (stdio + HTTP), Skills, FastAPI/SSE, and a document domain pack.
 
 The project is an engineering and evaluation artifact, not a production system. The main claim is that each capability is implemented, separated, and measured on its own layer without collapsing everything into a single score.
 

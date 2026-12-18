@@ -1,7 +1,7 @@
 """Streamlit 单页 demo。
 
 运行：
-    streamlit run supportloop/interfaces/web.py
+    streamlit run rsi_support_harness/interfaces/web.py
 
 通过 FastAPI /chat 接同一 service，不在页面里重写 Agent。
 增加：引用展示、转人工/确认按钮、HandoffPacket 展示。
@@ -17,8 +17,8 @@ import streamlit as st
 
 API = os.getenv("CS_API_URL", "http://127.0.0.1:8000")
 
-st.set_page_config(page_title="SupportLoop 客服 Demo", page_icon="💬")
-st.title("SupportLoop 客服 Demo")
+st.set_page_config(page_title="RSI Closed-Loop Support Harness 客服 Demo", page_icon="💬")
+st.title("RSI Closed-Loop Support Harness 客服 Demo")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

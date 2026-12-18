@@ -27,10 +27,10 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.runtime.service import CustomerServiceSession
+from rsi_support_harness.runtime.service import CustomerServiceSession
 from corecoder.llm import LLM, LLMResponse, ToolCall
 from corecoder.permissions import Permission
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 
 class DemoLLM:
@@ -193,12 +193,12 @@ def get_service(customer_id: str, session_id: str) -> CustomerServiceSession:
         return service
 
 
-app = FastAPI(title="SupportLoop API")
+app = FastAPI(title="RSI Closed-Loop Support Harness API")
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "supportloop-api"}
+    return {"status": "ok", "service": "rsi-support-harness-api"}
 
 
 @app.post("/chat")

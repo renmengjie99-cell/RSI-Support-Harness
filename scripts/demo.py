@@ -1,4 +1,4 @@
-"""Offline SupportLoop demo using the deterministic DemoLLM.
+"""Offline RSI Closed-Loop Support Harness demo using the deterministic DemoLLM.
 
 Run from the repository root:
     python scripts/demo.py
@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 
 os.environ.setdefault("CS_WEB_DEMO", "1")
 os.environ.setdefault("CS_KB_BACKEND", "keyword")
-_TMP = Path(tempfile.mkdtemp(prefix="supportloop-demo-"))
+_TMP = Path(tempfile.mkdtemp(prefix="rsi-clsh-demo-"))
 _WORK_DATA = _TMP / "data"
 shutil.copytree(ROOT / "data" / "mock", _WORK_DATA)
 os.environ["CS_DATA_DIR"] = str(_WORK_DATA)
@@ -26,7 +26,7 @@ os.environ.setdefault("CS_CONFIRM_DB", str(_TMP / "pending_confirmation.db"))
 os.environ.setdefault("CS_IDEMPOTENCY_DB", str(_TMP / "message_idempotency.db"))
 os.environ.setdefault("CS_AUDIT", "off")
 
-from supportloop.interfaces.api import make_service  # noqa: E402
+from rsi_support_harness.interfaces.api import make_service  # noqa: E402
 
 
 def main() -> None:

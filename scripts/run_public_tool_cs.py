@@ -22,13 +22,13 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from corecoder.config import Config
-from supportloop.runtime.agent import CustomerAgent
-from supportloop.runtime.state import AgentState
+from rsi_support_harness.runtime.agent import CustomerAgent
+from rsi_support_harness.runtime.state import AgentState
 from corecoder.llm import LLM
 from corecoder.permissions import Permission
 from corecoder.tools.base import Tool
-from supportloop.guards.loader import GuardRegistry
-from supportloop.tools.cs import (
+from rsi_support_harness.guards.loader import GuardRegistry
+from rsi_support_harness.tools.cs import (
     EscalateTool,
     QueryOrderTool,
     QueryProductTool,

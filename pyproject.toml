@@ -3,9 +3,9 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "supportloop-agent"
+name = "rsi-closed-loop-support-harness"
 version = "0.27.0"
-description = "SupportLoop: a customer-service agent runtime built on the CoreCoder harness."
+description = "RSI Closed-Loop Support Harness: a customer-service agent runtime built on the CoreCoder harness."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -32,10 +32,10 @@ litellm = ["litellm>=1.60.0,<2.0.0"]
 
 [project.scripts]
 corecoder = "corecoder.cli:main"
-supportloop-api = "supportloop.interfaces.cli:main"
+rsi-support-harness-api = "rsi_support_harness.interfaces.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["corecoder", "supportloop", "mcp"]
+packages = ["corecoder", "rsi_support_harness", "mcp"]
 
 [tool.ruff]
 line-length = 130

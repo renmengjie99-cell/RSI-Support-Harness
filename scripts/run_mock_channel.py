@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.runtime.service import CustomerServiceSession
+from rsi_support_harness.runtime.service import CustomerServiceSession
 from corecoder.demo import ScriptedLLM
 from corecoder.llm import LLMResponse
 from corecoder.permissions import Permission
-from supportloop.interfaces.channel import Message, MockChannel
+from rsi_support_harness.interfaces.channel import Message, MockChannel
 
 
 def main() -> None:

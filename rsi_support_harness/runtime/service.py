@@ -90,12 +90,12 @@ class CustomerServiceSession:
             guard_mode = os.getenv("CS_GUARDS", "off").strip().lower()
             if guard_mode in ("shadow", "active"):
                 try:
-                    from supportloop.guards.loader import GuardRegistry
+                    from rsi_support_harness.guards.loader import GuardRegistry
                 except ImportError:
                     GuardRegistry = None
                 if GuardRegistry is not None:
                     guard_registry = GuardRegistry(
-                        directory=os.getenv("CS_GUARDS_DIR", "supportloop/guards/active"),
+                        directory=os.getenv("CS_GUARDS_DIR", "rsi_support_harness/guards/active"),
                         mode=guard_mode,
                         stats_path=os.getenv("CS_GUARDS_STATS", "shadow_stats.json"),
                     )

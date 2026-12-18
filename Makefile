@@ -7,13 +7,13 @@ test:
 	python -m pytest -q tests
 
 compile:
-	python -m compileall -q corecoder supportloop mcp
+	python -m compileall -q corecoder rsi_support_harness mcp
 
 demo:
 	python scripts/demo.py
 
 api:
-	uvicorn supportloop.interfaces.api:app --host 127.0.0.1 --port 8000
+	uvicorn rsi_support_harness.interfaces.api:app --host 127.0.0.1 --port 8000
 
 mcp-http:
 	python -m mcp.http_server

@@ -1,7 +1,7 @@
 """按意图加载 Skill。默认关闭，不改变原行为。
 
 启用：CS_SKILLS=on
-目录：supportloop/skills/*/SKILL.md
+目录：rsi_support_harness/skills/*/SKILL.md
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""The production SupportLoop loop with web-specific result projection and tool checks."""
+"""The production RSI Closed-Loop Support Harness loop with web-specific result projection and tool checks."""
 
 import json
 import os
@@ -9,10 +9,10 @@ from pathlib import Path
 
 from corecoder.llm import LLM, ToolCall
 from corecoder.permissions import Permission
-from supportloop.runtime.audit import AuditLogger
-from supportloop.runtime.service import CustomerServiceSession
-from supportloop.tools.common import DATA_DIR, _front_matter
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.runtime.audit import AuditLogger
+from rsi_support_harness.runtime.service import CustomerServiceSession
+from rsi_support_harness.tools.common import DATA_DIR, _front_matter
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = os.getenv("SL_WEB_MODEL", "Qwen2.5-14B-Instruct")

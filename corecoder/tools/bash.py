@@ -13,7 +13,7 @@ import subprocess
 import threading
 from typing import ClassVar
 
-from supportloop.runtime.sandbox import SandboxPolicy
+from rsi_support_harness.runtime.sandbox import SandboxPolicy
 from ..shell import run_shell
 from .base import Tool
 

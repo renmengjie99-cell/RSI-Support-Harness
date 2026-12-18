@@ -10,8 +10,8 @@ import json
 import math
 from pathlib import Path
 
-from supportloop.rag.embed import get_embedder
-from supportloop.rag.store import LocalVectorStore
+from rsi_support_harness.rag.embed import get_embedder
+from rsi_support_harness.rag.store import LocalVectorStore
 
 KB_DIR = Path("data/mock/kb")
 DEFAULT_SET = Path("evals/rag_hard_dev.jsonl")

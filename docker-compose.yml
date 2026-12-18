@@ -5,4 +5,4 @@ services:
       - .env
     ports:
       - "8000:8000"
-    command: uvicorn supportloop.interfaces.api:app --host 0.0.0.0 --port 8000
+    command: uvicorn rsi_support_harness.interfaces.api:app --host 0.0.0.0 --port 8000

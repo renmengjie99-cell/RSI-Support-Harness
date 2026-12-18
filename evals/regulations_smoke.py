@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.rag.embed import HashEmbedder, OpenAICompatEmbedder, cosine  # noqa: E402
+from rsi_support_harness.rag.embed import HashEmbedder, OpenAICompatEmbedder, cosine  # noqa: E402
 
 BASE = ROOT / "public_data" / "processed" / "regulations"
 CACHE = ROOT / "data" / "regulations" / "embeddings_dashscope_v4.npz"

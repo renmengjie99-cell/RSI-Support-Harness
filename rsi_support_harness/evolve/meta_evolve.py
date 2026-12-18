@@ -9,8 +9,8 @@ M0 uses the initial meta_skill instructions/references and is expected to
 reproduce the frozen baseline on Q_dev (G-B).
 
 Usage:
-  python supportloop/evolve/meta_evolve.py --meta-version m0 --split Q_dev
-  python supportloop/evolve/meta_evolve.py --check
+  python rsi_support_harness/evolve/meta_evolve.py --meta-version m0 --split Q_dev
+  python rsi_support_harness/evolve/meta_evolve.py --check
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ for _p in (str(ROOT), str(META_SKILL_DIR / "scripts")):
         sys.path.insert(0, _p)
 
 from corecoder.config import Config  # noqa: E402
-from supportloop.skills.loader import load_skills  # noqa: E402
+from rsi_support_harness.skills.loader import load_skills  # noqa: E402
 from corecoder.llm import LLM  # noqa: E402
 import archive as meta_archive  # noqa: E402
 
@@ -454,7 +454,7 @@ def main() -> None:
             raise SystemExit(2)
         return
     if not meta_ok:
-        raise SystemExit("meta_skill not loadable via supportloop.skills.loader.load_skills")
+        raise SystemExit("meta_skill not loadable via rsi_support_harness.skills.loader.load_skills")
 
     meta_body = next(s.body for s in loaded if s.name == "meta_skill")
     reviewer_policy = (meta_dir / "references" / "reviewer-policy.md").read_text(encoding="utf-8")

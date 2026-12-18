@@ -24,13 +24,13 @@ if str(ROOT) not in sys.path:
 
 os.environ.setdefault("CS_KB_BACKEND", "keyword")
 
-from supportloop.cache import SemanticCache, ToolResultCache  # noqa: E402
+from rsi_support_harness.cache import SemanticCache, ToolResultCache  # noqa: E402
 from corecoder.config import Config  # noqa: E402
-from supportloop.runtime.service import CustomerServiceSession  # noqa: E402
+from rsi_support_harness.runtime.service import CustomerServiceSession  # noqa: E402
 from corecoder.llm import LLM, LLMResponse  # noqa: E402
 from corecoder.permissions import Permission  # noqa: E402
-from supportloop.rag.embed import HashEmbedder  # noqa: E402
-from supportloop.tools.cs import CS_TOOLS  # noqa: E402
+from rsi_support_harness.rag.embed import HashEmbedder  # noqa: E402
+from rsi_support_harness.tools.cs import CS_TOOLS  # noqa: E402
 
 QUERIES = [
     ("退货期限是几天？", ["7", "七"]),

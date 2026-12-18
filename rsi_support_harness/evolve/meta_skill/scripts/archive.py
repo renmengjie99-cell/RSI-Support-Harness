@@ -1,7 +1,7 @@
 """Candidate DAG archive for RSI-lite (append-only JSONL).
 
 CLI:
-  python supportloop/evolve/meta_skill/scripts/archive.py --archive supportloop/evolve/archive.jsonl --list
+  python rsi_support_harness/evolve/meta_skill/scripts/archive.py --archive rsi_support_harness/evolve/archive.jsonl --list
 """
 
 from __future__ import annotations
@@ -70,7 +70,7 @@ def list_archive(path: str | Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--archive", default="supportloop/evolve/archive.jsonl")
+    ap.add_argument("--archive", default="rsi_support_harness/evolve/archive.jsonl")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
     if args.list:

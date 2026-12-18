@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from corecoder.config import Config  # noqa: E402
-from supportloop.domain.doc import DocSession, DocStore  # noqa: E402
+from rsi_support_harness.domain.doc import DocSession, DocStore  # noqa: E402
 from corecoder.llm import LLM  # noqa: E402
 
 TASKS = ROOT / "corecoder" / "domain" / "doc" / "eval" / "tasks.jsonl"

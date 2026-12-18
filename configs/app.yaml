@@ -1,4 +1,4 @@
-# SupportLoop API defaults
+# RSI Closed-Loop Support Harness API defaults
 host: 127.0.0.1
 port: 8000
 chat_timeout_s: 60

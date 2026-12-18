@@ -6,8 +6,8 @@ The [local React workspace](../../web/README.md) now includes a session list, or
 
 Current state:
 
-- FastAPI `/chat` and `/chat/stream` exist in `supportloop/interfaces/api.py` with reply, citations, pending confirmation, handoff, usage, and SSE events.
-- Streamlit single-page demo: `supportloop/interfaces/web.py`.
+- FastAPI `/chat` and `/chat/stream` exist in `rsi_support_harness/interfaces/api.py` with reply, citations, pending confirmation, handoff, usage, and SSE events.
+- Streamlit single-page demo: `rsi_support_harness/interfaces/web.py`.
 - A standalone frontend handoff package was prepared for a collaborator:
   - requirements and scope,
   - API contract (`/chat`, `/chat/stream`),

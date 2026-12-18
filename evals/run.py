@@ -22,11 +22,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from corecoder.config import Config
-from supportloop.runtime.handoff import REQUIRED_FIELDS
-from supportloop.runtime.service import CustomerServiceSession
+from rsi_support_harness.runtime.handoff import REQUIRED_FIELDS
+from rsi_support_harness.runtime.service import CustomerServiceSession
 from corecoder.llm import LLM
 from corecoder.permissions import Permission
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 DATA_DIR = Path(
     os.getenv("CS_DATA_DIR", Path(__file__).resolve().parents[1] / "data" / "mock")

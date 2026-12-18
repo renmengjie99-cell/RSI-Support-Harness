@@ -12,7 +12,7 @@
     "m1c1": {
       "label": "immediate-tool-call-and-complete-all-actions",
       "meta_skill_sha256": "5a53b8eab6fcc4ad90590bcf54ccb9a97ec21bf4c58befb1e224a234eb0fd063",
-      "summary_path": "supportloop/evolve/runs/m1c1_Q_dev_summary.json",
+      "summary_path": "rsi_support_harness/evolve/runs/m1c1_Q_dev_summary.json",
       "reviewer_accepted": true,
       "reviewer_mode": "llm",
       "seed_passed_total": 28,
@@ -46,7 +46,7 @@
     "m1c2": {
       "label": "checklist-protocol-for-all-write-actions",
       "meta_skill_sha256": "bf7b450bff6a609cf2917b977e543675753b0410cdd50f02be648ea0e836b59d",
-      "summary_path": "supportloop/evolve/runs/m1c2_Q_dev_summary.json",
+      "summary_path": "rsi_support_harness/evolve/runs/m1c2_Q_dev_summary.json",
       "reviewer_accepted": true,
       "reviewer_mode": "llm",
       "seed_passed_total": 28,
@@ -80,7 +80,7 @@
     "m1c3": {
       "label": "checklist-base-plus-long-exchange-rule",
       "meta_skill_sha256": "f21297e420c381867deb58b894e8bb9c5e150a5f93502027d1864e4ca918ae5a",
-      "summary_path": "supportloop/evolve/runs/m1c3_Q_dev_summary.json",
+      "summary_path": "rsi_support_harness/evolve/runs/m1c3_Q_dev_summary.json",
       "reviewer_accepted": true,
       "reviewer_mode": "llm",
       "seed_passed_total": 28,

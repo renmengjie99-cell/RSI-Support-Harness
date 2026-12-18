@@ -1,5 +1,5 @@
-"""Production backend entrypoint (currently wraps the SupportLoop API)."""
+"""Production backend entrypoint (currently wraps the RSI Closed-Loop Support Harness API)."""
 
-from supportloop.interfaces.api import app
+from rsi_support_harness.interfaces.api import app
 
 __all__ = ["app"]

@@ -19,7 +19,7 @@ os.environ.setdefault("CS_WEB_DEMO", "1")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from supportloop.interfaces.api import app  # noqa: E402
+from rsi_support_harness.interfaces.api import app  # noqa: E402
 
 
 def percentile(values: list[float], pct: float) -> float:

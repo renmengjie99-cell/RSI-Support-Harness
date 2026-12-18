@@ -1,15 +1,15 @@
-<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> SupportLoop</h1>
+<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> RSI Closed-Loop Support Harness</h1>
 
 <p align="center">A customer service agent for order tracking, policy questions and human handoff.</p>
 
 <p align="center">
   <a href="https://supportloop-demo.arthur12137.chatgpt.site/"><strong>Try the online demo</strong></a> &nbsp;·&nbsp;
   <a href="web/README.md">Local Agent setup</a> &nbsp;·&nbsp;
-  <a href="docs/assets/SupportLoop-Demo.zip?raw=true">Download offline demo</a> &nbsp;·&nbsp;
+  <a href="docs/assets/RSI-CLSH-Demo.zip?raw=true">Download offline demo</a> &nbsp;·&nbsp;
   <a href="README_CN.md">简体中文</a>
 </p>
 
-[![Try the SupportLoop demo with sample orders and policies](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
+[![Try the RSI Closed-Loop Support Harness demo with sample orders and policies](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
 
 ## Try it
 
@@ -22,11 +22,11 @@ The public demo uses sample data and simulated replies. Sharing the link leaves 
 
 ## Demo video
 
-[![Watch the 37-second SupportLoop real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/supportloop-agent/)
+[![Watch the 40-second RSI Closed-Loop Support Harness real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
 
-▶ **Real-model recording** (37 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
+▶ **Real-model recording** (40 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
 
-- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/supportloop-agent/)
+- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
 - [MP4 video](docs/assets/demo.mp4)
 - [GIF preview](docs/assets/demo.gif)
 - [Poster](docs/assets/demo-poster.jpg)
@@ -50,9 +50,9 @@ The public demo uses sample data and simulated replies. Sharing the link leaves 
 
 ## Architecture
 
-![SupportLoop connects clients to the language model, session storage, audit log and four service tools.](docs/assets/architecture.svg)
+![RSI Closed-Loop Support Harness connects clients to the language model, session storage, audit log and four service tools.](docs/assets/architecture.svg)
 
-[CoreCoder](https://github.com/he-yufeng/CoreCoder) runs the tool loop. SupportLoop checks order ownership, links answers to retrieved policies and waits for confirmation before the workspace creates a ticket.
+[CoreCoder](https://github.com/he-yufeng/CoreCoder) runs the tool loop. RSI Closed-Loop Support Harness checks order ownership, links answers to retrieved policies and waits for confirmation before the workspace creates a ticket.
 
 [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Benchmark results](docs/public-scorecard.md) · [Security](docs/security.md) · [Limitations](docs/limitations.md) · [MIT license](LICENSE) · [Attribution](NOTICE)
 
@@ -106,9 +106,9 @@ Results are reported per evaluation layer; no composite total score is used. All
 ## Repository structure
 
 ```text
-supportloop-agent/
+rsi-closed-loop-support-harness/
 ├── corecoder/                   # upstream CoreCoder fork
-├── supportloop/                 # customer-service domain layer
+├── rsi_support_harness/                 # customer-service domain layer
 │   ├── runtime/                 # session, FSM, confirmation, policy, handoff, audit, trace
 │   ├── tools/                   # product, order, kb, escalate, executor
 │   ├── memory/ rag/             # long-term memory and vector retrieval

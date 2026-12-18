@@ -1,15 +1,15 @@
-<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> SupportLoop</h1>
+<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> RSI Closed-Loop Support Harness</h1>
 
 <p align="center">客服 Agent 可以查询订单、引用售后政策，并在用户确认后将会话转交给人工客服。</p>
 
 <p align="center">
   <a href="https://supportloop-demo.arthur12137.chatgpt.site/"><strong>立即在线体验</strong></a> &nbsp;·&nbsp;
   <a href="web/frontend/README.md">本地 Agent 配置</a> &nbsp;·&nbsp;
-  <a href="docs/assets/SupportLoop-Demo.zip?raw=true">下载离线演示</a> &nbsp;·&nbsp;
+  <a href="docs/assets/RSI-CLSH-Demo.zip?raw=true">下载离线演示</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
-[![点击体验 SupportLoop 客服工作台，查看示例订单和退货政策](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
+[![点击体验 RSI Closed-Loop Support Harness 客服工作台，查看示例订单和退货政策](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
 
 ## 快速体验
 
@@ -22,11 +22,11 @@
 
 ## 演示视频
 
-[![观看 37 秒 SupportLoop 真实模型演示](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/supportloop-agent/)
+[![观看 40 秒 RSI Closed-Loop Support Harness 真实模型演示](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
 
-▶ **真实模型实录**（37 秒，1440×900）：订单查询 → 政策引用 → 知识库原文 → 退款确认 → 人工服务单 → 人工接手 → 运行记录 → 客户视角。录制使用 `deepseek-flash`，模型等待时间按 1× 速度保留。
+▶ **真实模型实录**（40 秒，1440×900）：订单查询 → 政策引用 → 知识库原文 → 退款确认 → 人工服务单 → 人工接手 → 运行记录 → 客户视角。录制使用 `deepseek-flash`，模型等待时间按 1× 速度保留。
 
-- [在线播放页（GitHub Pages）](https://renmengjie99-cell.github.io/supportloop-agent/)
+- [在线播放页（GitHub Pages）](https://renmengjie99-cell.github.io/rsi-closed-loop-support-harness/)
 - [MP4 视频](docs/assets/demo.mp4)
 - [GIF 预览](docs/assets/demo.gif)
 - [视频封面](docs/assets/demo-poster.jpg)
@@ -50,9 +50,9 @@
 
 ## 系统架构
 
-![工作台等客户端通过 SupportLoop 会话接入模型、存储与审计，并调用订单、商品、知识库和转人工工具。](docs/assets/architecture-zh.svg)
+![工作台等客户端通过 RSI Closed-Loop Support Harness 会话接入模型、存储与审计，并调用订单、商品、知识库和转人工工具。](docs/assets/architecture-zh.svg)
 
-[CoreCoder](https://github.com/he-yufeng/CoreCoder) 驱动工具调用。SupportLoop 校验订单归属、核对政策引用，并在用户确认后创建工单。
+[CoreCoder](https://github.com/he-yufeng/CoreCoder) 驱动工具调用。RSI Closed-Loop Support Harness 校验订单归属、核对政策引用，并在用户确认后创建工单。
 
 [架构详解](docs/architecture.md) · [评测方法](docs/evaluation.md) · [评测结果](docs/public-scorecard.md) · [安全机制](docs/security.md) · [已知限制](docs/limitations.md) · [MIT 许可](LICENSE) · [项目来源](NOTICE)
 
@@ -106,9 +106,9 @@
 ## 项目结构
 
 ```text
-supportloop-agent/
+rsi-closed-loop-support-harness/
 ├── corecoder/                   # 上游 CoreCoder fork
-├── supportloop/                 # 客服 Agent 领域层
+├── rsi_support_harness/                 # 客服 Agent 领域层
 │   ├── runtime/                 # 会话、FSM、确认、策略、Handoff、审计、trace
 │   ├── tools/                   # 商品、订单、知识库、转人工工具和执行器
 │   ├── memory/ rag/             # 长期记忆与向量检索

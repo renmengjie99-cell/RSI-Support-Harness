@@ -26,7 +26,7 @@ def knowledge_version() -> str:
     data_dir = Path(os.getenv("CS_DATA_DIR", "data/mock"))
     sources = [
         (data_dir / "kb", "*.md"),
-        (Path(os.getenv("CS_GUARDS_DIR", "supportloop/guards/active")), "*.yaml"),
+        (Path(os.getenv("CS_GUARDS_DIR", "rsi_support_harness/guards/active")), "*.yaml"),
     ]
     for directory, pattern in sources:
         if not directory.exists():

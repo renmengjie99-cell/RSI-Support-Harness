@@ -15,10 +15,10 @@ os.environ["CS_AUDIT_PATH"] = str(TMP / "audit.jsonl")
 os.environ["CS_CONFIRM_TTL_S"] = "30"
 os.environ["CS_WEB_DEMO"] = "1"
 
-from supportloop.runtime.service import CustomerServiceSession  # noqa: E402
+from rsi_support_harness.runtime.service import CustomerServiceSession  # noqa: E402
 from corecoder.llm import LLMResponse, ToolCall  # noqa: E402
 from corecoder.permissions import Permission  # noqa: E402
-from supportloop.tools.cs import CS_TOOLS  # noqa: E402
+from rsi_support_harness.tools.cs import CS_TOOLS  # noqa: E402
 
 PASS = 0
 FAIL = 0

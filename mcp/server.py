@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.tools.cs import CS_TOOLS
+from rsi_support_harness.tools.cs import CS_TOOLS
 
 PROTOCOL_VERSION = "2025-06-18"
 TOOLS = {tool.name: tool for tool in CS_TOOLS}

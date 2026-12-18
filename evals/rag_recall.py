@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.rag.embed import get_embedder
-from supportloop.rag.store import LocalVectorStore
+from rsi_support_harness.rag.embed import get_embedder
+from rsi_support_harness.rag.store import LocalVectorStore
 
 KB_DIR = Path("data/mock/kb")
 DEFAULT_DB = Path("data/mock/kb_recall.db")

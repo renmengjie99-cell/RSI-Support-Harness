@@ -2,7 +2,7 @@
 
 ## Decision
 
-The multi-agent pilot was rolled back. No multi-agent implementation is present in the main `supportloop/` package.
+The multi-agent pilot was rolled back. No multi-agent implementation is present in the main `rsi_support_harness/` package.
 
 ## Why
 

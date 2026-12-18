@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from supportloop.runtime.policy import EscalationPolicy
-from supportloop.runtime.state import AgentState
+from rsi_support_harness.runtime.policy import EscalationPolicy
+from rsi_support_harness.runtime.state import AgentState
 
 ORDER_PATH = Path(__file__).resolve().parents[1] / "data" / "mock" / "orders.json"
 
@@ -64,8 +64,8 @@ def test_order_id_without_spaces_is_still_explicit():
 
 def test_refund_status_known_blocks_model_escalate_before_confirmation():
     from corecoder.llm import ToolCall
-    from supportloop.runtime.agent import CustomerAgent
-    from supportloop.tools.cs import CS_TOOLS
+    from rsi_support_harness.runtime.agent import CustomerAgent
+    from rsi_support_harness.tools.cs import CS_TOOLS
 
     state = _state_with_order("C007", "A1008")  # refunding / returnable=True
     state.current_user_text = "订单 A1008 退款进度怎么样？"

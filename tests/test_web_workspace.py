@@ -1,4 +1,4 @@
-"""Offline checks for the local workspace using real SupportLoop tools."""
+"""Offline checks for the local workspace using real RSI Closed-Loop Support Harness tools."""
 
 import json
 import os
@@ -21,7 +21,7 @@ class WorkspaceTests(unittest.TestCase):
         root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         self.tickets = root / "tickets.jsonl"
         stack.enter_context(patch.dict(os.environ, CS_CONFIRM_DB=str(root / "pending.db")))
-        stack.enter_context(patch("supportloop.tools.escalate.DATA_DIR", root))
+        stack.enter_context(patch("rsi_support_harness.tools.escalate.DATA_DIR", root))
         stack.enter_context(patch.object(live_agent, "ROOT", root / "web"))
         # Simulate a model that skips the required tool and invents a citation.
         stack.enter_context(patch.object(LLM, "chat", side_effect=lambda *a, **kw: LLMResponse(content="答复 [KB#fake-0]")))

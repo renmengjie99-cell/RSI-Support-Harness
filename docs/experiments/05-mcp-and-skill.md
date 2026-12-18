@@ -12,13 +12,13 @@ Validation:
 
 ## Skills
 
-- `supportloop/skills/loader.py` discovers `SKILL.md` packages (refund, warranty, complaint).
+- `rsi_support_harness/skills/loader.py` discovers `SKILL.md` packages (refund, warranty, complaint).
 - A skill provides additional instructions/context for a class of requests.
 - Skill activation is explicit; the base four-tool loop remains unchanged.
 
 ## Channel
 
-- `supportloop/interfaces/channel.py` defines the ChannelAdapter contract and `MockChannel` for local tests.
+- `rsi_support_harness/interfaces/channel.py` defines the ChannelAdapter contract and `MockChannel` for local tests.
 - `per_session` lock prevents concurrent writes to one session.
 
 ## Limits

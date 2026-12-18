@@ -2,7 +2,7 @@
 
 用法：
     python scripts/run_shadow.py \
-      --guards supportloop/guards/active \
+      --guards rsi_support_harness/guards/active \
       --scenarios evals/scenarios/dev.jsonl \
       --split dev \
       --positive-ids tau-007 \
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from supportloop.guards.loader import GuardRegistry
+from rsi_support_harness.guards.loader import GuardRegistry
 
 
 def _load_jsonl(path: Path) -> list[dict]:
@@ -33,7 +33,7 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--guards", default="supportloop/guards/active")
+    ap.add_argument("--guards", default="rsi_support_harness/guards/active")
     ap.add_argument("--scenarios", default="evals/scenarios/dev.jsonl")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--positive-ids", default="")

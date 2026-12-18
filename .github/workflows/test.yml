@@ -23,6 +23,6 @@ jobs:
           python -m pip install -U pip
           python -m pip install -e ".[dev]"
       - name: Compile
-        run: python -m compileall -q corecoder supportloop mcp
+        run: python -m compileall -q corecoder rsi_support_harness mcp
       - name: Pytest
         run: python -m pytest -q tests

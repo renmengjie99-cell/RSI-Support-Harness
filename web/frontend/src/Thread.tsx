@@ -92,7 +92,7 @@ function Message() {
       {face}
       <div className="message-body">
         <div className="author">
-          {ai ? 'SupportLoop' : user ? (view ? '我' : c.name) : note ? '内部备注' : '客服小周'}
+          {ai ? 'RSI Closed-Loop Support Harness' : user ? (view ? '我' : c.name) : note ? '内部备注' : '客服小周'}
           {ai && <b className="ai-icon">AI</b>}
           <time>{m.time}</time>
           {note && <span>仅客服可见</span>}
@@ -250,7 +250,7 @@ function Composer() {
               : note
                 ? '添加内部备注，仅客服可见…'
                 : guest
-                  ? '输入客户消息，发送给 SupportLoop…'
+                  ? '输入客户消息，发送给 RSI Closed-Loop Support Harness…'
                   : '回复 ' + c.name + '…'
           }
         />
@@ -262,7 +262,7 @@ function Composer() {
               <ChevronDown size={14} />
             </button>
           ) : (
-            <span className="hint">SupportLoop · {modelName.replace(/-Instruct$/, '')}</span>
+            <span className="hint">RSI Closed-Loop Support Harness · {modelName.replace(/-Instruct$/, '')}</span>
           )}
           <div className="flex">
             <span className="shortcut">Shift + Enter 换行</span>
