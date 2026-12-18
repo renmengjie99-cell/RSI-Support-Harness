@@ -3,20 +3,22 @@
 <p align="center">客服 Agent 可以查询订单、引用售后政策，并在用户确认后将会话转交给人工客服。</p>
 
 <p align="center">
-  <a href="http://127.0.0.1:8197/"><strong>打开本地工作台 ↗</strong></a> &nbsp;·&nbsp;
-  <a href="web/frontend/README.md">启动指南</a> &nbsp;·&nbsp;
+  <a href="https://supportloop-demo.arthur12137.chatgpt.site/"><strong>立即在线体验</strong></a> &nbsp;·&nbsp;
+  <a href="web/frontend/README.md">本地 Agent 配置</a> &nbsp;·&nbsp;
   <a href="docs/assets/SupportLoop-Demo.zip?raw=true">下载离线演示</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
-[![点击打开本地 SupportLoop 工作台，查看物流时间线和退货政策引用](docs/assets/workspace.png)](http://127.0.0.1:8197/)
+[![点击体验 SupportLoop 客服工作台，查看示例订单和退货政策](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
 
 ## 快速体验
 
-- **连接真实模型**　[启动本地服务](web/frontend/README.md)后，点击上方截图。在林小满的会话里问「A1001 到哪了？」，打开「运行记录」查看实际调用的工具。
-- **离线体验**　解压离线演示包，用浏览器打开 `SupportLoop-Demo.html`。依次点击「申请退款」「确认转人工」「接手会话」，体验模拟转接。
+点击「立即在线体验」或上方截图，无需登录或安装。
 
-两个版本都使用示例订单。本地工作台确认转接后会创建测试工单，不会实际退款或联系外部客服。
+- **查订单**　选择林小满的会话，输入「A1001 到哪了？」，点开订单卡和政策引用查看详情。
+- **转人工**　依次点击「申请退款」「确认转人工」「接手会话」。发送客服回复后，切换到「客户视角」查看效果。
+
+公开版使用示例数据和模拟回复。对话只保存在当前标签页，分享链接不会带上聊天记录。连接真实模型的 [Agent 工作台](web/frontend/README.md) 保持私有。
 
 ## 系统架构
 

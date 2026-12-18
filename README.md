@@ -3,20 +3,22 @@
 <p align="center">A customer service agent for order tracking, policy questions and human handoff.</p>
 
 <p align="center">
-  <a href="http://127.0.0.1:8197/"><strong>Open local workspace ↗</strong></a> &nbsp;·&nbsp;
-  <a href="web/README.md">Setup</a> &nbsp;·&nbsp;
+  <a href="https://supportloop-demo.arthur12137.chatgpt.site/"><strong>Try the online demo</strong></a> &nbsp;·&nbsp;
+  <a href="web/README.md">Local Agent setup</a> &nbsp;·&nbsp;
   <a href="docs/assets/SupportLoop-Demo.zip?raw=true">Download offline demo</a> &nbsp;·&nbsp;
   <a href="README_CN.md">简体中文</a>
 </p>
 
-[![Open the local SupportLoop workspace showing an order timeline and a cited return policy](docs/assets/workspace.png)](http://127.0.0.1:8197/)
+[![Try the SupportLoop demo with sample orders and policies](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
 
 ## Try it
 
-- **With a model** — [Start the local service](web/README.md#local-setup), then click the screenshot. Open 林小满’s conversation and ask `A1001 到哪了？`. Select **运行记录** to see which tools ran.
-- **Without a server** — Unzip the offline demo and open `SupportLoop-Demo.html` in a browser. Try a simulated handoff by selecting **申请退款** (request a refund), **确认转人工** (confirm) and **接手会话** (take over).
+Open the demo or click the screenshot. No sign-in or installation is required.
 
-Both versions use sample orders. Confirming a handoff in the local workspace creates a test ticket. No payment or external help desk is connected.
+- **Track an order** — Select 林小满 and ask `A1001 到哪了？`. Click the order card or a policy citation to inspect the details.
+- **Try a handoff** — Select **申请退款** (request a refund), **确认转人工** (confirm) and **接手会话** (take over). Switch to **客户视角** to see the customer's view.
+
+The public demo uses sample data and simulated replies. Sharing the link leaves your conversation in your own tab. The [real Agent](web/README.md) runs separately and stays private.
 
 ## Architecture
 
