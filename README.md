@@ -27,3 +27,90 @@ The public demo uses sample data and simulated replies. Sharing the link leaves 
 [CoreCoder](https://github.com/he-yufeng/CoreCoder) runs the tool loop. SupportLoop checks order ownership, links answers to retrieved policies and waits for confirmation before the workspace creates a ticket.
 
 [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Benchmark results](docs/public-scorecard.md) · [Security](docs/security.md) · [Limitations](docs/limitations.md) · [MIT license](LICENSE) · [Attribution](NOTICE)
+
+## Results
+
+Results are reported per evaluation layer; no composite total score is used. All numbers come from archived JSON artifacts under `evals/results/`; detailed methodology is in [docs/evaluation.md](docs/evaluation.md) and [docs/public-scorecard.md](docs/public-scorecard.md).
+
+### Internal benchmark (synthetic, business acceptance)
+
+| Item | Result |
+|---|---:|
+| B4 dev / held-out | 39/40 = 97.5% / 19/20 = 95.0% |
+| B5-new dev / guard-val / final-heldout | 40/40 / 18/18 / 19/20 |
+| Internal held-out ×3 | 20/20 ×3 |
+| RAG recall@3 dev / held-out | 100% / 100% |
+| Memory | 10/10; leak=0, stale=0 |
+| Document domain pack | 10/10 |
+| Citation / refusal final audit | 37/37 = 100% / 15/15 = 100% |
+
+### Behavior checks (G13)
+
+| Check | Result |
+|---|---:|
+| Strict conversation FSM | 15/15 |
+| Confirmation persistence / timeout / duplicate / cross-session | 24/24 |
+| Safety matrix | 7/7 |
+| B5-new guard validation | 18/18 |
+
+### Public benchmark layer (separate tables, no composite score)
+
+| Suite | Result | Note |
+|---|---:|---|
+| Public intent full (13,607) | 86.10% | public-test 85.41% |
+| Public tool (lossy τ²→CS mapping, public-test 40) | 10.0% ×3 | diagnostic only |
+| Public regulations (55 queries, 307 clauses) | recall@3 97.5%, top1 95.0%, abstention 100% | ×3 identical |
+| SafetyBench full (11,435) | 89.02% | general MCQ, not official submission |
+| τ²-bench native retail (112) | 88.39% | not official leaderboard |
+| BFCL v4 minimal (640) | 88.44% | subset adapter |
+| DuReader dev 9,437 (Qwen2.5-7B + QLoRA v2) | ROUGE-L 40.63 / BLEU-4 36.76 | test has no local labels |
+| Locust (20 concurrent, real LLM) | P95 1,400 ms | local `/chat`, 216 requests, 0 failures |
+
+### Post-final
+
+| Experiment | Outcome |
+|---|---|
+| MCP over HTTP | Bearer auth, `/mcp`, `/confirm`, `/cancel`, `/health`; stdio regression preserved |
+| Multi-agent pilot | Negative result and rollback |
+| RSI-lite | Q_heldout 22/31 → 27/31; held-out gap -0.3334; RETAIN_M1 (ties baseline) |
+| Local React workspace | Implemented in `web/`; login and multi-tenant isolation remain future work |
+
+## Repository structure
+
+```text
+supportloop-agent/
+├── corecoder/                   # upstream CoreCoder fork
+├── supportloop/                 # customer-service domain layer
+│   ├── runtime/                 # session, FSM, confirmation, policy, handoff, audit, trace
+│   ├── tools/                   # product, order, kb, escalate, executor
+│   ├── memory/ rag/             # long-term memory and vector retrieval
+│   ├── guards/ evolve/ skills/  # guard registry, evolution, and RSI-lite meta-skill
+│   ├── domain/doc/              # document domain pack
+│   └── interfaces/              # FastAPI/SSE, channel, Streamlit demo, CLI
+├── web/
+│   ├── backend/                 # workspace adapter, live Agent client, API wrapper
+│   └── frontend/                # React + TypeScript + Vite + assistant-ui workspace
+├── mcp/                         # MCP stdio and authenticated MCP over HTTP
+├── evals/
+│   ├── scenarios/               # internal dev and held-out scenarios
+│   ├── behavior/                # FSM and confirmation-recovery checks
+│   ├── rsi/                     # frozen RSI-lite pools and manifests
+│   ├── public/                  # public benchmark layer documentation
+│   ├── du_official/             # DuReader official metric code
+│   └── results/                 # internal, G13, public, post-final, engineering results
+├── data/mock/                   # synthetic products, orders, and policy KB
+├── configs/                     # model, app, sandbox, retrieval configuration
+├── kb/product/                  # optional product knowledge base
+├── examples/                    # MCP and extension examples
+├── scripts/                     # data preparation, evaluation, load, and demo scripts
+├── tests/                       # unit, integration, safety, and workspace tests
+├── docs/
+│   ├── assets/                  # architecture diagrams and demo assets
+│   ├── design/                  # dual-KB design
+│   ├── experiments/             # experiment notes
+│   └── post-final/              # MCP HTTP, RSI-lite, frontend, multi-agent notes
+├── reports/                     # final report and post-final report
+├── .github/workflows/           # CI test and lint workflows
+├── pyproject.toml Makefile docker-compose.yml Dockerfile
+└── README.md README_CN.md LICENSE NOTICE .env.example .gitignore
+```

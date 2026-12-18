@@ -27,3 +27,90 @@
 [CoreCoder](https://github.com/he-yufeng/CoreCoder) 驱动工具调用。SupportLoop 校验订单归属、核对政策引用，并在用户确认后创建工单。
 
 [架构详解](docs/architecture.md) · [评测方法](docs/evaluation.md) · [评测结果](docs/public-scorecard.md) · [安全机制](docs/security.md) · [已知限制](docs/limitations.md) · [MIT 许可](LICENSE) · [项目来源](NOTICE)
+
+## 评测结果
+
+评测按层分别汇报，不合成总分。所有数字来自 `evals/results/` 下归档的 JSON 产物；评测方法和完整口径见 [docs/evaluation.md](docs/evaluation.md) 与 [docs/public-scorecard.md](docs/public-scorecard.md)。
+
+### 内部评测（合成场景，业务验收）
+
+| 项目 | 结果 |
+|---|---:|
+| B4 dev / held-out | 39/40 = 97.5% / 19/20 = 95.0% |
+| B5-new dev / guard-val / final-heldout | 40/40 / 18/18 / 19/20 |
+| 内部 held-out ×3 | 20/20 ×3 |
+| RAG recall@3 dev / held-out | 100% / 100% |
+| 记忆 | 10/10；leak=0、stale=0 |
+| 文档 domain pack | 10/10 |
+| 引用 / 拒答最终审计 | 37/37 = 100% / 15/15 = 100% |
+
+### 行为评测（G13）
+
+| 检查项 | 结果 |
+|---|---:|
+| 严格对话 FSM | 15/15 |
+| 确认持久化 / 超时 / 重复 / 跨会话 | 24/24 |
+| 安全矩阵 | 7/7 |
+| B5-new 护栏验证 | 18/18 |
+
+### 公开题库层（分表记录，不合成总分）
+
+| 套件 | 结果 | 说明 |
+|---|---:|---|
+| Public intent full（13,607） | 86.10% | public-test 85.41% |
+| Public tool（lossy τ²→CS 映射，public-test 40） | 10.0% ×3 | 仅作诊断 |
+| Public regulations（55 query，307 条款） | recall@3 97.5%、top1 95.0%、abstention 100% | 三次一致 |
+| SafetyBench full（11,435） | 89.02% | 通用选择题，非官方提交 |
+| τ²-bench native retail（112） | 88.39% | 非官方榜单成绩 |
+| BFCL v4 minimal（640） | 88.44% | 子集 adapter |
+| DuReader dev 9,437（Qwen2.5-7B + QLoRA v2） | ROUGE-L 40.63 / BLEU-4 36.76 | test 无本地标注 |
+| Locust（20 并发，真实 LLM） | P95 1,400 ms | 本地 `/chat`，216 请求，0 失败 |
+
+### Post-final 实验
+
+| 实验 | 结论 |
+|---|---|
+| MCP over HTTP | 已实现 Bearer 鉴权、`/mcp`、`/confirm`、`/cancel`、`/health`；保留 stdio 回归 |
+| 多 Agent 试点 | 负结果，已回滚 |
+| RSI-lite | Q_heldout 22/31 → 27/31；held-out gap -0.3334；RETAIN_M1（追平基线） |
+| 本地 React 工作台 | 已在 `web/` 实现；登录和多租户隔离仍属后续工作 |
+
+## 项目结构
+
+```text
+supportloop-agent/
+├── corecoder/                   # 上游 CoreCoder fork
+├── supportloop/                 # 客服 Agent 领域层
+│   ├── runtime/                 # 会话、FSM、确认、策略、Handoff、审计、trace
+│   ├── tools/                   # 商品、订单、知识库、转人工工具和执行器
+│   ├── memory/ rag/             # 长期记忆与向量检索
+│   ├── guards/ evolve/ skills/  # 护栏注册、演化与 RSI-lite meta-skill
+│   ├── domain/doc/              # 文档 domain pack
+│   └── interfaces/              # FastAPI/SSE、Channel、Streamlit demo、CLI
+├── web/
+│   ├── backend/                 # 工作台适配器、真实 Agent 客户端、API 包装层
+│   └── frontend/                # React + TypeScript + Vite + assistant-ui 工作台
+├── mcp/                         # MCP stdio 与带鉴权的 MCP over HTTP
+├── evals/
+│   ├── scenarios/               # 内部 dev 与 held-out 场景
+│   ├── behavior/                # FSM 与确认恢复评测
+│   ├── rsi/                     # RSI-lite 冻结池与清单
+│   ├── public/                  # 公开题库层说明
+│   ├── du_official/             # DuReader 官方指标代码
+│   └── results/                 # internal、G13、public、post-final、engineering 结果
+├── data/mock/                   # 合成商品、订单与政策知识库
+├── configs/                     # 模型、应用、沙箱、检索配置
+├── kb/product/                  # 可选商品知识库
+├── examples/                    # MCP 与扩展示例
+├── scripts/                     # 数据构建、评测、压测与 demo 脚本
+├── tests/                       # 单元、集成、安全与工作台测试
+├── docs/
+│   ├── assets/                  # 架构图与演示素材
+│   ├── design/                  # 双知识库设计
+│   ├── experiments/             # 实验记录
+│   └── post-final/              # MCP HTTP、RSI-lite、前端、多 Agent 记录
+├── reports/                     # 最终报告与 post-final 报告
+├── .github/workflows/           # CI 测试与 lint 工作流
+├── pyproject.toml Makefile docker-compose.yml Dockerfile
+└── README.md README_CN.md LICENSE NOTICE .env.example .gitignore
+```
