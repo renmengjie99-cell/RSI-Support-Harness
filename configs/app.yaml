@@ -1,6 +1,0 @@
-# SupportLoop API defaults
-host: 127.0.0.1
-port: 8000
-chat_timeout_s: 60
-stream_timeout_s: 180
-mcp_http_port: 8765

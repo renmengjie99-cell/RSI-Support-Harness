@@ -1,8 +1,0 @@
-# Default model configuration (override via .env)
-provider: openai-compatible
-model: deepseek-chat
-base_url: https://api.deepseek.com
-temperature: 0
-max_tokens: 4096
-embedding_model: text-embedding-v4
-rerank_model: gte-rerank-v2

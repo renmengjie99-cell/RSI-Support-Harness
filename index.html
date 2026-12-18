@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportLoop · 37 秒真实演示视频</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta name="description" content="SupportLoop 客服工作台 37 秒真实模型演示：订单查询、政策引用、转人工确认、人工接手与运行记录。">
+<style>
+  :root {
+    --ink: #111510;
+    --ink2: #374238;
+    --muted: #667267;
+    --line: #dfe7dc;
+    --lime: #cbf288;
+    --lime-deep: #4d7c0f;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background:
+      radial-gradient(60rem 32rem at -10% -12%, rgba(203, 242, 136, .55), transparent 62%),
+      radial-gradient(48rem 28rem at 106% 4%, rgba(186, 230, 253, .48), transparent 60%),
+      radial-gradient(46rem 26rem at 46% 112%, rgba(221, 232, 207, .7), transparent 62%),
+      #f4f7f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+  }
+  main { width: 100%; max-width: 1180px; }
+  header { display: flex; align-items: center; gap: 14px; margin: 0 4px 16px; }
+  .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: #191b19;
+    box-shadow: 0 14px 28px -16px rgba(17, 21, 16, .8);
+  }
+  .logo img { width: 40px; height: 40px; display: block; }
+  h1 { margin: 0; font-size: clamp(20px, 2.6vw, 28px); letter-spacing: -.01em; }
+  header p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .card {
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(223, 231, 220, .95);
+    border-radius: 26px;
+    padding: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 30px 70px -40px rgba(17, 21, 16, .48);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    background: #0f1110;
+    aspect-ratio: 16 / 10;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 8px 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+  .c1 { background: #ecfccb; } .c1 i { background: #65a30d; }
+  .c2 { background: #dbeafe; } .c2 i { background: #2563eb; }
+  .c3 { background: #fef3c7; } .c3 i { background: #d97706; }
+  .c4 { background: #ede9fe; } .c4 i { background: #7c3aed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  a.btn:active { transform: scale(.97); }
+  a.dark { background: var(--ink); color: #fff; }
+  a.dark:hover { background: #252b24; }
+  a.light { background: #fff; color: var(--ink); border: 1px solid rgba(17, 21, 16, .1); }
+  a.light:hover { background: #f3f6f0; }
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 4px 2px;
+    margin: 0;
+    list-style: none;
+  }
+  .chapters li {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: #f5f8f2;
+    border: 1px solid #e3eadf;
+    font-size: 12.5px;
+    color: var(--ink2);
+    line-height: 1.45;
+  }
+  .chapters b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+  footer { margin: 14px 4px 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+  footer code { font-family: ui-monospace, Consolas, monospace; color: var(--ink2); }
+  @media (max-width: 760px) {
+    body { padding: 16px 10px; align-items: flex-start; }
+    header { margin-top: 4px; }
+    .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meta { align-items: flex-start; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true"><img src="mark.svg" alt=""></div>
+    <div>
+      <h1>SupportLoop 客服工作台 · 37 秒演示视频</h1>
+      <p>真实 DeepSeek 模型实录 · 订单查询 → 政策引用 → 退换货原文 → 转人工确认 → 人工接手 → 运行记录 → 客户视角</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <video controls playsinline preload="metadata" poster="demo-poster.jpg">
+      <source src="demo.mp4" type="video/mp4">
+      你的浏览器不支持 HTML5 视频，请<a href="demo.mp4">下载视频</a>观看。
+    </video>
+    <div class="meta">
+      <div class="chips">
+        <span class="chip c1"><i></i>37.3 秒 · 1440×900 · 30fps</span>
+        <span class="chip c2"><i></i>真实模型实录（deepseek-flash）</span>
+        <span class="chip c3"><i></i>转人工确认后才建单</span>
+        <span class="chip c4"><i></i>工具调用 · 引用 · 运行记录</span>
+      </div>
+      <div class="actions">
+        <a class="btn dark" href="https://github.com/renmengjie99-cell/supportloop-agent">GitHub 仓库</a>
+        <a class="btn light" href="demo.mp4">下载 MP4</a>
+        <a class="btn light" href="demo.gif">GIF 预览</a>
+      </div>
+    </div>
+    <ul class="chapters" aria-label="视频内容">
+      <li><b>01 订单查询</b>输入 A1001 到哪了，调用 query_order 并展示订单进度卡。</li>
+      <li><b>02 政策回答</b>询问拆封退货政策，调用 search_kb 并附带可点击引用。</li>
+      <li><b>03 转人工确认</b>申请退款后暂停在确认卡片，用户确认前不会创建工单。</li>
+      <li><b>04 人工接手</b>确认后生成人工服务单，人工接手并回复客户。</li>
+      <li><b>05 运行记录</b>查看工具调用、延迟、token 用量和交接 ID。</li>
+      <li><b>06 客户视角</b>切换后只显示客户可见的公开消息和卡片。</li>
+      <li><b>07 知识库原文</b>点击政策引用打开退换货政策原文。</li>
+      <li><b>08 本地演示</b>数据为示例订单、商品和政策知识库。</li>
+    </ul>
+  </section>
+
+  <footer>
+    说明：这是本地真实模型联调实录（<code>deepseek-flash</code>），模型等待时间按 1× 保留；订单、商品与政策均为本地示例数据，不会真实退款或联系外部客服。
+    源码与截图说明见 <a href="https://github.com/renmengjie99-cell/supportloop-agent">GitHub 仓库</a>。
+  </footer>
+</main>
+</body>
+</html>
