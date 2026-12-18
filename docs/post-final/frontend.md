@@ -2,7 +2,7 @@
 
 ## Status
 
-Not yet implemented in the main repository.
+The [local React workspace](../../web/README.md) now includes a session list, order cards, citations, confirmation prompts and handoff summaries. Its FastAPI adapter streams model responses and records tool use.
 
 Current state:
 
@@ -17,10 +17,8 @@ Current state:
 
 ## Production work still required
 
-- React/Vite UI in `web/frontend/`.
 - Login and multi-tenant isolation enforced at API/service layer, not just UI.
-- Citation panel, confirmation modal, Handoff card, session list.
-- SSE reconnect and error states.
+- SSE reconnection and recovery of interrupted conversations.
 - E2E tests for three scenarios and cross-tenant isolation checks.
 
 The handoff package did not include `.env`, API keys, raw restricted data, or large logs, and did not modify the original project directory.
