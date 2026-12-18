@@ -42,7 +42,7 @@ flowchart TD
 | `supportloop/skills/` | Skill definitions and loader. |
 | `supportloop/interfaces/` | FastAPI/SSE, channel adapter, Streamlit demo, CLI entry. |
 | `mcp/` | MCP stdio server + HTTP gateway/server. |
-| `web/` | Production frontend workspace (backend wrapper; React UI pending). |
+| [`web/`](web/README.md) | Local React workspace, assistant-ui chat and FastAPI adapter. |
 | `evals/` | Internal scenarios, G13 behavior evals, public benchmarks, RSI pools, results. |
 
 ## Results at a glance
@@ -88,7 +88,7 @@ flowchart TD
 | MCP over HTTP | Implemented: Bearer auth, `/mcp`, `/confirm`, `/cancel`, health; stdio regression preserved. |
 | Multi-agent pilot | Negative result and rollback. Part 1 all-skills mean +5.0 tasks but +15.19% prompt tokens; Part 2 cost -30.24% but TSR non-inferiority failed. |
 | RSI-lite | Stage A–E complete; Q_heldout 22/31 → 27/31; held-out gap -0.3334; RETAIN_M1, ties baseline (not exceeded). |
-| Production frontend | Not yet implemented; Streamlit demo + frontend handoff package exist. |
+| Web frontend | [Local workspace](web/README.md) with orders, citations and handoff. Production authentication and tenant isolation remain open. |
 
 ## Quick start
 
@@ -132,7 +132,7 @@ supportloop-agent/
 │   ├── domain/                 # document domain pack
 │   └── interfaces/             # FastAPI/SSE, channel, Streamlit, CLI
 ├── mcp/                        # stdio and HTTP MCP
-├── web/                        # production frontend workspace
+├── web/                        # React frontend and local FastAPI adapter
 ├── evals/                      # scenarios, behavior, RSI, public suite, results
 ├── data/mock/                  # synthetic mock data
 ├── configs/ kb/ scripts/ tests/

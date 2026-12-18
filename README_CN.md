@@ -37,7 +37,7 @@
 | MCP over HTTP | 已实现：Bearer 鉴权、`/mcp`、`/confirm`、`/cancel`、`/health` |
 | 多 Agent 试点 | 负结果回滚 |
 | RSI-lite | Q_heldout 22/31 → 27/31，gap -0.3334，RETAIN_M1（追平基线） |
-| 生产前端 | 尚未实现；已有 Streamlit demo 与前端交接包 |
+| 客服前端 | [本地 React 工作台](web/frontend/README.md)支持订单查询、知识引用和人工转接，尚未接入生产鉴权与租户隔离 |
 
 ## 快速开始
 
@@ -81,7 +81,7 @@ supportloop-agent/
 │   ├── domain/                 # 文档 domain pack
 │   └── interfaces/             # FastAPI/SSE、Channel、Streamlit、CLI
 ├── mcp/                        # stdio + HTTP MCP
-├── web/                        # 生产前端工作区（React UI 待建设）
+├── web/                        # React 客服工作台与本地 FastAPI 接口
 ├── evals/                      # 场景、行为评测、RSI、公开数据套件、结果
 ├── data/mock/                  # 合成 mock 数据
 ├── configs/ kb/ scripts/ tests/

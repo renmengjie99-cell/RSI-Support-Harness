@@ -43,6 +43,7 @@ class CustomerServiceSession:
         tool_cache=None,
         confirm_writes=None,
         confirmation_store=None,
+        confirm_policy_escalations=False,
     ):
         if memory_enabled is None:
             memory_enabled = os.getenv("CS_MEMORY", "off").strip().lower() in (
@@ -129,6 +130,7 @@ class CustomerServiceSession:
                 "yes",
             )
         self.confirm_writes = bool(confirm_writes)
+        self.confirm_policy_escalations = confirm_policy_escalations
         self.confirm_ttl_s = float(os.getenv("CS_CONFIRM_TTL_S", "120"))
         self.fsm = ConversationFSM()
         self.confirmation_store = confirmation_store
@@ -910,6 +912,12 @@ class CustomerServiceSession:
             "summary": f"策略触发 {decision.reason}：{text[:200]}",
             "customer_id": self.customer_id,
         }
+        # 工作台的兜底转接与模型发起的转接使用同一套确认流程。
+        if self.confirm_writes and self.confirm_policy_escalations:
+            self.state.pending_confirmation = {"tool": "escalate", "arguments": arguments}
+            self.state.escalated = False
+            self.state.handoff = None
+            return ""
         # 模型漏转时由 Service 直接补一次，确保评测能看到 escalate。
         self._forcing_policy = True
         try:

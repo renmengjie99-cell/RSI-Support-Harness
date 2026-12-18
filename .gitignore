@@ -3,6 +3,10 @@ __pycache__/
 *$py.class
 *.egg-info/
 dist/
+web/frontend/node_modules/
+web/frontend/.vite/
+web/frontend/.env.*
+web/frontend/*.tsbuildinfo
 build/
 .eggs/
 *.egg
