@@ -1,4 +1,4 @@
-"""CLI entrypoint for the RSI Closed-Loop Support Harness API."""
+"""CLI entrypoint for the RSI Support Harness API."""
 
 from __future__ import annotations
 

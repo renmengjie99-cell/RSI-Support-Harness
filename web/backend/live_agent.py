@@ -1,4 +1,4 @@
-"""The production RSI Closed-Loop Support Harness loop with web-specific result projection and tool checks."""
+"""The production RSI Support Harness loop with web-specific result projection and tool checks."""
 
 import json
 import os

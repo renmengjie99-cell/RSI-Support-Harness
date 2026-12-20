@@ -1,5 +1,5 @@
 {
-  "name": "rsi-closed-loop-support-harness-workspace",
+  "name": "rsi-support-harness-workspace",
   "version": "0.1.0",
   "type": "module",
   "private": true,

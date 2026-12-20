@@ -1,4 +1,4 @@
-"""Smoke tests for the migrated RSI Closed-Loop Support Harness domain layer."""
+"""Smoke tests for the migrated RSI Support Harness domain layer."""
 
 from __future__ import annotations
 

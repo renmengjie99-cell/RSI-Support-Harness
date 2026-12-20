@@ -1,10 +1,10 @@
 # Global Architecture
 
-![RSI Closed-Loop Support Harness global architecture: frontend workspace, backend main Agent runtime, model / memory / RAG / evolution, and an eight-step frontend-backend interaction timeline](assets/global-architecture.png)
+![RSI Support Harness global architecture: frontend workspace, backend main Agent runtime, model / memory / RAG / evolution, and an eight-step frontend-backend interaction timeline](assets/global-architecture.png)
 
 > High-resolution: [PNG](assets/global-architecture.png) · [Editable SVG](assets/global-architecture.svg) (2560×1600).
 
-This document explains the global architecture diagram for **RSI Closed-Loop Support Harness**. The diagram is a capability-level view of the system rather than a deployment topology: it shows what each part is responsible for, how the frontend and backend collaborate during a turn, and where memory, retrieval, governance, human handoff, audit, and controlled evolution sit in the loop.
+This document explains the global architecture diagram for **RSI Support Harness**. The diagram is a capability-level view of the system rather than a deployment topology: it shows what each part is responsible for, how the frontend and backend collaborate during a turn, and where memory, retrieval, governance, human handoff, audit, and controlled evolution sit in the loop.
 
 ---
 

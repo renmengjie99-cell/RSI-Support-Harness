@@ -3,9 +3,9 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "rsi-closed-loop-support-harness"
+name = "rsi-support-harness"
 version = "0.27.0"
-description = "RSI Closed-Loop Support Harness: a customer-service agent runtime built on the CoreCoder harness."
+description = "RSI Support Harness: a customer-service agent runtime built on the CoreCoder harness."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

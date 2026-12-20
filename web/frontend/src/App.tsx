@@ -46,7 +46,7 @@ function Header() {
     <header className="top">
       <div className="brand">
         <Mark size={32} />
-        <b>RSI Closed-Loop Support Harness</b>
+        <b>RSI Support Harness</b>
         <span className="breadcrumb">客服工作台</span>
       </div>
       <div className="top-actions">
@@ -298,7 +298,7 @@ function Details() {
                   接待方
                 </span>
                 <b>
-                  {s.queued ? '待分配' : s.human ? '客服小周' : s.closed ? '已结束' : 'RSI Closed-Loop AI'}
+                  {s.queued ? '待分配' : s.human ? '客服小周' : s.closed ? '已结束' : 'RSI Support AI'}
                 </b>
               </div>
               <div className="line">
@@ -401,7 +401,7 @@ function Details() {
                 ))}
             </div>
             <p className="tip">
-              会话由本机 RSI Closed-Loop Support Harness 处理，模型为 {modelName}。后端会在模型漏调时补齐必要调用。
+              会话由本机 RSI Support Harness 处理，模型为 {modelName}。后端会在模型漏调时补齐必要调用。
             </p>
           </section>
         )}
@@ -461,7 +461,7 @@ function Dialog() {
     article: doc?.title || '引用来源',
 
     mode: '发言身份',
-    help: '如何体验 RSI Closed-Loop Support Harness',
+    help: '如何体验 RSI Support Harness',
   }[m!]
   useEffect(() => {
     dialog.current?.showModal()
@@ -574,7 +574,7 @@ function Dialog() {
         {m === 'article' && doc && (
           <>
             <small className="doc-id">
-              RSI Closed-Loop Support Harness　/　KB#{doc.id} · {doc.effective || '示例政策'}
+              RSI Support Harness　/　KB#{doc.id} · {doc.effective || '示例政策'}
             </small>
             <div className="doc">
               {doc.text
@@ -603,7 +603,7 @@ function Dialog() {
               {s.online ? modelName + ' 已连接' : '未能连接推理服务'}
             </h3>
             <p>
-              所有 AI 对话均由 RSI Closed-Loop Support Harness 处理。工具运行在本机，对话和工具结果会发往已配置的模型服务。
+              所有 AI 对话均由 RSI Support Harness 处理。工具运行在本机，对话和工具结果会发往已配置的模型服务。
               模型断开时页面会提示连接失败。
             </p>
             <div className="line">
@@ -668,7 +668,7 @@ export default function App() {
           <header className="top">
             <div className="brand">
               <Mark />
-              <b>RSI Closed-Loop Support Harness</b>
+              <b>RSI Support Harness</b>
             </div>
             <button className="soft" onClick={() => s.client(false)}>
               <ArrowLeft size={16} />

@@ -1,10 +1,10 @@
 # Agent System Architecture
 
-![RSI Closed-Loop Support Harness whole Agent system architecture: online runtime stack, evaluation and controlled evolution loop, and an eight-step closed-loop architecture flow](assets/agent-system-architecture.png)
+![RSI Support Harness whole Agent system architecture: online runtime stack, evaluation and controlled evolution loop, and an eight-step closed-loop architecture flow](assets/agent-system-architecture.png)
 
 > High-resolution: [PNG](assets/agent-system-architecture.png) · [Editable SVG](assets/agent-system-architecture.svg) (2560×1720).
 
-This document explains the **whole-system architecture** of RSI Closed-Loop Support Harness. It complements the [Global architecture](global-architecture.md) walkthrough: the global diagram emphasizes the frontend, backend, and their eight-step turn interaction, while this diagram emphasizes how the complete Agent system is layered and how the **online runtime, governance, evaluation, and controlled self-evolution** form one closed loop.
+This document explains the **whole-system architecture** of RSI Support Harness. It complements the [Global architecture](global-architecture.md) walkthrough: the global diagram emphasizes the frontend, backend, and their eight-step turn interaction, while this diagram emphasizes how the complete Agent system is layered and how the **online runtime, governance, evaluation, and controlled self-evolution** form one closed loop.
 
 The design thesis can be summarized as:
 

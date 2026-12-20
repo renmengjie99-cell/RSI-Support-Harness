@@ -1,6 +1,6 @@
 # Dual-KB Design
 
-RSI Closed-Loop Support Harness separates two knowledge sources:
+RSI Support Harness separates two knowledge sources:
 
 | Knowledge base | Content | Primary use | Citation prefix |
 |---|---|---|---|

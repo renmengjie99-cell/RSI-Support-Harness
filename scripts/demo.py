@@ -1,4 +1,4 @@
-"""Offline RSI Closed-Loop Support Harness demo using the deterministic DemoLLM.
+"""Offline RSI Support Harness demo using the deterministic DemoLLM.
 
 Run from the repository root:
     python scripts/demo.py

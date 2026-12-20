@@ -1,4 +1,4 @@
-"""Local-only React and RSI Closed-Loop Support Harness application. Run in a single process."""
+"""Local-only React and RSI Support Harness application. Run in a single process."""
 
 import json
 import os
@@ -51,7 +51,7 @@ async def lifespan(app):
                 os.environ[key] = value
 
 
-app = FastAPI(title="RSI Closed-Loop Support Harness · 本机联调", lifespan=lifespan)
+app = FastAPI(title="RSI Support Harness · 本机联调", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 profiles = [
     ("C001", "林小满", "A1001"),
@@ -262,7 +262,7 @@ def health():
             ready = any(entry.get("id") == MODEL for entry in info["data"])
     except Exception:
         pass
-    return dict(service="RSI Closed-Loop Support Harness", model=MODEL, connected=ready, kb="keyword", demo=False)
+    return dict(service="RSI Support Harness", model=MODEL, connected=ready, kb="keyword", demo=False)
 
 
 @app.get("/api/workspace")

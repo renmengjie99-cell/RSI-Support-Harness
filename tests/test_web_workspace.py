@@ -1,4 +1,4 @@
-"""Offline checks for the local workspace using real RSI Closed-Loop Support Harness tools."""
+"""Offline checks for the local workspace using real RSI Support Harness tools."""
 
 import json
 import os

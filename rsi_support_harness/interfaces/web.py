@@ -17,8 +17,8 @@ import streamlit as st
 
 API = os.getenv("CS_API_URL", "http://127.0.0.1:8000")
 
-st.set_page_config(page_title="RSI Closed-Loop Support Harness 客服 Demo", page_icon="💬")
-st.title("RSI Closed-Loop Support Harness 客服 Demo")
+st.set_page_config(page_title="RSI Support Harness 客服 Demo", page_icon="💬")
+st.title("RSI Support Harness 客服 Demo")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

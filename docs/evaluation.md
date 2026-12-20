@@ -1,6 +1,6 @@
 # Evaluation
 
-RSI Closed-Loop Support Harness keeps four evaluation layers separate. There is no composite total score.
+RSI Support Harness keeps four evaluation layers separate. There is no composite total score.
 
 | Layer | Purpose | Main artifacts |
 |---|---|---|

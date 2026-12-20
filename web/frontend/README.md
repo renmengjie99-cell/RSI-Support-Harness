@@ -1,4 +1,4 @@
-# RSI Closed-Loop Support Harness 客服工作台
+# RSI Support Harness 客服工作台
 
 [在线体验客服工作台](https://supportloop-demo.arthur12137.chatgpt.site/)，无需安装。公开版使用示例数据和模拟回复，以下配置仅用于本地 Agent 联调。
 

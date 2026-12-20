@@ -1,4 +1,4 @@
-"""RSI Closed-Loop Support Harness domain tools."""
+"""RSI Support Harness domain tools."""
 
 from .cs import CS_TOOLS
 

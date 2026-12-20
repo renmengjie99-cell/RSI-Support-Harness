@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> RSI Closed-Loop Support Harness</h1>
+<h1 align="center"><img src="docs/assets/mark.svg" width="36" height="36" align="absmiddle" alt=""> RSI Support Harness</h1>
 
 <p align="center">A governed, RAG-grounded customer-service Agent runtime for order tracking, policy questions and human handoff.</p>
 
@@ -10,11 +10,11 @@
   <a href="README_CN.md">简体中文</a>
 </p>
 
-[![Try the RSI Closed-Loop Support Harness demo](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
+[![Try the RSI Support Harness demo](docs/assets/workspace.png)](https://supportloop-demo.arthur12137.chatgpt.site/)
 
 ## What this project is
 
-RSI Closed-Loop Support Harness is a customer-service Agent runtime built on the [CoreCoder](https://github.com/he-yufeng/CoreCoder) tool loop. It turns a general LLM agent into a bounded support workflow with explicit state, evidence, permissions and recovery paths:
+RSI Support Harness is a customer-service Agent runtime built on the [CoreCoder](https://github.com/he-yufeng/CoreCoder) tool loop. It turns a general LLM agent into a bounded support workflow with explicit state, evidence, permissions and recovery paths:
 
 - retrieve an order or product fact through a typed tool;
 - answer policy questions from a local knowledge base with citations;
@@ -27,7 +27,7 @@ The repository contains a Python backend/runtime, an MCP integration layer, repr
 
 ## Global architecture
 
-![RSI Closed-Loop Support Harness global architecture: frontend workspace, backend main Agent runtime, memory / RAG / evolution, and eight-step frontend-backend interaction flow](docs/assets/global-architecture.png)
+![RSI Support Harness global architecture: frontend workspace, backend main Agent runtime, memory / RAG / evolution, and eight-step frontend-backend interaction flow](docs/assets/global-architecture.png)
 
 > High-resolution: [PNG](docs/assets/global-architecture.png) · [Editable SVG](docs/assets/global-architecture.svg) (2560×1600) · Full English explanation: [Global architecture explained](docs/global-architecture.md) · Concise module notes: [Architecture](docs/architecture.md).
 
@@ -54,7 +54,7 @@ The diagram uses capability names rather than file names, and it is a conceptual
 
 ## Agent system architecture
 
-![RSI Closed-Loop Support Harness whole Agent system architecture: online runtime stack, evaluation and controlled evolution loop, and an eight-step closed-loop architecture flow](docs/assets/agent-system-architecture.png)
+![RSI Support Harness whole Agent system architecture: online runtime stack, evaluation and controlled evolution loop, and an eight-step closed-loop architecture flow](docs/assets/agent-system-architecture.png)
 
 > High-resolution: [PNG](docs/assets/agent-system-architecture.png) · [Editable SVG](docs/assets/agent-system-architecture.svg) (2560×1720) · Full English explanation: [Agent system architecture explained](docs/agent-system-architecture.md).
 
@@ -194,8 +194,8 @@ The HTTP gateway exposes JSON-RPC `initialize`, `ping`, `tools/list` and `tools/
 Requirements: Python 3.10+ for the backend. Python 3.11, Node.js 24 and pnpm 11 are recommended for the React workspace.
 
 ```bash
-git clone https://github.com/renmengjie99-cell/RSI-closed-loop-support-harness.git
-cd RSI-closed-loop-support-harness
+git clone https://github.com/renmengjie99-cell/RSI-Support-Harness.git
+cd RSI-Support-Harness
 
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
@@ -352,17 +352,17 @@ Raw public benchmark downloads are not redistributed. Evaluation scope, data pro
 | :---: | :---: | :---: |
 | ![Human takeover](docs/assets/screenshots/07-human-takeover.png) | ![Agent run trace](docs/assets/screenshots/08-run-trace.png) | ![Customer view](docs/assets/screenshots/09-customer-view.png) |
 
-[![Watch the 40-second real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
+[![Watch the 40-second real-model demo](docs/assets/demo-poster.jpg)](https://renmengjie99-cell.github.io/RSI-Support-Harness/)
 
 ▶ **Real-model recording** (40 seconds, 1440×900): order lookup → policy citation → knowledge article → refund confirmation → handoff packet → human takeover → run trace → customer view. Recorded against `deepseek-flash`; model wait time is shown at 1× speed.
 
-- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/RSI-closed-loop-support-harness/)
+- [Online player (GitHub Pages)](https://renmengjie99-cell.github.io/RSI-Support-Harness/)
 - [MP4 video](docs/assets/demo.mp4) · [GIF preview](docs/assets/demo.gif) · [Poster](docs/assets/demo-poster.jpg)
 
 ## Repository structure
 
 ```text
-RSI-closed-loop-support-harness/
+RSI-Support-Harness/
 ├── corecoder/                 # reusable CoreCoder harness fork
 ├── rsi_support_harness/       # customer-service domain runtime
 │   ├── runtime/               # session, FSM, confirmation, policy, handoff, audit, trace

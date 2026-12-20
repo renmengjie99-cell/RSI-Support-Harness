@@ -1,4 +1,4 @@
-# RSI Closed-Loop Support Harness web workspace
+# RSI Support Harness web workspace
 
 [Open the public demo](https://supportloop-demo.arthur12137.chatgpt.site/) to try sample conversations without a server. The setup below is for the separate local Agent workspace.
 

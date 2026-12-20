@@ -1,4 +1,4 @@
-RSI Closed-Loop Support Harness
+RSI Support Harness
 ===========
 
 This project is based on CoreCoder:
@@ -7,10 +7,10 @@ This project is based on CoreCoder:
 - Upstream license: MIT
 
 Upstream files under `corecoder/` retain their original copyright and license.
-RSI Closed-Loop Support Harness additions live primarily under `rsi_support_harness/`, `mcp/`, `web/`,
+RSI Support Harness additions live primarily under `rsi_support_harness/`, `mcp/`, `web/`,
 `evals/`, `docs/`, and `reports/`.
 
-CoreCoder is a minimal AI coding agent harness. RSI Closed-Loop Support Harness adapts the harness
+CoreCoder is a minimal AI coding agent harness. RSI Support Harness adapts the harness
 to a customer-service domain with RAG, memory, explicit FSM, handoff,
 permissions/audit/sandbox, guard evolution, MCP, Skills, interfaces, and a
 separate evaluation layer.

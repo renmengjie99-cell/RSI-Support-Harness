@@ -193,7 +193,7 @@ def get_service(customer_id: str, session_id: str) -> CustomerServiceSession:
         return service
 
 
-app = FastAPI(title="RSI Closed-Loop Support Harness API")
+app = FastAPI(title="RSI Support Harness API")
 
 
 @app.get("/health")
