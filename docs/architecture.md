@@ -2,6 +2,12 @@
 
 RSI Closed-Loop Support Harness separates the reusable agent harness from the customer-service domain layer.
 
+## Global architecture
+
+![RSI Closed-Loop Support Harness global architecture: frontend workspace, backend main Agent runtime, model / memory / RAG / evolution, and an eight-step frontend-backend interaction timeline](assets/global-architecture.png)
+
+> High-resolution: [PNG](assets/global-architecture.png) · [Editable SVG](assets/global-architecture.svg) (2560×1600). The bottom row is an eight-step capability-level view of the frontend-backend interaction: session initialization, SSE event subscription, message submission and context assembly, main Agent reasoning and tool decisions, tool execution and RAG retrieval, the confirmation gate and FSM, human handoff and operator takeover, and result archival with the offline evolution loop. For the complete English walkthrough, see [Global architecture explained](global-architecture.md).
+
 ## Layers
 
 ![RSI Closed-Loop Support Harness sessions, clients, model, storage and customer service tools](assets/architecture.svg)

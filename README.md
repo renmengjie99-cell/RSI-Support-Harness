@@ -25,6 +25,33 @@ RSI Closed-Loop Support Harness is a customer-service Agent runtime built on the
 
 The repository contains a Python backend/runtime, an MCP integration layer, reproducible evaluation suites, synthetic data, and a React operator workspace. The public demo uses sample data and simulated replies; the local Agent can connect to any OpenAI-compatible model service.
 
+## Global architecture
+
+![RSI Closed-Loop Support Harness global architecture: frontend workspace, backend main Agent runtime, memory / RAG / evolution, and eight-step frontend-backend interaction flow](docs/assets/global-architecture.png)
+
+> High-resolution: [PNG](docs/assets/global-architecture.png) · [Editable SVG](docs/assets/global-architecture.svg) (2560×1600) · Full English explanation: [Global architecture explained](docs/global-architecture.md) · Concise module notes: [Architecture](docs/architecture.md).
+
+The diagram is a capability-level view of the system: the frontend workspace on the left, the backend session runtime and main Agent in the middle, and the model / memory / knowledge / evolution layer on the right. The bottom row traces the frontend-backend interaction in eight steps.
+
+### What each column covers
+
+- **Frontend · support workspace** — three-pane operator console for session selection, message composition, real-time tool and token progress, order cards, policy citations, knowledge articles, confirmation cards, handoff summaries, run records, internal notes, customer view, and session states (`AI handling → awaiting customer confirmation → awaiting operator → operator handling → resolved`).
+- **Backend · main Agent runtime** — session entry and SSE event flow; per-session lock, version check, and message idempotency; context assembly; controlled main Agent tool loop; three-level context compaction with paired tool calls / results; permission levels, read-parallel / write-serial execution, sandbox, timeouts, confirmation gate, deterministic escalation policy, and Grounding completion; the four tools `query_order`, `query_product`, `search_kb`, and `escalate`; audit, trace, usage, latency, REST / SSE, MCP, and CLI.
+- **Model, memory, knowledge, and evolution** — OpenAI-compatible model gateway; three-segment short-term context (policy 35% / memory 10% / summary 15% / recent 30% / retrieval 10%); customer-scoped, provenance-aware, optional long-term memory; seven-state FSM and persisted confirmations (120 s TTL, replay protection, restart recovery); dual policy / product RAG with cited evidence, invalid-citation filtering, and refusal when unsupported; rule guards (`off` / `shadow` / `active`), guard evolution through shadow runs and gates, and RSI-lite meta-skill evolution with frozen held-out sets and rollback.
+
+### Frontend-backend interaction in eight steps
+
+1. **Session initialization** *(frontend → backend)* — select a customer or session; create or resume it; load customer, order, summary, and current state; check session version.
+2. **Real-time event subscription** *(backend → frontend)* — subscribe over SSE to `tool`, `token`, `meta`, `error`, and `done`; update progress and the final snapshot.
+3. **Message submission and context assembly** *(frontend → backend → main Agent)* — submit message / confirmation action; check the session lock and idempotency; assemble fixed instructions + auxiliary information (memory / summary / retrieval) + recent dialogue within budget.
+4. **Main Agent reasoning and tool decision** *(main Agent ↔ model)* — decide whether to answer or call a tool; Grounding adds missed calls for explicit intents; stop on step, tool-call, repeated-call, or token limits.
+5. **Tool execution and RAG retrieval** *(main Agent → tool / knowledge layer)* — permission check, sandbox, timeout, and audit; read-only tools parallel, writes serial; order and product facts from live tools; policy answers from dual knowledge bases with citation validation and refusal when unsupported.
+6. **Confirmation gate and state machine** *(backend ↔ frontend)* — write or handoff enters `awaiting confirmation`; check confirmation ID, TTL, duplicate submission, legal FSM transitions, persistence, and restart recovery.
+7. **Human handoff and operator takeover** *(backend → frontend → operator)* — create a structured `HandoffPacket`; move to `operator handling`; allow takeover, internal notes, and customer view.
+8. **Result archival and evolution loop** *(backend → frontend · offline loop)* — return results and cards over SSE; write audit, trace, usage, latency, and optional long-term memory; run offline guard / RSI-lite evolution through shadow runs, gates, frozen held-out sets, and rollback.
+
+The diagram uses capability names rather than file names, and it is a conceptual architecture view rather than a production deployment diagram. For the complete English explanation, including state rules, tool controls, evolution constraints, and scope boundaries, see [Global architecture explained](docs/global-architecture.md).
+
 ## Try the demo
 
 Open the [online demo](https://supportloop-demo.arthur12137.chatgpt.site/) without sign-in or installation.

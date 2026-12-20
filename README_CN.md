@@ -48,6 +48,12 @@
 | ![人工客服接手并回复客户](docs/assets/screenshots/07-human-takeover.png) | ![包含工具调用和延迟的 Agent 运行记录](docs/assets/screenshots/08-run-trace.png) | ![只显示公开消息和卡片的客户视角](docs/assets/screenshots/09-customer-view.png) |
 | 人工客服接手会话并回复客户。 | 运行记录展示工具调用、延迟、token 用量和交接 ID。 | 客户视角只显示公开消息、订单卡片和引用。 |
 
+## 全局架构图
+
+![RSI Closed-Loop Support Harness 全局架构图：前端客服工作台、后端主 Agent 会话编排与受控运行时、模型 / 记忆 / 知识 / 自进化，以及底部八步前后端交互时序](docs/assets/global-architecture.png)
+
+> 高清原图：[PNG](docs/assets/global-architecture.png) · [可编辑 SVG](docs/assets/global-architecture.svg)（2560×1600）。图中以“前端工作台、后端会话编排、主 Agent 工具循环、短期上下文、长期记忆、RAG 双知识库、确认门、人工交接、护栏 / RSI-lite 自进化”等能力名词展示；底部 8 步归纳从客户消息到可审计闭环的前后端交互，不依赖具体实现文件名。完整说明见 [架构详解](docs/architecture.md)。
+
 ## 系统架构
 
 ![工作台等客户端通过 RSI Closed-Loop Support Harness 会话接入模型、存储与审计，并调用订单、商品、知识库和转人工工具。](docs/assets/architecture-zh.svg)
