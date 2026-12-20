@@ -1,0 +1,490 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1720" viewBox="0 0 2560 1720" role="img" aria-labelledby="title desc">
+<title id="title">RSI Closed-Loop Support Harness · 整个 Agent 系统架构图</title>
+<desc id="desc">在线运行主链路、治理与安全、分层评测和受控自进化闭环组成的整个 Agent 系统架构图。</desc>
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#d9d3c4" opacity="0.65"/></pattern>
+  <pattern id="hatch-blue" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#f3f8fd"/><line x1="0" y1="0" x2="0" y2="14" stroke="#dfeefa" stroke-width="4"/></pattern>
+  <pattern id="hatch-purple" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#f7f2fc"/><line x1="0" y1="0" x2="0" y2="14" stroke="#e7dcf5" stroke-width="4"/></pattern>
+  <filter id="blur80" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="70"/></filter>
+
+<marker id="ah-blue" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#3d6fb5"/></marker>
+<marker id="ah-teal" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#2f8f8a"/></marker>
+<marker id="ah-green" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#2f8358"/></marker>
+<marker id="ah-orange" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#d0862a"/></marker>
+<marker id="ah-red" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#c55d48"/></marker>
+<marker id="ah-purple" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#7c5bb5"/></marker>
+<marker id="ah-dark" viewBox="0 0 12 12" refX="9.2" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M1.2,1.2 L10.8,6 L1.2,10.8 z" fill="#18324b"/></marker>
+</defs>
+<rect width="2560" height="1720" fill="#faf8f1"/>
+<rect width="2560" height="1720" fill="url(#dots)" opacity="0.55"/>
+<ellipse cx="420" cy="650" rx="560" ry="470" fill="#cfe2fb" opacity="0.38" filter="url(#blur80)"/>
+<ellipse cx="1200" cy="800" rx="520" ry="440" fill="#d5eed8" opacity="0.32" filter="url(#blur80)"/>
+<ellipse cx="2180" cy="650" rx="400" ry="450" fill="#e7daf8" opacity="0.36" filter="url(#blur80)"/>
+<ellipse cx="1280" cy="1480" rx="1000" ry="210" fill="#fff0bf" opacity="0.30" filter="url(#blur80)"/>
+<g id="header">
+<rect x="138" y="46" width="1010" height="66" rx="18" fill="#ffe27a" opacity="0.78" transform="rotate(-1.2 643 79)"/>
+<circle cx="92" cy="90" r="42" fill="#fffefa" stroke="#18324b" stroke-width="3"/>
+<path d="M68 94v-6a24 24 0 0 1 48 0v6" fill="none" stroke="#18324b" stroke-width="3.2" stroke-linecap="round"/>
+<rect x="64" y="88" width="11" height="20" rx="5.5" fill="#18324b"/><rect x="109" y="88" width="11" height="20" rx="5.5" fill="#18324b"/>
+<path d="M114 107c0 9-8 14-18 14h-4" fill="none" stroke="#18324b" stroke-width="3" stroke-linecap="round"/>
+<text x="146" y="108" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:52px;font-weight:700;font-style:italic;" opacity="1.0">RSI Closed-Loop Support Harness</text>
+<text x="148" y="151" text-anchor="start" fill="#455a70" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:25px;font-weight:700;" opacity="1.0">整个 Agent 系统架构图 · 在线运行主链路 × 治理安全 × 分层评测 × 受控自进化闭环</text>
+<rect x="1400" y="30" width="1110" height="128" rx="18" fill="#1d3248" opacity="0"/>
+<rect x="1400" y="30" width="1110" height="128" rx="18" fill="#fffdf6" stroke="#9aa9b8" stroke-width="2.0" stroke-dasharray="7 6"/>
+<text x="1420" y="57" text-anchor="start" fill="#c55d48" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:19px;font-weight:700;" opacity="1.0">架构主线</text>
+<text x="1508" y="57" text-anchor="start" fill="#6b7c8f" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:14px;font-weight:700;" opacity="1.0">ARCHITECTURE SPINE</text>
+<rect x="1420" y="70" width="76.5" height="29" rx="14.5" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/>
+<text x="1458.248" y="89.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">单 Agent</text>
+<rect x="1508.496" y="70" width="72.8" height="29" rx="14.5" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="1544.8960000000002" y="89.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">工具调用</text>
+<rect x="1593.296" y="70" width="86.0" height="29" rx="14.5" fill="#fffefa" stroke="#c55d48" stroke-width="1.7"/>
+<text x="1636.296" y="89.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">短长期记忆</text>
+<rect x="1691.296" y="70" width="104.0" height="29" rx="14.5" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.7"/>
+<text x="1743.2720000000002" y="89.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">RAG 双知识库</text>
+<rect x="1807.248" y="70" width="86.0" height="29" rx="14.5" fill="#fffefa" stroke="#c55d48" stroke-width="1.7"/>
+<text x="1850.248" y="89.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">明确状态机</text>
+<rect x="1420" y="110" width="99.2" height="29" rx="14.5" fill="#fffefa" stroke="#4f8f65" stroke-width="1.7"/>
+<text x="1469.6" y="129.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">先确认后执行</text>
+<rect x="1531.2" y="110" width="72.8" height="29" rx="14.5" fill="#fffefa" stroke="#c55d48" stroke-width="1.7"/>
+<text x="1567.6000000000001" y="129.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">人工交接</text>
+<rect x="1616.0" y="110" width="72.8" height="29" rx="14.5" fill="#fffefa" stroke="#c55d48" stroke-width="1.7"/>
+<text x="1652.4" y="129.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">全程留痕</text>
+<rect x="1700.8" y="110" width="72.8" height="29" rx="14.5" fill="#fffefa" stroke="#c55d48" stroke-width="1.7"/>
+<text x="1737.2" y="129.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">分层评测</text>
+<rect x="1785.6" y="110" width="86.0" height="29" rx="14.5" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="1828.6" y="129.252" text-anchor="middle" fill="#18324b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:600;" opacity="1.0">受控自进化</text>
+</g>
+<rect x="55" y="177" width="1600" height="978" rx="28" fill="#1d3248" opacity="0.1"/>
+<rect x="50" y="172" width="1600" height="978" rx="28" fill="url(#hatch-blue)" stroke="#3d6fb5" stroke-width="3.2"/>
+<g id="online-runtime">
+<circle cx="94" cy="211" r="20" fill="#1d3248" opacity="0.16"/><circle cx="92" cy="208" r="20" fill="#3d6fb5" stroke="#fffefa" stroke-width="2.2"/>
+<text x="92" y="215.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;" opacity="1.0">1</text>
+<text x="124" y="220" text-anchor="start" fill="#24497a" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:31px;font-weight:700;" opacity="1.0">在线运行主链路 · 整个 Agent 系统架构</text>
+<text x="124" y="247" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:15.2px;font-weight:400;" opacity="1.0">接口层 → 会话编排层 → 主 Agent 循环 → 客服能力与治理层 → 模型与数据底座</text>
+<rect x="78" y="258" width="64.4" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="110.2" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">统一入口</text>
+<rect x="150.4" y="258" width="87.6" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="194.20000000000002" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">会话锁 / 幂等</text>
+<rect x="246.0" y="258" width="64.4" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="278.2" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">证据优先</text>
+<rect x="318.4" y="258" width="87.6" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="362.2" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">先确认后执行</text>
+<rect x="414.0" y="258" width="64.4" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="446.2" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">人工交接</text>
+<rect x="486.4" y="258" width="64.4" height="28" rx="14.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.7"/>
+<text x="518.6" y="276.176" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.6px;font-weight:600;" opacity="1.0">全程留痕</text>
+<rect x="82" y="300" width="1544" height="104" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="78" y="296" width="1544" height="104" rx="16" fill="#fffefa" stroke="#3d6fb5" stroke-width="2.0"/>
+<text x="94" y="321" text-anchor="start" fill="#24497a" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">① 接口与产品层 · 所有入口共享同一套运行时与治理规则</text>
+<rect x="94" y="332" width="210" height="54" rx="11" fill="#eef5fd" stroke="#9bb9df" stroke-width="1.5"/>
+<text x="105" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.3px;font-weight:700;" opacity="1.0">用户 / 客服坐席 / 外部程序</text>
+<text x="105" y="372" text-anchor="start" fill="#5c7085" style="font-family:'Consolas','Cascadia Mono','Courier New',monospace;font-size:10.6px;font-weight:400;" opacity="1.0">User · Operator · External</text>
+<line x1="306" y1="359" x2="316" y2="359" stroke="#3d6fb5" stroke-width="2.2" marker-end="url(#ah-blue)"/>
+<rect x="320" y="332" width="249" height="54" rx="11" fill="#fffefa" stroke="#a9c3e5" stroke-width="1.5"/>
+<text x="332" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">React 客服工作台</text>
+<text x="332" y="372" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">收件箱/对话/订单卡/引用/确认/坐席</text>
+<rect x="579" y="332" width="249" height="54" rx="11" fill="#fffefa" stroke="#a9c3e5" stroke-width="1.5"/>
+<text x="591" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">FastAPI + SSE</text>
+<text x="591" y="372" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">REST 一轮对话 · SSE 事件流 · 健康检查</text>
+<rect x="838" y="332" width="249" height="54" rx="11" fill="#fffefa" stroke="#a9c3e5" stroke-width="1.5"/>
+<text x="850" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">Streamlit 演示页</text>
+<text x="850" y="372" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">单页演示 · 直连同一套后端</text>
+<rect x="1097" y="332" width="249" height="54" rx="11" fill="#fffefa" stroke="#a9c3e5" stroke-width="1.5"/>
+<text x="1109" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">MCP（stdio / HTTP）</text>
+<text x="1109" y="372" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">Bearer · tools / confirm / cancel</text>
+<rect x="1356" y="332" width="249" height="54" rx="11" fill="#fffefa" stroke="#a9c3e5" stroke-width="1.5"/>
+<text x="1368" y="353" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">CLI / Channel</text>
+<text x="1368" y="372" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">本地脚本 · MockChannel · 渠道适配</text>
+<line x1="850" y1="400" x2="850" y2="410" stroke="#3d6fb5" stroke-width="2.5" marker-end="url(#ah-blue)"/>
+<rect x="82" y="416" width="1544" height="250" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="78" y="412" width="1544" height="250" rx="16" fill="#fffefa" stroke="#2f8358" stroke-width="2.2"/>
+<text x="94" y="440" text-anchor="start" fill="#1f4d36" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">② 会话编排层 · 一次客服对话的总调度（Session Orchestration）</text>
+<rect x="94" y="452" width="369" height="196" rx="12" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.6"/>
+<text x="108" y="480" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;" opacity="1.0">接入校验与运行守卫</text>
+<text x="108" y="504" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 客户 / 会话 / 版本校验</text>
+<text x="108" y="522.2" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 会话锁：同一会话请求串行</text>
+<text x="108" y="540.4000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 消息幂等：重复消息不重复执行</text>
+<text x="108" y="558.6000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 跨客户、跨会话隔离</text>
+<rect x="475" y="452" width="369" height="196" rx="12" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.6"/>
+<text x="489" y="480" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;" opacity="1.0">上下文与配置装配</text>
+<text x="489" y="504" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 三段短期上下文：固定说明 + 辅助信息 + 最近对话</text>
+<text x="489" y="522.2" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 预算：固定说明 / 长期记忆 / 摘要 / 最近对话 / 本轮检索 =</text>
+<text x="501" y="540.4000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">35/10/15/30/10</text>
+<text x="489" y="558.6000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 长期记忆：只取本客户、过滤过期</text>
+<text x="489" y="576.8000000000002" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 注入生效护栏与 Skill（不绕权限 / 确认 / 审计）</text>
+<rect x="856" y="452" width="369" height="196" rx="12" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.6"/>
+<text x="870" y="480" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;" opacity="1.0">流程与策略控制</text>
+<text x="870" y="504" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 调用主 Agent 工具循环</text>
+<text x="870" y="522.2" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 七状态 FSM：只允许合法转移，非法直接报错</text>
+<text x="870" y="540.4000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 写操作确认门：确认前不执行、不建工单</text>
+<text x="870" y="558.6000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 转人工规则：该转才转；不误转通用政策 / 已知退款进度</text>
+<text x="870" y="576.8000000000002" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 策略否决优先于模型自发 escalate</text>
+<rect x="1237" y="452" width="369" height="196" rx="12" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.6"/>
+<text x="1251" y="480" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.5px;font-weight:700;" opacity="1.0">结果、交接与回写</text>
+<text x="1251" y="504" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 引用校验；无依据拒答或转人工</text>
+<text x="1251" y="522.2" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• HandoffPacket：目标 / 实体 / 事实 / 承诺 / 引用 / 待办 / 建</text>
+<text x="1263" y="540.4000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">议 / 原因 / 工单与交接编号</text>
+<text x="1251" y="558.6000000000001" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 确认后创建工单，进入待接手</text>
+<text x="1251" y="576.8000000000002" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:400;" opacity="1.0">• 记忆回写（可选）；trace / audit / usage / 延迟 / 状态变化</text>
+<line x1="850" y1="662" x2="850" y2="672" stroke="#2f8358" stroke-width="2.5" marker-end="url(#ah-green)"/>
+<rect x="82" y="678" width="1544" height="184" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="78" y="674" width="1544" height="184" rx="16" fill="#fffefa" stroke="#2f8358" stroke-width="2.2"/>
+<text x="94" y="702" text-anchor="start" fill="#1f4d36" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">③ 主 Agent 工具循环 · CoreCoder 通用底座 + 客服 Agent 扩展</text>
+<text x="1606" y="702" text-anchor="end" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.5px;font-weight:700;" opacity="1.0">↺ 多步循环，直到最终回答或触发停止条件</text>
+<rect x="94" y="718" width="291" height="66" rx="12" fill="#fffefa" stroke="#2f8358" stroke-width="1.9"/>
+<text x="107" y="744" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;" opacity="1.0">用户消息</text>
+<text x="107" y="765" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:400;" opacity="1.0">客服会话输入 + 会话状态</text>
+<line x1="388" y1="751" x2="396" y2="751" stroke="#2f8358" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<rect x="399" y="718" width="291" height="66" rx="12" fill="#fffefa" stroke="#2f8358" stroke-width="1.9"/>
+<text x="412" y="744" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;" opacity="1.0">模型决策</text>
+<text x="412" y="765" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:400;" opacity="1.0">直接回答 / 调用工具</text>
+<line x1="693" y1="751" x2="701" y2="751" stroke="#2f8358" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<rect x="704" y="718" width="291" height="66" rx="12" fill="#fffefa" stroke="#2f8358" stroke-width="1.9"/>
+<text x="717" y="744" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;" opacity="1.0">工具调用（过治理）</text>
+<text x="717" y="765" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:400;" opacity="1.0">权限 → 确认 → 沙箱 → 超时</text>
+<line x1="998" y1="751" x2="1006" y2="751" stroke="#2f8358" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<rect x="1009" y="718" width="291" height="66" rx="12" fill="#fffefa" stroke="#2f8358" stroke-width="1.9"/>
+<text x="1022" y="744" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;" opacity="1.0">工具结果回填</text>
+<text x="1022" y="765" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:400;" opacity="1.0">按原调用顺序回填</text>
+<line x1="1303" y1="751" x2="1311" y2="751" stroke="#2f8358" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<rect x="1314" y="718" width="291" height="66" rx="12" fill="#fffefa" stroke="#2f8358" stroke-width="1.9"/>
+<text x="1327" y="744" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:14.2px;font-weight:700;" opacity="1.0">最终输出 / 暂停</text>
+<text x="1327" y="765" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:400;" opacity="1.0">回答 · 引用 · 拒答 · 待确认 · 转人工</text>
+<rect x="94" y="796" width="494" height="50" rx="10" fill="#f7fbf7" stroke="#c5dccb" stroke-width="1.5"/>
+<text x="108" y="816" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;" opacity="1.0">停止条件</text>
+<text x="108" y="835" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:400;" opacity="1.0">最大步数 · 最大工具调用 · 重复调用 · Token 预算</text>
+<rect x="602" y="796" width="494" height="50" rx="10" fill="#f7fbf7" stroke="#c5dccb" stroke-width="1.5"/>
+<text x="616" y="816" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;" opacity="1.0">上下文压缩</text>
+<text x="616" y="835" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:400;" opacity="1.0">50% 修剪工具输出 · 70% 增量摘要 · 90% 硬压缩 · 调用/结果成对</text>
+<rect x="1110" y="796" width="494" height="50" rx="10" fill="#f7fbf7" stroke="#c5dccb" stroke-width="1.5"/>
+<text x="1124" y="816" text-anchor="start" fill="#1f4d36" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.2px;font-weight:700;" opacity="1.0">工具协议</text>
+<text x="1124" y="835" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:400;" opacity="1.0">名称 · 参数 Schema · 权限 · 只读/写入 · 副作用 · 超时</text>
+<line x1="850" y1="858" x2="850" y2="868" stroke="#2f8358" stroke-width="2.5" marker-end="url(#ah-green)"/>
+<rect x="82" y="874" width="1544" height="144" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="78" y="870" width="1544" height="144" rx="16" fill="#fffefa" stroke="#5f9375" stroke-width="2.0"/>
+<text x="94" y="898" text-anchor="start" fill="#1f4d36" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">④⑤ 客服能力层 × 治理与安全层 · 能力执行与治理门同时生效</text>
+<rect x="94" y="908" width="197" height="94" rx="10" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.5"/>
+<text x="105" y="928" text-anchor="start" fill="#345e96" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.4px;font-weight:700;" opacity="1.0">四个客服工具</text>
+<text x="105" y="946.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">query_product · 价格/库存/属性</text>
+<text x="105" y="960.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">query_order · 订单/物流/可退</text>
+<text x="105" y="975.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">search_kb · 政策检索 + 引用</text>
+<text x="105" y="989.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">escalate · 转人工 + 工单</text>
+<rect x="301" y="908" width="197" height="94" rx="10" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.5"/>
+<text x="312" y="928" text-anchor="start" fill="#207348" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.4px;font-weight:700;" opacity="1.0">RAG 双知识库</text>
+<text x="312" y="946.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">政策 KB + 商品 KB</text>
+<text x="312" y="960.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">400 字切块 / overlap 50</text>
+<text x="312" y="975.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">向量检索 + 关键词兜底</text>
+<text x="312" y="989.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">引用 [KB#...] · 无依据拒答</text>
+<rect x="508" y="908" width="197" height="94" rx="10" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.5"/>
+<text x="519" y="928" text-anchor="start" fill="#784c9a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.4px;font-weight:700;" opacity="1.0">长期记忆</text>
+<text x="519" y="946.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">记稳定事实：偏好/身份/问题/承诺</text>
+<text x="519" y="960.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">来源 · 可信度 · 过期时间</text>
+<text x="519" y="975.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">按 customer_id 隔离 · 去重/撤回</text>
+<text x="519" y="989.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">默认关闭 · 不记隐私 / 价格库存</text>
+<rect x="715" y="908" width="197" height="94" rx="10" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.5"/>
+<text x="726" y="928" text-anchor="start" fill="#97541e" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.4px;font-weight:700;" opacity="1.0">Skill 与文档问答</text>
+<text x="726" y="946.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">Skill：退款 / 保修 / 投诉</text>
+<text x="726" y="960.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">只影响回答思路</text>
+<text x="726" y="975.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">不绕权限 / 确认 / 审计</text>
+<text x="726" y="989.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">文档问答：DOC# 引用 · 10/10</text>
+<rect x="922" y="908" width="197" height="94" rx="10" fill="#f8fcf7" stroke="#b8d4c1" stroke-width="1.5"/>
+<text x="933" y="928" text-anchor="start" fill="#1f6f82" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.4px;font-weight:700;" opacity="1.0">缓存</text>
+<text x="933" y="946.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">语义缓存 + 只读工具缓存</text>
+<text x="933" y="960.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">缓存键带客户 ID 与知识版本</text>
+<text x="933" y="975.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">防串客户 / 用旧政策</text>
+<text x="933" y="989.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">写操作/确认/转人工不走缓存</text>
+<rect x="1138" y="908" width="484" height="94" rx="11" fill="#fff7ed" stroke="#d0862a" stroke-width="1.8"/>
+<text x="1151" y="928" text-anchor="start" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">治理与安全层 · 贯穿所有入口与工具</text>
+<text x="1151" y="946.0" text-anchor="start" fill="#6b4b22" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">权限：READ_ONLY / WRITE / DANGEROUS · 未登记默认拒绝</text>
+<text x="1151" y="959.4" text-anchor="start" fill="#6b4b22" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">写确认：确认持久化 · TTL · 防重放 · 重启恢复</text>
+<text x="1151" y="972.8" text-anchor="start" fill="#6b4b22" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">执行：路径沙箱 · 禁外网命令 · 超时 · 输出上限</text>
+<text x="1151" y="986.2" text-anchor="start" fill="#6b4b22" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">隔离：会话锁 · 消息幂等 · 跨客户/跨会话拒绝</text>
+<text x="1151" y="999.6" text-anchor="start" fill="#6b4b22" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.5px;font-weight:400;" opacity="1.0">留痕：audit + trace + 状态转移 + 引用审计</text>
+<line x1="850" y1="1014" x2="850" y2="1024" stroke="#5f9375" stroke-width="2.5" marker-end="url(#ah-green)"/>
+<rect x="82" y="1030" width="1544" height="112" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="78" y="1026" width="1544" height="112" rx="16" fill="#fffefa" stroke="#7b91a6" stroke-width="2.0"/>
+<text x="94" y="1053" text-anchor="start" fill="#24497a" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">⑥ 模型与数据底座 · 可替换模型、隔离存储与可追溯数据</text>
+<rect x="94" y="1064" width="292" height="60" rx="10" fill="#fbfcfe" stroke="#b5c4d3" stroke-width="1.5"/>
+<text x="105" y="1083" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.2px;font-weight:700;" opacity="1.0">LLM 模型服务</text>
+<text x="105" y="1099" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">OpenAI-compatible 模型网关</text>
+<text x="105" y="1113" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">流式输出 · tool calling · 可替换</text>
+<rect x="398" y="1064" width="292" height="60" rx="10" fill="#fbfcfe" stroke="#b5c4d3" stroke-width="1.5"/>
+<text x="409" y="1083" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.2px;font-weight:700;" opacity="1.0">业务数据（合成）</text>
+<text x="409" y="1099" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">订单 / 物流 / 退款状态</text>
+<text x="409" y="1113" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">商品价格、库存与属性</text>
+<rect x="702" y="1064" width="292" height="60" rx="10" fill="#fbfcfe" stroke="#b5c4d3" stroke-width="1.5"/>
+<text x="713" y="1083" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.2px;font-weight:700;" opacity="1.0">向量知识库</text>
+<text x="713" y="1099" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">SQLite + NumPy 向量库</text>
+<text x="713" y="1113" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">400 字 / 50 overlap · 向量 + 关键词兜底</text>
+<rect x="1006" y="1064" width="292" height="60" rx="10" fill="#fbfcfe" stroke="#b5c4d3" stroke-width="1.5"/>
+<text x="1017" y="1083" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.2px;font-weight:700;" opacity="1.0">状态存储</text>
+<text x="1017" y="1099" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">长期记忆库（默认关闭）</text>
+<text x="1017" y="1113" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">确认记录库（TTL / 恢复）· 会话 / 摘要</text>
+<rect x="1310" y="1064" width="292" height="60" rx="10" fill="#fbfcfe" stroke="#b5c4d3" stroke-width="1.5"/>
+<text x="1321" y="1083" text-anchor="start" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.2px;font-weight:700;" opacity="1.0">审计与可观测存储</text>
+<text x="1321" y="1099" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">审计 JSONL · 结构化 Trace</text>
+<text x="1321" y="1113" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:400;" opacity="1.0">token / 成本 / 延迟 · 工单与交接编号</text>
+</g>
+<rect x="1715" y="177" width="800" height="978" rx="28" fill="#1d3248" opacity="0.1"/>
+<rect x="1710" y="172" width="800" height="978" rx="28" fill="url(#hatch-purple)" stroke="#7c5bb5" stroke-width="3.2"/>
+<g id="offline-loop">
+<circle cx="1754" cy="211" r="20" fill="#1d3248" opacity="0.16"/><circle cx="1752" cy="208" r="20" fill="#7c5bb5" stroke="#fffefa" stroke-width="2.2"/>
+<text x="1752" y="215.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;" opacity="1.0">2</text>
+<text x="1784" y="220" text-anchor="start" fill="#5b3f91" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:31px;font-weight:700;" opacity="1.0">评测与受控自进化 · 离线闭环</text>
+<text x="1784" y="247" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:15.0px;font-weight:400;" opacity="1.0">分层评测是考官 · 自进化是候选生成 · 门禁决定进入还是回滚</text>
+<rect x="1738" y="258" width="62.6" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="1769.3" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">四层评测</text>
+<rect x="1807.6" y="258" width="74.0" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="1844.6" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">不合成总分</text>
+<rect x="1888.6" y="258" width="62.6" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="1919.8999999999999" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">影子运行</text>
+<rect x="1958.1999999999998" y="258" width="62.6" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="1989.4999999999998" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">只读边界</text>
+<rect x="2027.7999999999997" y="258" width="39.8" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="2047.6999999999998" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">门禁</text>
+<rect x="2074.6" y="258" width="51.2" height="28" rx="14.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.7"/>
+<text x="2100.2" y="276.104" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.4px;font-weight:600;" opacity="1.0">可回滚</text>
+<rect x="1742" y="300" width="744" height="252" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="1738" y="296" width="744" height="252" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.0"/>
+<text x="1754" y="324" text-anchor="start" fill="#5b3f91" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:19px;font-weight:700;" opacity="1.0">分层评测体系 · 每层只回答一个问题</text>
+<rect x="1754" y="340" width="712" height="46" rx="10" fill="#faf7fe" stroke="#e4d8f3" stroke-width="1.4"/>
+<rect x="1764" y="349" width="122" height="28" rx="14" fill="#f1e9fb" stroke="#cbb6e8" stroke-width="1.2"/>
+<text x="1825" y="368" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:700;" opacity="1.0">内部业务题</text>
+<text x="1898" y="358.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">40 dev + 20 heldout；工具 / 回答 / 转人工 / 引用 / 记忆 / 安全</text>
+<text x="1898" y="374.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">B4 97.5% / 95.0% · B5-new 40/40 · 18/18 · 19/20</text>
+<rect x="1754" y="390" width="712" height="46" rx="10" fill="#faf7fe" stroke="#e4d8f3" stroke-width="1.4"/>
+<rect x="1764" y="399" width="122" height="28" rx="14" fill="#f1e9fb" stroke="#cbb6e8" stroke-width="1.2"/>
+<text x="1825" y="418" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:700;" opacity="1.0">专项行为题</text>
+<text x="1898" y="408.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">RAG recall 100% · 引用 37/37 · 拒答 15/15 · 记忆 10/10（leak 0 / stale 0）</text>
+<text x="1898" y="424.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">FSM 15/15 · 确认 24/24 · 安全 7/7 · 护栏 18/18 · 文档 10/10</text>
+<rect x="1754" y="440" width="712" height="46" rx="10" fill="#faf7fe" stroke="#e4d8f3" stroke-width="1.4"/>
+<rect x="1764" y="449" width="122" height="28" rx="14" fill="#f1e9fb" stroke="#cbb6e8" stroke-width="1.2"/>
+<text x="1825" y="468" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:700;" opacity="1.0">公开题库</text>
+<text x="1898" y="458.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">意图 86.10% · 法规 recall 97.5% / top1 95% / 拒答 100%</text>
+<text x="1898" y="474.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">SafetyBench 89.02% · τ² native 88.39% · BFCL 88.44% · DuReader 40.63/36.76</text>
+<rect x="1754" y="490" width="712" height="46" rx="10" fill="#faf7fe" stroke="#e4d8f3" stroke-width="1.4"/>
+<rect x="1764" y="499" width="122" height="28" rx="14" fill="#f1e9fb" stroke="#cbb6e8" stroke-width="1.2"/>
+<text x="1825" y="518" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.2px;font-weight:700;" opacity="1.0">工程 / post-final</text>
+<text x="1898" y="508.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">Locust 20 并发 · 216 请求 · 0 失败 · P95 1.4s · MCP HTTP 35/35 + stdio 7/7</text>
+<text x="1898" y="524.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:400;" opacity="1.0">多 Agent 负结果回滚 · RSI-lite 期末 27/31 追平基线</text>
+<rect x="1742" y="564" width="744" height="188" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="1738" y="560" width="744" height="188" rx="16" fill="#fffefa" stroke="#d0862a" stroke-width="2.0"/>
+<text x="1754" y="588" text-anchor="start" fill="#8d5718" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">第一层 · 护栏规则自进化（离线候选 → 影子 → 门禁）</text>
+<rect x="1754" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="1810" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">失败分类</text>
+<line x1="1867" y1="618" x2="1872" y2="618" stroke="#d0862a" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="1874" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="1930" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">挖掘高频</text>
+<line x1="1987" y1="618" x2="1992" y2="618" stroke="#d0862a" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="1994" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="2050" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">候选护栏</text>
+<line x1="2107" y1="618" x2="2112" y2="618" stroke="#d0862a" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="2114" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="2170" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">影子运行</text>
+<line x1="2227" y1="618" x2="2232" y2="618" stroke="#d0862a" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="2234" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="2290" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">回归门禁</text>
+<line x1="2347" y1="618" x2="2352" y2="618" stroke="#d0862a" stroke-width="1.7" marker-end="url(#ah-orange)"/>
+<rect x="2354" y="600" width="112" height="36" rx="10" fill="#fff8ee" stroke="#d0862a" stroke-width="1.5"/>
+<text x="2410" y="623" text-anchor="middle" fill="#8d5718" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">启用/回滚</text>
+<text x="1754" y="660.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.9px;font-weight:400;" opacity="1.0">门禁阈值：总成功率降 ≤2% · 分片降 ≤5% · 交接完整率不降 · 记忆 leak/stale = 0 · 过度转人工不增</text>
+<text x="1754" y="681.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.9px;font-weight:400;" opacity="1.0">影子期只记录触发，不改正式回答；偶发 / 题目 / 数据问题不生成规则；null/random 对照防假收益</text>
+<text x="1754" y="703.0" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.9px;font-weight:400;" opacity="1.0">规则外置为可开关 YAML：off / shadow / active；记录触发次数、命中、精确率、召回率</text>
+<text x="1754" y="724.5" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.9px;font-weight:400;" opacity="1.0">通过 → 进入生效护栏账本；不通过 → 回滚并保留记录 · B5-new 40/40 · 18/18 · 19/20</text>
+<rect x="1742" y="764" width="744" height="230" rx="16" fill="#1d3248" opacity="0.09"/>
+<rect x="1738" y="760" width="744" height="230" rx="16" fill="#fffefa" stroke="#7c5bb5" stroke-width="2.0"/>
+<text x="1754" y="788" text-anchor="start" fill="#5b3f91" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.5px;font-weight:700;" opacity="1.0">第二层 · RSI-lite 教练手册演化（受控 meta-skill）</text>
+<rect x="1754" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="1810" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">预检空间</text>
+<line x1="1867" y1="818" x2="1872" y2="818" stroke="#7c5bb5" stroke-width="1.7" marker-end="url(#ah-purple)"/>
+<rect x="1874" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="1930" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">冻结题集</text>
+<line x1="1987" y1="818" x2="1992" y2="818" stroke="#7c5bb5" stroke-width="1.7" marker-end="url(#ah-purple)"/>
+<rect x="1994" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="2050" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">M0 复现</text>
+<line x1="2107" y1="818" x2="2112" y2="818" stroke="#7c5bb5" stroke-width="1.7" marker-end="url(#ah-purple)"/>
+<rect x="2114" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="2170" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">M1 候选</text>
+<line x1="2227" y1="818" x2="2232" y2="818" stroke="#7c5bb5" stroke-width="1.7" marker-end="url(#ah-purple)"/>
+<rect x="2234" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="2290" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">期末一次</text>
+<line x1="2347" y1="818" x2="2352" y2="818" stroke="#7c5bb5" stroke-width="1.7" marker-end="url(#ah-purple)"/>
+<rect x="2354" y="800" width="112" height="36" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.5"/>
+<text x="2410" y="823" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.1px;font-weight:700;" opacity="1.0">保留/回滚</text>
+<text x="1754" y="858" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">旧题集饱和即 STOP；新建 200 条零售池 → 冻结 Q_dev 36（练习）/ Q_heldout 31（期末，只考一次）</text>
+<text x="1754" y="878" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">M0：28/36 → 32/36（追平完整基线）· M1：Q_dev 32/36 → Q_heldout 27/31（种子 22/31，基线 27/31）</text>
+<rect x="1754" y="890" width="349" height="64" rx="10" fill="#f7f2fc" stroke="#7c5bb5" stroke-width="1.4"/>
+<text x="1766" y="910" text-anchor="start" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;" opacity="1.0">可改 · 仅教练手册</text>
+<text x="1766" y="928" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.3px;font-weight:400;" opacity="1.0">诊断方式 / 提规则方式 / 审查方式</text>
+<text x="1766" y="943" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.3px;font-weight:400;" opacity="1.0">预算（instructions / references / budget）</text>
+<rect x="2117" y="890" width="349" height="64" rx="10" fill="#fff4ee" stroke="#c55d48" stroke-width="1.4"/>
+<text x="2129" y="910" text-anchor="start" fill="#c55d48" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.8px;font-weight:700;" opacity="1.0">只读边界 · 冻结不可改</text>
+<text x="2129" y="928" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.3px;font-weight:400;" opacity="1.0">评分逻辑 · 题库 / 留出题 · 门禁 · 评测脚本</text>
+<text x="2129" y="943" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.3px;font-weight:400;" opacity="1.0">hash 校验；期末只考一次；负结果保留</text>
+<text x="1754" y="976" text-anchor="start" fill="#5c7085" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.6px;font-weight:700;" opacity="1.0">结论：保留 M1，追平完整基线但未超过；Q_dev 增益 − Q_heldout 增益 &lt; 0，未见明显过拟合；样本小，非自由自修改</text>
+<rect x="1742" y="1004" width="744" height="140" rx="16" fill="#1d3248" opacity="0.08"/>
+<rect x="1738" y="1000" width="744" height="140" rx="16" fill="#fffefa" stroke="#8f7fb5" stroke-width="1.9"/>
+<text x="1754" y="1028" text-anchor="start" fill="#5b3f91" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:18.0px;font-weight:700;" opacity="1.0">闭环规则与边界 · 评测 → 候选 → 门禁 → 运行时</text>
+<text x="1754" y="1052" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">① 在线运行留下 trace / audit / usage → ② 四层评测发现问题并按失败原因归类</text>
+<text x="1754" y="1074" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">③ 护栏 / RSI-lite 生成候选 → ④ 影子运行与门禁 → ⑤ 通过才回写下一轮运行，不通过回滚留档</text>
+<text x="1754" y="1096" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">只读边界：留出题、评分逻辑、门禁、评测脚本不可被候选修改；各层评测不合成总分</text>
+<text x="1754" y="1118" text-anchor="start" fill="#455a70" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.7px;font-weight:400;" opacity="1.0">多 Agent 试点未过成本 / 非劣性门槛 → 回滚，不进入主系统；业务数据为合成数据，工作台为本地单坐席</text>
+</g>
+<g id="connectors">
+<line x1="1655" y1="358" x2="1704" y2="358" stroke="#3d6fb5" stroke-width="2.8" marker-end="url(#ah-blue)"/>
+<text x="1680" y="348" text-anchor="middle" fill="#24497a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.2px;font-weight:700;" opacity="1.0">记录</text>
+<line x1="1705" y1="900" x2="1656" y2="900" stroke="#7c5bb5" stroke-width="2.8" marker-end="url(#ah-purple)"/>
+<text x="1680" y="890" text-anchor="middle" fill="#5b3f91" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.2px;font-weight:700;" opacity="1.0">回写</text>
+</g>
+<g id="timeline">
+<circle cx="92" cy="1194" r="20" fill="#18324b" stroke="#fffefa" stroke-width="2.2"/>
+<text x="92" y="1201.92" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:22px;font-weight:700;" opacity="1.0">3</text>
+<text x="124" y="1206" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:29px;font-weight:700;" opacity="1.0">全系统闭环 · 从在线运行到受控自进化 · 8 步架构主线</text>
+<text x="1545" y="1201" text-anchor="start" fill="#5c7085" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.1px;font-weight:700;" opacity="1.0">蓝：在线链路　绿：Agent / 能力　橙：治理 / 确认　紫：评测　红 / 紫：进化与回滚</text>
+<rect x="54" y="1239" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="50" y="1234" width="600" height="188" rx="18" fill="#fffdf6" stroke="#3d6fb5" stroke-width="2.4"/>
+<circle cx="79" cy="1264" r="15" fill="#3d6fb5"/>
+<text x="79" y="1270" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">1</text>
+<text x="104" y="1270" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">统一接入与会话守卫</text>
+<rect x="434.3" y="1249" width="199.7" height="23" rx="11.5" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.4"/>
+<text x="534.1439999999999" y="1264.5" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">用户 / 坐席 / 外部 → 接口层 → 编排层</text>
+<line x1="68" y1="1288" x2="632" y2="1288" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="68" y="1310.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">所有入口统一经过：客户 / 会话 / 版本校验、会话锁、消息幂等、跨客户隔离；进入同一套运行</text>
+<text x="68" y="1329.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">时，换入口不能绕过权限、确认、沙箱与审计。</text>
+<rect x="68" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="97.0" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">统一入口</text>
+<rect x="132.0" y="1386" width="47.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="155.5" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">会话锁</text>
+<rect x="185.0" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="214.0" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">消息幂等</text>
+<rect x="249.0" y="1386" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="283.5" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">跨会话隔离</text>
+<rect x="674" y="1239" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="670" y="1234" width="600" height="188" rx="18" fill="#fffdf6" stroke="#3d6fb5" stroke-width="2.4"/>
+<circle cx="699" cy="1264" r="15" fill="#3d6fb5"/>
+<text x="699" y="1270" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">2</text>
+<text x="724" y="1270" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">短期上下文装配</text>
+<rect x="1130.8" y="1249" width="123.2" height="23" rx="11.5" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.4"/>
+<text x="1192.416" y="1264.5" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">会话编排 → 主 Agent</text>
+<line x1="688" y1="1288" x2="1252" y2="1288" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="688" y="1310.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">按预算装配三段短期上下文：固定说明（规则 / 客户 / 工具 / 护栏 / Skill）+ 辅助信息（长期</text>
+<text x="688" y="1329.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">记忆 / 摘要 / 本轮检索）+ 最近对话；50 / 70 / 90 三层压缩，工具调用与结果成对保留。</text>
+<rect x="688" y="1386" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="722.5" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">三段上下文</text>
+<rect x="763.0" y="1386" width="118.1" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="822.03" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">预算 35/10/15/30/10</text>
+<rect x="887.06" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="916.06" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">三层压缩</text>
+<rect x="951.06" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#3d6fb5" stroke-width="1.25" opacity="0.96"/>
+<text x="980.06" y="1401.85" text-anchor="middle" fill="#3d6fb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">调用成对</text>
+<rect x="1294" y="1239" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="1290" y="1234" width="600" height="188" rx="18" fill="#fffdf6" stroke="#2f8358" stroke-width="2.4"/>
+<circle cx="1319" cy="1264" r="15" fill="#2f8358"/>
+<text x="1319" y="1270" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">3</text>
+<text x="1344" y="1270" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">主 Agent 工具循环</text>
+<rect x="1733.8" y="1249" width="140.2" height="23" rx="11.5" fill="#fffefa" stroke="#2f8358" stroke-width="1.4"/>
+<text x="1803.888" y="1264.5" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">主 Agent ↔ 模型 ↔ 工具</text>
+<line x1="1308" y1="1288" x2="1872" y2="1288" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="1308" y="1310.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">模型决定直接回答或调用工具；每次工具调用先过治理门再执行，结果回填后继续判断；停止条</text>
+<text x="1308" y="1329.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">件：最大步数、最大工具调用、重复调用、Token 预算。</text>
+<rect x="1308" y="1386" width="61.1" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="1338.54" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">主 Agent</text>
+<rect x="1375.08" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="1404.08" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">多步循环</text>
+<rect x="1439.08" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="1468.08" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">停止条件</text>
+<rect x="1503.08" y="1386" width="97.2" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="1551.6599999999999" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">Grounding 补调</text>
+<rect x="1914" y="1239" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="1910" y="1234" width="600" height="188" rx="18" fill="#fffdf6" stroke="#2f8358" stroke-width="2.4"/>
+<circle cx="1939" cy="1264" r="15" fill="#2f8358"/>
+<text x="1939" y="1270" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">4</text>
+<text x="1964" y="1270" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">治理门与能力执行</text>
+<rect x="2350.0" y="1249" width="144.0" height="23" rx="11.5" fill="#fffefa" stroke="#2f8358" stroke-width="1.4"/>
+<text x="2422.016" y="1264.5" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">主 Agent → 治理 / 能力层</text>
+<line x1="1928" y1="1288" x2="2492" y2="1288" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="1928" y="1310.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">权限（只读 / 写入 / 危险，默认拒绝）→ 写确认 → 沙箱 / 超时 / 输出上限 → 四工具 + RAG</text>
+<text x="1928" y="1329.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">双知识库 + 长期记忆 + Skill / 文档问答 / 缓存；只读并行、写串行，全程审计。</text>
+<rect x="1928" y="1386" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="1957.0" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">权限三级</text>
+<rect x="1992.0" y="1386" width="47.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="2015.5" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">确认门</text>
+<rect x="2045.0" y="1386" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="2079.5" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">沙箱 / 超时</text>
+<rect x="2120.0" y="1386" width="69.4" height="24" rx="12.0" fill="#fffefa" stroke="#2f8358" stroke-width="1.25" opacity="0.96"/>
+<text x="2154.72" y="1401.85" text-anchor="middle" fill="#2f8358" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">RAG 双 KB</text>
+<rect x="54" y="1441" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="50" y="1436" width="600" height="188" rx="18" fill="#fffdf6" stroke="#d0862a" stroke-width="2.4"/>
+<circle cx="79" cy="1466" r="15" fill="#d0862a"/>
+<text x="79" y="1472" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">5</text>
+<text x="104" y="1472" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">证据回答、确认与人工交接</text>
+<rect x="500.4" y="1451" width="133.6" height="23" rx="11.5" fill="#fffefa" stroke="#d0862a" stroke-width="1.4"/>
+<text x="567.216" y="1466.5" text-anchor="middle" fill="#d0862a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">主 Agent / 编排 → 人工</text>
+<line x1="68" y1="1490" x2="632" y2="1490" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="68" y="1512.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">回答只依据工具 / 知识结果并带引用；无依据拒答或转人工；写操作与转人工停在“待确认”，</text>
+<text x="68" y="1531.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">确认后创建工单与 HandoffPacket；坐席接手并可切客户视角。</text>
+<rect x="68" y="1588" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#d0862a" stroke-width="1.25" opacity="0.96"/>
+<text x="97.0" y="1603.85" text-anchor="middle" fill="#d0862a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">引用校验</text>
+<rect x="132.0" y="1588" width="36.0" height="24" rx="12.0" fill="#fffefa" stroke="#d0862a" stroke-width="1.25" opacity="0.96"/>
+<text x="150.0" y="1603.85" text-anchor="middle" fill="#d0862a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">拒答</text>
+<rect x="174.0" y="1588" width="97.9" height="24" rx="12.0" fill="#fffefa" stroke="#d0862a" stroke-width="1.25" opacity="0.96"/>
+<text x="222.96499999999997" y="1603.85" text-anchor="middle" fill="#d0862a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">HandoffPacket</text>
+<rect x="277.92999999999995" y="1588" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#d0862a" stroke-width="1.25" opacity="0.96"/>
+<text x="306.92999999999995" y="1603.85" text-anchor="middle" fill="#d0862a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">坐席接手</text>
+<rect x="674" y="1441" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="670" y="1436" width="600" height="188" rx="18" fill="#fffdf6" stroke="#2f8f8a" stroke-width="2.4"/>
+<circle cx="699" cy="1466" r="15" fill="#2f8f8a"/>
+<text x="699" y="1472" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">6</text>
+<text x="724" y="1472" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">全链路留痕</text>
+<rect x="1123.3" y="1451" width="130.7" height="23" rx="11.5" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.4"/>
+<text x="1188.672" y="1466.5" text-anchor="middle" fill="#2f8f8a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">运行时 → 存储 / 可观测</text>
+<line x1="688" y1="1490" x2="1252" y2="1490" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="688" y="1512.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">记录每轮状态变化、工具调用、权限 / 确认结果、引用、工单 / 交接编号、耗时、token 与错</text>
+<text x="688" y="1531.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">误；trace / audit / usage 既可回放，也是评测与自进化的输入。</text>
+<rect x="688" y="1588" width="73.0" height="24" rx="12.0" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.25" opacity="0.96"/>
+<text x="724.48" y="1603.85" text-anchor="middle" fill="#2f8f8a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">状态机 FSM</text>
+<rect x="766.96" y="1588" width="46.6" height="24" rx="12.0" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.25" opacity="0.96"/>
+<text x="790.24" y="1603.85" text-anchor="middle" fill="#2f8f8a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">Audit</text>
+<rect x="819.52" y="1588" width="46.6" height="24" rx="12.0" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.25" opacity="0.96"/>
+<text x="842.8" y="1603.85" text-anchor="middle" fill="#2f8f8a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">Trace</text>
+<rect x="872.0799999999999" y="1588" width="79.6" height="24" rx="12.0" fill="#fffefa" stroke="#2f8f8a" stroke-width="1.25" opacity="0.96"/>
+<text x="911.8599999999999" y="1603.85" text-anchor="middle" fill="#2f8f8a" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">Usage / 延迟</text>
+<rect x="1294" y="1441" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="1290" y="1436" width="600" height="188" rx="18" fill="#fffdf6" stroke="#7c5bb5" stroke-width="2.4"/>
+<circle cx="1319" cy="1466" r="15" fill="#7c5bb5"/>
+<text x="1319" y="1472" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">7</text>
+<text x="1344" y="1472" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">分层评测发现问题</text>
+<rect x="1774.5" y="1451" width="99.5" height="23" rx="11.5" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.4"/>
+<text x="1824.2720000000002" y="1466.5" text-anchor="middle" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">记录 → 四层评测</text>
+<line x1="1308" y1="1490" x2="1872" y2="1490" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="1308" y="1512.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">内部业务题验收流程；专项行为题检查状态 / 确认 / 记忆 / 引用 / 拒答 / 安全；公开题库做外部</text>
+<text x="1308" y="1531.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">对照；工程压测看延迟、错误率与并发；失败按原因归类，不合成总分。</text>
+<rect x="1308" y="1588" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.25" opacity="0.96"/>
+<text x="1342.5" y="1603.85" text-anchor="middle" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">内部业务题</text>
+<rect x="1383.0" y="1588" width="91.0" height="24" rx="12.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.25" opacity="0.96"/>
+<text x="1428.5" y="1603.85" text-anchor="middle" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">专项 / 行为安全</text>
+<rect x="1480.0" y="1588" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.25" opacity="0.96"/>
+<text x="1509.0" y="1603.85" text-anchor="middle" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">公开题库</text>
+<rect x="1544.0" y="1588" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#7c5bb5" stroke-width="1.25" opacity="0.96"/>
+<text x="1573.0" y="1603.85" text-anchor="middle" fill="#7c5bb5" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">工程压测</text>
+<rect x="1914" y="1441" width="600" height="188" rx="18" fill="#1d3248" opacity="0.08"/>
+<rect x="1910" y="1436" width="600" height="188" rx="18" fill="#fffdf6" stroke="#a34d7c" stroke-width="2.4"/>
+<circle cx="1939" cy="1466" r="15" fill="#a34d7c"/>
+<text x="1939" y="1472" text-anchor="middle" fill="#fffefa" style="font-family:'Ink Free','Segoe Print','Comic Sans MS',cursive;font-size:17px;font-weight:700;" opacity="1.0">8</text>
+<text x="1964" y="1472" text-anchor="start" fill="#18324b" style="font-family:'KaiTi','STKaiti','Kaiti SC','Noto Serif CJK SC',serif;font-size:17.2px;font-weight:700;" opacity="1.0">受控自进化与门禁回写</text>
+<rect x="2329.2" y="1451" width="164.8" height="23" rx="11.5" fill="#fffefa" stroke="#a34d7c" stroke-width="1.4"/>
+<text x="2411.616" y="1466.5" text-anchor="middle" fill="#a34d7c" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:10.4px;font-weight:700;" opacity="1.0">评测 → 候选 → 门禁 → 运行时</text>
+<line x1="1928" y1="1490" x2="2492" y2="1490" stroke="#e4dfd2" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="1928" y="1512.0" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">护栏候选或 RSI-lite 教练手册改动先影子运行，再按门禁评估：成功率、分片、交接、记忆</text>
+<text x="1928" y="1531.2" text-anchor="start" fill="#33485b" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:13.4px;font-weight:400;" opacity="1.0">泄漏 / 过期、过度转人工；通过才激活并回写下一轮运行，不通过回滚留档。</text>
+<rect x="1928" y="1588" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#a34d7c" stroke-width="1.25" opacity="0.96"/>
+<text x="1962.5" y="1603.85" text-anchor="middle" fill="#a34d7c" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">护栏自进化</text>
+<rect x="2003.0" y="1588" width="65.5" height="24" rx="12.0" fill="#fffefa" stroke="#a34d7c" stroke-width="1.25" opacity="0.96"/>
+<text x="2035.74" y="1603.85" text-anchor="middle" fill="#a34d7c" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">RSI-lite</text>
+<rect x="2074.48" y="1588" width="58.0" height="24" rx="12.0" fill="#fffefa" stroke="#a34d7c" stroke-width="1.25" opacity="0.96"/>
+<text x="2103.48" y="1603.85" text-anchor="middle" fill="#a34d7c" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">影子运行</text>
+<rect x="2138.48" y="1588" width="69.0" height="24" rx="12.0" fill="#fffefa" stroke="#a34d7c" stroke-width="1.25" opacity="0.96"/>
+<text x="2172.98" y="1603.85" text-anchor="middle" fill="#a34d7c" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:11.0px;font-weight:700;" opacity="1.0">门禁 / 回滚</text>
+<text x="1280" y="1682" text-anchor="middle" fill="#6b7c8f" style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif;font-size:12.6px;font-weight:700;" opacity="1.0">核心闭环：证据优先 · 有后果先确认 · 不确定转人工 · 全程可回看 · 分层评测 · 通过门禁才演化，失败即回滚</text>
+</g>
+</svg>

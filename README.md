@@ -52,6 +52,46 @@ The diagram is a capability-level view of the system: the frontend workspace on 
 
 The diagram uses capability names rather than file names, and it is a conceptual architecture view rather than a production deployment diagram. For the complete English explanation, including state rules, tool controls, evolution constraints, and scope boundaries, see [Global architecture explained](docs/global-architecture.md).
 
+## Agent system architecture
+
+![RSI Closed-Loop Support Harness whole Agent system architecture: online runtime stack, evaluation and controlled evolution loop, and an eight-step closed-loop architecture flow](docs/assets/agent-system-architecture.png)
+
+> High-resolution: [PNG](docs/assets/agent-system-architecture.png) · [Editable SVG](docs/assets/agent-system-architecture.svg) (2560×1720) · Full English explanation: [Agent system architecture explained](docs/agent-system-architecture.md).
+
+This companion diagram shows the complete Agent system as one closed loop rather than only a single request path. It has three regions:
+
+- **Online runtime stack (left)** — interface and product layer → session orchestration layer → main Agent tool loop → customer-service capability × governance and security layers → model and data foundation.
+- **Evaluation and controlled evolution (right)** — four-layer evaluation as the examiner, two offline evolution lanes (guard rules and RSI-lite meta-skill), frozen read-only boundaries, gates, and rollback.
+- **Closed-loop architecture flow (bottom)** — eight steps from unified intake to gated write-back into the next runtime iteration.
+
+### Online runtime layers
+
+- **Interface and product layer** — React support workspace, FastAPI + SSE, Streamlit demo, MCP over stdio / HTTP, and CLI / Channel. Every entry point shares the same runtime and governance rules, so changing the entry point cannot bypass permissions, confirmation, sandboxing, or audit.
+- **Session orchestration layer** — customer / session / version validation, per-session lock, message idempotency, cross-customer isolation; three-segment context assembly with a 35 / 10 / 15 / 30 / 10 budget; active guard and Skill injection; seven-state FSM; write confirmation; deterministic escalation rules and policy veto; structured `HandoffPacket`; optional memory write-back; trace, audit, usage, and latency.
+- **Main Agent tool loop** — CoreCoder base plus customer-service extensions; model decision → governed tool call → result write-back → next decision; stop conditions (max steps, max tool calls, repeated calls, token budget); context compaction at 50 / 70 / 90 thresholds with paired tool calls / results; typed tool protocol.
+- **Capability × governance** — four bounded tools (`query_product`, `query_order`, `search_kb`, `escalate`), dual policy / product RAG, long-term memory, Skills, document QA, and scoped cache; wrapped by `READ_ONLY` / `WRITE` / `DANGEROUS` permissions, default deny, persisted confirmations, path sandbox, network-command denial, timeout / output cap, isolation, and audit.
+- **Model and data foundation** — OpenAI-compatible LLM gateway; synthetic business data; SQLite + NumPy vector store; long-term memory, confirmation, and session storage; audit and trace records.
+
+### Evaluation and controlled evolution
+
+- **Four-layer evaluation, reported separately and never merged into a composite score** — internal business tasks (B4 dev / held-out 97.5% / 95.0%; B5-new 40/40, 18/18, 19/20); specialized behavior and safety (RAG recall 100%, citations 37/37, refusal 15/15, memory 10/10 with 0 leaks / 0 stale, FSM 15/15, confirmation 24/24, safety 7/7, guard generalization 18/18, document QA 10/10); public benchmarks (intent 86.10%, regulations recall@3 97.5% / top-1 95% / abstention 100%, SafetyBench 89.02%, native τ²-bench 88.39%, BFCL minimal 88.44%, DuReader QLoRA v2 40.63 / 36.76); engineering and post-final checks (Locust 20 concurrent users / 216 requests / 0 failures / P95 1.4 s; MCP HTTP 35/35, stdio 7/7).
+- **Guard-rule evolution** — failure taxonomy → recurring-cluster mining → candidate guard → shadow run → regression gate → activate or roll back. Gate checks cover total success rate (drop ≤ 2%), slices (drop ≤ 5%), handoff completeness, memory leakage / staleness (must stay 0), and over-escalation (must not increase). Guards have `off` / `shadow` / `active` modes.
+- **RSI-lite meta-skill evolution** — headroom precheck → frozen Q_dev 36 / Q_heldout 31 → M0 baseline reproduction → M1 candidate → held-out run once → retain or roll back. M1 reached 27/31 on the held-out set vs. seed 22/31 and full baseline 27/31: it ties the baseline, does not exceed it, and is retained as a controlled result. Only the coach manual (diagnosis, rule proposal, review approach, budget) may change; scoring, question banks, held-out sets, gates, and evaluation scripts are read-only and hash-checked.
+- **Closed-loop boundary** — multi-agent pilots did not clear their gates and were rolled back; negative results are retained. Business data is synthetic, and the local workspace is a single-operator setup, not a production multi-tenant deployment.
+
+### Closed-loop architecture flow in eight steps
+
+1. **Unified intake and session guards** — validate customer / session / version, acquire the per-session lock, check message idempotency, enforce cross-customer isolation.
+2. **Short-term context assembly** — fixed instructions + auxiliary information (long-term memory / summary / current-turn retrieval) + recent dialogue within budget; 50 / 70 / 90 compaction; paired tool calls and results.
+3. **Main Agent tool loop** — model decides answer or tool; every call passes through the governance gate; results feed another round; stop on step / tool / repeat / token limits.
+4. **Governance gate and capability execution** — permissions → confirmation → sandbox / timeout / output cap → four tools + RAG + memory + Skills / document QA / cache; read-only parallel, writes serial, fully audited.
+5. **Evidence-grounded answer, confirmation, and human handoff** — citations from current retrieval, refusal or escalation when unsupported; writes and handoff pause for confirmation; then ticket + `HandoffPacket` + operator takeover.
+6. **End-to-end recording** — state transitions, tool calls, permission / confirmation outcomes, citations, ticket / handoff IDs, latency, token usage, and errors become trace / audit / usage records.
+7. **Layered evaluation finds failures** — internal business, specialized behavior, public benchmarks, and engineering tests run separately; failures are classified by cause, not merged into one score.
+8. **Gated evolution and write-back** — guard or RSI-lite candidates run in shadow mode, pass gates on success rate, slices, handoff completeness, memory leakage / staleness, and over-escalation, then become active or are rolled back and archived.
+
+The diagram is a capability and control-flow view rather than a production deployment topology. For the complete English walkthrough, including state rules, tool controls, evolution constraints, and scope boundaries, see [Agent system architecture explained](docs/agent-system-architecture.md).
+
 ## Try the demo
 
 Open the [online demo](https://supportloop-demo.arthur12137.chatgpt.site/) without sign-in or installation.
