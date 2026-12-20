@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://supportloop-demo.arthur12137.chatgpt.site/"><strong>立即在线体验</strong></a> &nbsp;·&nbsp;
   <a href="web/frontend/README.md">本地 Agent 配置</a> &nbsp;·&nbsp;
-  <a href="docs/assets/RSI-CLSH-Demo.zip?raw=true">下载离线演示</a> &nbsp;·&nbsp;
+  <a href="docs/assets/RSI-Support-Harness-Demo.zip?raw=true">下载离线演示</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
